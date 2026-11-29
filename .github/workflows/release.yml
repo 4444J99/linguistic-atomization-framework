@@ -1,0 +1,95 @@
+name: Release
+
+# Tag-driven releases for LingFrame (linguistic-atomization-framework#5).
+#
+# PyPI fork (recorded, not executed): publishing to PyPI needs a trusted
+# publisher / token, which is the owner's provisioning call. This workflow
+# publishes a GitHub Release only; the PyPI step can be added later without
+# re-deriving the build/verify gate. The issue's acceptance ("release
+# artifact") is satisfied by the GitHub Release alone.
+#
+# A tag is the repo's existing release signal (v1.0.1 was cut that way).
+# workflow_dispatch is the dry run: it exercises build + artifact
+# verification without cutting a version tag (cutting a tag is the owner's call).
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write # create the GitHub Release and attach artifacts (tag runs only)
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Guard tag matches pyproject version
+        # A hardcoded version plus a tag-driven release will silently drift
+        # (tag v1.0.2 with pyproject still saying 1.0.1 ships a mislabelled
+        # artifact); fail loudly at the release step instead. Tag runs only.
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME#v}"
+          VERSION=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          echo "tag version: $TAG"
+          echo "pyproject version: $VERSION"
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "::error::Tag v$TAG does not match pyproject version $VERSION. Bump the version in pyproject.toml (and CHANGELOG.md) before tagging."
+            exit 1
+          fi
+
+      - name: Build wheel and sdist
+        # Same commands CI already proves on every push (ci.yml).
+        run: |
+          python -m pip install build
+          python -m build
+
+      - name: Verify isolated wheel and sdist installs
+        # Same sequence CI proves (ci.yml): install each artifact in an
+        # isolated venv and run the CLI smoke against the fixture. Runs on
+        # both triggers, so the workflow_dispatch dry run proves this gate
+        # before anything is published.
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/lingframe-release-fixture
+          cp tests/fixtures/sample_rhetoric.txt /tmp/lingframe-release-fixture/
+          chmod +x scripts/verify_installed_artifact.sh
+          WHL=$(ls dist/*.whl | head -n1)
+          scripts/verify_installed_artifact.sh "$WHL" /tmp/lingframe-release-fixture/sample_rhetoric.txt
+          SDIST=$(ls dist/*.tar.gz | head -n1)
+          scripts/verify_installed_artifact.sh "$SDIST" /tmp/lingframe-release-fixture/sample_rhetoric.txt
+
+      - name: Create GitHub Release
+        # Tag runs only. Body is the CHANGELOG.md entry for this version;
+        # fail loudly if the entry is missing rather than publishing
+        # release notes from nothing.
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          awk -v ver="$VERSION" '
+            $0 == "## [" ver "]" || $0 ~ "^## \\[" ver "\\] - " {flag=1; next}
+            /^## \[/ {flag=0}
+            flag {print}
+          ' CHANGELOG.md > /tmp/lingframe-release-notes.md
+          if [ ! -s /tmp/lingframe-release-notes.md ]; then
+            echo "::error::No CHANGELOG.md entry for version $VERSION. Add a '## [$VERSION]' section before tagging."
+            exit 1
+          fi
+          gh release create "$TAG" dist/*.whl dist/*.tar.gz \
+            --title "$TAG" --notes-file /tmp/lingframe-release-notes.md
