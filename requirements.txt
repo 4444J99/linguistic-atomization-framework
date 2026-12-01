@@ -13,7 +13,7 @@ textblob>=0.20.1
 
 # Visualization (if generating static images)
 matplotlib>=3.11.0
-plotly>=7.1.0
+plotly>=7.2.0
 
 # PDF Processing
 pdfplumber>=0.11.11    # Layout-aware text extraction
