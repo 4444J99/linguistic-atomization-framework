@@ -18,10 +18,8 @@ from typing import Any, Dict, List, Optional
 
 from ..core.ontology import (
     AnalysisOutput,
-    AtomLevel,
     Corpus,
     DomainProfile,
-    EntityPatternSet,
 )
 from ..core.registry import registry
 from .base import BaseAnalysisModule

@@ -5,9 +5,7 @@ These tests verify that the heuristic pattern matching works correctly,
 not that the scores represent validated quality measurements.
 """
 
-import pytest
 from framework.analysis.evaluation import (
-    EvaluationAnalysis,
     StepResult,
     EvidenceInstance,
     ScoreComponent,

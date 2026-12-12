@@ -21,9 +21,9 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
-from .ontology import AnalysisOutput, Corpus
+from .ontology import Corpus
 
 logger = logging.getLogger(__name__)
 

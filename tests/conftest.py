@@ -5,7 +5,7 @@ Pytest fixtures for LingFrame tests.
 import pytest
 from datetime import datetime
 from pathlib import Path
-from framework.core.ontology import Corpus, Document, Atom, AtomLevel, AtomizationSchema
+from framework.core.ontology import Corpus, Document, AtomLevel, AtomizationSchema
 from framework.core.atomizer import Atomizer
 
 

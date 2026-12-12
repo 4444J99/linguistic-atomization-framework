@@ -20,7 +20,7 @@ from .parsing import RhetoricalOutputParser, OutputParser
 from .prompts import PromptTemplate, RhetoricalPromptLibrary, prompt_library
 
 if TYPE_CHECKING:
-    from .providers import LLMProvider, LLMResponse
+    from .providers import LLMProvider
 
 logger = logging.getLogger(__name__)
 

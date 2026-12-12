@@ -184,7 +184,7 @@ def create_window(server: StreamlitServer):
         sys.exit(1)
 
     # Create window
-    window = webview.create_window(
+    webview.create_window(
         title=APP_TITLE,
         url=server.get_url(),
         width=WINDOW_WIDTH,
@@ -210,7 +210,7 @@ def main():
 
     # Check for required dependencies
     try:
-        import webview
+        import webview  # noqa: F401 (availability check)
     except ImportError:
         print("\nError: pywebview is not installed.")
         print("This is required for the desktop application.")

@@ -20,14 +20,10 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
 import sys
-import tempfile
 import webbrowser
-from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
-import uuid
+from typing import Any, Dict, Tuple
 
 
 def get_framework_root() -> Path:
@@ -47,22 +43,8 @@ def setup_framework():
     registry.discover_domains(DOMAINS_DIR)
 
     # Import analysis modules
-    from framework.analysis import (
-        SemanticAnalysis,
-        TemporalAnalysis,
-        SentimentAnalysis,
-        EntityAnalysis,
-        EvaluationAnalysis,
-    )
 
     # Import visualization adapters
-    from framework.visualization import (
-        ForceGraphAdapter,
-        SankeyAdapter,
-        SentimentChartAdapter,
-        EntityBrowserAdapter,
-        EvaluationDashboardAdapter,
-    )
 
     return registry
 

@@ -14,8 +14,6 @@ established scholarly workflows.
 
 from __future__ import annotations
 
-import json
-import re
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -218,7 +216,7 @@ class LaTeXExporter(ScholarlyExporter):
             f"\\textbf{{Overall}} & \\textbf{{{overall:.1f}}} & \\\\",
             "\\bottomrule",
             "\\end{tabular}",
-            f"\\caption{{Rhetorical Analysis Scores (0-100 scale, pattern density)}}",
+            "\\caption{Rhetorical Analysis Scores (0-100 scale, pattern density)}",
             "\\label{tab:scores}",
             "\\end{table}",
             "",
@@ -498,11 +496,11 @@ class CONLLExporter(ScholarlyExporter):
     ) -> str:
         """Export evidence annotations to CONLL format."""
         lines = [
-            f"# LingFrame Analysis Export",
+            "# LingFrame Analysis Export",
             f"# Title: {metadata.title}",
             f"# Date: {metadata.date}",
             f"# Version: {metadata.version}",
-            f"# Format: TOKEN\\tATOM_ID\\tCATEGORY\\tPATTERN_GROUP\\tSTEP",
+            "# Format: TOKEN\\tATOM_ID\\tCATEGORY\\tPATTERN_GROUP\\tSTEP",
             "",
         ]
 

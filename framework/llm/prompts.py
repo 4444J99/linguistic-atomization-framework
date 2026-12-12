@@ -37,7 +37,7 @@ class PromptTemplate:
         """Format the prompt with provided context variables."""
         try:
             return self.prompt.format(**kwargs)
-        except KeyError as e:
+        except KeyError:
             # Return partially formatted prompt if some keys missing
             result = self.prompt
             for key, value in kwargs.items():

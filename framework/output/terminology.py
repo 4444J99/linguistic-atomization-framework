@@ -8,7 +8,7 @@ The goal is to hide all technical jargon and present analysis results
 in a way that resonates with creative writers and linguistic academics.
 """
 
-from typing import Dict, Optional
+from typing import Dict
 
 # =============================================================================
 # CORE TERMINOLOGY MAPPING
@@ -17,7 +17,6 @@ from typing import Dict, Optional
 FRIENDLY_NAMES: Dict[str, str] = {
     # ----- Phases (4-phase evaluation flow) -----
     "Evaluation": "Understanding Your Writing",
-    "evaluation": "Understanding Your Writing",
     "Reinforcement": "Checking Consistency",
     "reinforcement": "Checking Consistency",
     "Risk": "Finding Vulnerabilities",

@@ -779,7 +779,6 @@ class EvaluationDashboardAdapter(BaseVisualizationAdapter):
         current_phase = None
         for i, step in enumerate(flow):
             phase = step.get("phase", "")
-            step_num = step.get("step", i + 1)
             step_name = step.get("name", "")
             score = step.get("score", 0)
             color = self._get_score_color(score)

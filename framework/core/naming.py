@@ -24,7 +24,7 @@ import uuid
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 # Optional unidecode for better transliteration
 try:
@@ -176,9 +176,6 @@ class OntologicalNaming:
         """
         if not text:
             return "unknown"
-
-        # Store original for metadata if needed
-        original = text
 
         # Transliterate to ASCII using unidecode or fallback
         text = transliterate_to_ascii(text)

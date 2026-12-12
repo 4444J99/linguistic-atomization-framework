@@ -73,7 +73,7 @@ class TemplateEngine:
             Rendered HTML string
         """
         # Load template if it's a filename
-        if not template.strip().startswith("<") and not "{{" in template:
+        if not template.strip().startswith("<") and "{{" not in template:
             template = self.load_template(template)
 
         # Process includes first

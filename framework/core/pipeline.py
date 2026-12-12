@@ -17,12 +17,10 @@ from typing import Any, Dict, List, Optional
 from .atomizer import Atomizer
 from .naming import OutputNaming, OutputNamingConfig
 from .ontology import (
-    AnalysisModule,
     AnalysisOutput,
     AtomizationSchema,
     Corpus,
     DomainProfile,
-    VisualizationAdapter,
 )
 from .registry import Registry, registry as global_registry
 

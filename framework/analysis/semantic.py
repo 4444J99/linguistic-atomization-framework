@@ -25,7 +25,6 @@ except ImportError:
 
 from ..core.ontology import (
     AnalysisOutput,
-    Atom,
     AtomLevel,
     Corpus,
     DomainProfile,
@@ -200,16 +199,6 @@ class SemanticAnalysis(BaseAnalysisModule):
 
         # Build nodes
         nodes = []
-        entity_colors = {}
-
-        if domain and domain.primary_patterns:
-            # Load colors from domain patterns if available
-            try:
-                import yaml
-                patterns_file = list(domain.entity_patterns[0].patterns)
-                # Colors would be in metadata
-            except Exception:
-                pass
 
         # Default colors
         default_colors = {

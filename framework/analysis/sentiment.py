@@ -20,7 +20,6 @@ from ..core.ontology import (
     AnalysisOutput,
     AtomLevel,
     Corpus,
-    DomainLexicon,
     DomainProfile,
 )
 from ..core.registry import registry

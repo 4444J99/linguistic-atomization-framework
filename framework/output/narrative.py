@@ -24,15 +24,11 @@ from typing import Any, Dict, List, Optional
 from .terminology import (
     friendly,
     get_phase_description,
-    get_step_description,
     interpret_score,
     score_to_percentage,
-    format_score_display,
     get_step_icon,
     get_phase_icon,
     get_score_icon,
-    STEP_ICONS,
-    PHASE_ICONS,
 )
 
 
@@ -122,7 +118,6 @@ class NarrativeReportGenerator:
         # Extract core data
         phases = evaluation_data.get("phases", {})
         summary = evaluation_data.get("summary", {})
-        flow = evaluation_data.get("flow", [])
 
         overall_score = summary.get("overall_score", 0)
         phase_scores = summary.get("phase_scores", {})
@@ -248,7 +243,6 @@ class NarrativeReportGenerator:
     ) -> NarrativeSection:
         """Generate a narrative section for a phase."""
         friendly_name = friendly(phase_name)
-        description = get_phase_description(phase_name)
         icon = get_phase_icon(phase_name) if self.include_icons else ""
 
         # Gather findings from all steps in this phase
@@ -335,7 +329,6 @@ class NarrativeReportGenerator:
         if llm_insights:
             strengths = llm_insights.get("strengths", [])
             concerns = llm_insights.get("concerns", [])
-            suggestions = llm_insights.get("suggestions", [])
 
             for s in strengths[:2]:  # Limit to top 2
                 findings.append(NarrativeFinding(
@@ -390,7 +383,6 @@ class NarrativeReportGenerator:
         """Generate a section from semantic analysis."""
         # Extract key themes
         themes = semantic_data.get("themes", [])
-        connections = semantic_data.get("connections", [])
 
         findings = []
         if themes:
@@ -549,10 +541,6 @@ class NarrativeReportGenerator:
             </section>
             """)
 
-        # Build recommendations HTML
-        recs_html = "\n".join(
-            f"<li>{rec}</li>" for rec in report.top_recommendations
-        )
         quick_wins_html = "\n".join(
             f"<li>{rec}</li>" for rec in report.quick_wins
         ) if report.quick_wins else "<li>See detailed recommendations above</li>"

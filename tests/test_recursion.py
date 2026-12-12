@@ -5,7 +5,6 @@ These tests verify that iteration tracking, comparison, and
 progress reporting work correctly.
 """
 
-import pytest
 from datetime import datetime
 from framework.core.recursion import (
     RecursionTracker,
