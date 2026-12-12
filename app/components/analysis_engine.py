@@ -27,9 +27,8 @@ def setup_framework():
     # Discover domains
     registry.discover_domains(DOMAINS_DIR)
 
-    # Import analysis modules
-
-    # Import visualization adapters
+    # Importing these packages registers the analysis modules and adapters.
+    from framework import analysis, visualization  # noqa: F401
 
     return registry
 
