@@ -137,7 +137,8 @@ class Atomizer:
             # Text outside a header is still text: keep the preamble, and treat
             # a document with no headers at all as a single theme.
             sections = []
-            preamble = re.sub(r'(?m)^#{1,6}[ \t].*$', '', parts[0]).strip()
+            # Only the document title (a leading "# " line) is not body text.
+            preamble = re.sub(r'\A\s*#[ \t].*', '', parts[0]).strip()
             if preamble:
                 sections.append(("Preamble" if len(parts) > 1 else "Full Text", preamble))
             sections.extend(

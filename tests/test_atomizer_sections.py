@@ -28,6 +28,19 @@ def test_a_document_title_alone_is_not_a_preamble():
     assert themes("# Title\n\n## First\nBody.") == [("First", "Body.")]
 
 
+def test_other_headings_in_the_preamble_are_kept():
+    assert themes("# Title\n\n### Background\nFacts.\n\n## First\nBody.") == [
+        ("Preamble", "### Background\nFacts."),
+        ("First", "Body."),
+    ]
+
+
+def test_only_the_leading_title_is_dropped():
+    assert themes("Words.\n\n# Later heading\nMore.") == [
+        ("Full Text", "Words.\n\n# Later heading\nMore.")
+    ]
+
+
 def test_empty_text_has_no_themes():
     assert themes("  \n\n") == []
 
