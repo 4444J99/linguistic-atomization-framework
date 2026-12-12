@@ -10,6 +10,7 @@ Built-in modules:
 - sentiment: VADER + TextBlob with custom lexicons
 - entity: Pattern-based and spaCy NER
 - evaluation: Heuristic rhetorical analysis (9-step pattern-based framework)
+- translation: Original/translation comparison (embeddings optional)
 
 NOTE: The evaluation module uses pattern matching against predefined markers.
 Scores are heuristic indicators, not validated quality measurements.
@@ -21,6 +22,7 @@ from .semantic import SemanticAnalysis
 from .temporal import TemporalAnalysis
 from .sentiment import SentimentAnalysis
 from .entity import EntityAnalysis
+from .translation import TranslationAnalysis
 from .evaluation import (
     EvaluationAnalysis,
     StepResult,
@@ -36,6 +38,7 @@ __all__ = [
     "SentimentAnalysis",
     "EntityAnalysis",
     "EvaluationAnalysis",
+    "TranslationAnalysis",
     # Explainability classes
     "StepResult",
     "EvidenceInstance",

@@ -11,6 +11,7 @@ Compares original texts with their translations to identify:
 from __future__ import annotations
 
 from collections import defaultdict
+from importlib.util import find_spec
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -24,14 +25,9 @@ from ..core.ontology import (
 from ..core.registry import registry
 from .base import BaseAnalysisModule
 
-try:
-    from sentence_transformers import SentenceTransformer
-    import numpy as np
-    EMBEDDINGS_AVAILABLE = True
-except ImportError:
-    SentenceTransformer = None
-    np = None
-    EMBEDDINGS_AVAILABLE = False
+# sentence-transformers is optional and slow to import, so only probe for it here
+# and import it when a module instance is actually built.
+EMBEDDINGS_AVAILABLE = find_spec("sentence_transformers") is not None
 
 
 @dataclass
@@ -49,15 +45,18 @@ class TranslationPair:
 
 @dataclass
 class DivergenceMetrics:
-    """Metrics measuring divergence between original and translation."""
-    semantic_distance: float = 0.0
+    """Metrics measuring divergence between original and translation.
+
+    None means "not measured", which is different from "no divergence".
+    """
+    semantic_distance: Optional[float] = None
     length_ratio: float = 1.0
     sentence_count_ratio: float = 1.0
     word_count_ratio: float = 1.0
-    sentiment_delta: float = 0.0
-    formality_delta: float = 0.0
+    sentiment_delta: Optional[float] = None
+    formality_delta: Optional[float] = None
     
-    def to_dict(self) -> Dict[str, float]:
+    def to_dict(self) -> Dict[str, Optional[float]]:
         return {
             "semantic_distance": self.semantic_distance,
             "length_ratio": self.length_ratio,
@@ -82,6 +81,8 @@ class TranslationAnalysis(BaseAnalysisModule):
 
         if EMBEDDINGS_AVAILABLE:
             try:
+                from sentence_transformers import SentenceTransformer
+
                 self._model = SentenceTransformer('paraphrase-multilingual-MiniLM-L12-v2')
             except Exception:
                 self._embeddings_available = False
@@ -94,9 +95,11 @@ class TranslationAnalysis(BaseAnalysisModule):
         except Exception:
             return None
 
-    def _cosine_similarity(self, vec1: Any, vec2: Any) -> float:
-        if vec1 is None or vec2 is None or np is None:
-            return 0.5
+    def _cosine_similarity(self, vec1: Any, vec2: Any) -> Optional[float]:
+        if vec1 is None or vec2 is None:
+            return None
+        import numpy as np
+
         dot = np.dot(vec1, vec2)
         norm1 = np.linalg.norm(vec1)
         norm2 = np.linalg.norm(vec2)
@@ -138,7 +141,8 @@ class TranslationAnalysis(BaseAnalysisModule):
             orig_emb = self._compute_embedding(pair.original_text)
             trans_emb = self._compute_embedding(pair.translation_text)
             similarity = self._cosine_similarity(orig_emb, trans_emb)
-            metrics.semantic_distance = 1.0 - similarity
+            if similarity is not None:
+                metrics.semantic_distance = 1.0 - similarity
         return metrics
 
     def _iter_atoms_recursive(self, atoms, level: AtomLevel):
@@ -165,17 +169,18 @@ class TranslationAnalysis(BaseAnalysisModule):
             translation_doc.language or "unknown",
         )
         pair_analyses = []
-        total_semantic_distance = 0.0
+        distances = []
         for pair in pairs:
             metrics = self.compute_divergence(pair)
-            total_semantic_distance += metrics.semantic_distance
+            if metrics.semantic_distance is not None:
+                distances.append(metrics.semantic_distance)
             pair_analyses.append({
                 "original_text": pair.original_text[:100] + "..." if len(pair.original_text) > 100 else pair.original_text,
                 "translation_text": pair.translation_text[:100] + "..." if len(pair.translation_text) > 100 else pair.translation_text,
                 "divergence": metrics.to_dict(),
                 "alignment_confidence": pair.alignment_confidence,
             })
-        avg_semantic_distance = total_semantic_distance / len(pairs) if pairs else 0.0
+        avg_semantic_distance = sum(distances) / len(distances) if distances else None
         return {
             "original_document": {"id": original_doc.id, "title": original_doc.title, "language": original_doc.language, "sentence_count": len(original_sentences)},
             "translation_document": {"id": translation_doc.id, "title": translation_doc.title, "language": translation_doc.language, "translator": translation_doc.translator, "sentence_count": len(translation_sentences)},
@@ -214,15 +219,19 @@ class TranslationAnalysis(BaseAnalysisModule):
             if not include_details:
                 del result["pair_analyses"]
             pair_results.append(result)
-        all_distances = [r["aggregate_metrics"]["avg_semantic_distance"] for r in pair_results]
+        all_distances = [
+            r["aggregate_metrics"]["avg_semantic_distance"]
+            for r in pair_results
+            if r["aggregate_metrics"]["avg_semantic_distance"] is not None
+        ]
         return self.make_output(
             data={
                 "translation_pairs": pair_results,
                 "corpus_summary": {
                     "total_pairs": len(pairs),
                     "analyzed_pairs": len(pair_results),
-                    "languages": list(set(d.language for d in corpus.documents if d.language)),
-                    "avg_semantic_distance": sum(all_distances) / len(all_distances) if all_distances else 0.0,
+                    "languages": sorted({d.language for d in corpus.documents if d.language}),
+                    "avg_semantic_distance": sum(all_distances) / len(all_distances) if all_distances else None,
                 },
             },
             metadata={"embeddings_available": self._embeddings_available, "model": "paraphrase-multilingual-MiniLM-L12-v2" if self._embeddings_available else None},
