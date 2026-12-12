@@ -133,12 +133,20 @@ class Atomizer:
         if level == AtomLevel.THEME:
             # Special handling for themes (markdown ## headers)
             parts = re.split(splitter, text, flags=re.MULTILINE)
-            # First part is preamble (skip if empty), then alternating title/content
-            for i in range(1, len(parts), 2):
-                if i + 1 >= len(parts):
-                    break
-                title = parts[i].strip()
-                content = parts[i + 1].strip()
+            # re.split yields [preamble, title, content, title, content, ...].
+            # Text outside a header is still text: keep the preamble, and treat
+            # a document with no headers at all as a single theme.
+            sections = []
+            # Only the document title (a leading "# " line) is not body text.
+            preamble = re.sub(r'\A\s*#[ \t].*', '', parts[0]).strip()
+            if preamble:
+                sections.append(("Preamble" if len(parts) > 1 else "Full Text", preamble))
+            sections.extend(
+                (parts[i].strip(), parts[i + 1].strip())
+                for i in range(1, len(parts) - 1, 2)
+            )
+
+            for title, content in sections:
                 if not content:
                     continue
 
