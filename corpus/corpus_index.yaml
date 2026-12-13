@@ -173,8 +173,35 @@ hebrew:
       source: Project Gutenberg 10
       gutenberg_title: The King James Version of the Bible
       gutenberg_translator: null
+    - language: en
+      translator: American Standard Version committee
+      year: 1901
+      file: english_asv_1901.txt
+      source: eBible.org eng-asv
+      license: Public domain
+      books: 39
+      verses: 23145
+      sha256: 26727da1ab302631b529e91412cfef07c1f96d2b865946b9a68dc9ecc51438d2
+    - language: en
+      translator: John Nelson Darby
+      year: 1890
+      file: english_darby_1890.txt
+      source: eBible.org engDBY
+      license: Public domain
+      books: 39
+      verses: 23145
+      sha256: 84280a051d1cfe97279f7e9b55a7c5bac7735c7701f8cda1d291e00c8b77c085
+    - language: en
+      translator: Robert Young
+      year: 1898
+      file: english_ylt_1898.txt
+      source: eBible.org engylt
+      license: Public domain
+      books: 39
+      verses: 23145
+      sha256: b41b301e5a2c3a4759da4fc1ccc6617fce1e22fd7dd2208eb0b5abebb138c8aa
     status: available
-    translation_count: 1
+    translation_count: 4
 medieval:
   beowulf:
     title: Beowulf
@@ -996,5 +1023,5 @@ statistics:
   available_texts: 37
   planned_texts: 1
   partial_texts: 8
-  total_files: 90
-  total_translations: 53
+  total_files: 93
+  total_translations: 56
