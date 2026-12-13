@@ -1,5 +1,6 @@
 """The corpus index must account for every text file that ships in corpus/."""
 
+import re
 from pathlib import Path
 
 import yaml
@@ -71,6 +72,53 @@ def test_every_exclusion_gives_a_reason():
         return isinstance(reason, str) and bool(reason.strip())
 
     assert [e["path"] for e in _excluded() if not has_reason(e)] == []
+
+
+def _gutenberg_identity(path):
+    """Read only the Project Gutenberg preamble, before the text of the work."""
+    with path.open(encoding="utf-8-sig") as text:
+        prefix = text.read(16_384)
+    start = re.search(r"^\*\*\* START OF .*PROJECT GUTENBERG", prefix, re.I | re.M)
+    if start is None:
+        return None
+
+    header = prefix[:start.start()]
+    title = re.search(r"^Title:[ \t]*(.+)$", header, re.M)
+    translator = re.search(r"^Translator:[ \t]*(.+(?:\n[ \t]+[^\n]+)*)", header, re.M)
+    ebook = re.search(r"\[eBook #(\d+)\]", header, re.I)
+    return (
+        title[1].strip() if title else None,
+        ", ".join(line.strip() for line in translator[1].splitlines()) if translator else None,
+        f"Project Gutenberg {ebook[1]}" if ebook else None,
+    )
+
+
+def test_project_gutenberg_headers_match_the_index():
+    mismatches = []
+    for _, work in _works():
+        for version in _versions(work):
+            path = CORPUS / work["directory"] / version["file"]
+            actual = _gutenberg_identity(path)
+            if actual is None and "gutenberg_title" not in version:
+                continue
+            expected = (
+                version.get("gutenberg_title"),
+                version.get("gutenberg_translator", version.get("translator")),
+                version.get("source"),
+            )
+            if actual != expected or not expected[0] or not expected[2]:
+                mismatches.append((str(path.relative_to(CORPUS)), expected, actual))
+    assert mismatches == []
+
+
+def test_indexed_files_are_not_terminal_pager_captures():
+    captures = []
+    for name in _listed():
+        with (CORPUS / name).open(encoding="utf-8-sig") as text:
+            first_lines = text.read(2_048)
+        if len(re.findall(r"^ *\d+ │", first_lines, re.M)) >= 3:
+            captures.append(name)
+    assert captures == []
 
 
 def _counts():

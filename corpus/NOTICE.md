@@ -16,6 +16,11 @@ Copyright terms differ in other countries. Some files still carry the Project Gu
 licence; Project Gutenberg's trademark terms apply to copies distributed with that header (see the
 licence text inside those files). The source of each file is listed in `corpus_index.yaml`.
 
+For files carrying a Project Gutenberg header, the index records its eBook number in `source`
+and its exact title in `gutenberg_title`. Use `gutenberg_translator` only when the header credit
+differs from the display credit, including `null` when the header gives no translator. CI checks
+these values against the file preamble. A stripped header cannot establish source identity.
+
 ## 2. Files under their own terms
 
 ### OpenScriptures Hebrew Bible (morphhb): `hebrew/tanakh/hebrew_masoretic.txt`
@@ -95,8 +100,6 @@ These files are probably redistributable, but their status has not been checked:
 | `japanese/oku-no-hosomichi/japanese_original.txt` | Aozora Bunko annotated edition; same as above |
 | `japanese/tale-of-genji/japanese_original.txt` | Aozora Bunko text of Yosano Akiko's modern-Japanese translation (1938-39), not Murasaki Shikibu's original |
 | `japanese/heike-monogatari/japanese_original.txt` | University of Virginia Japanese Text Initiative e-text; terms not checked |
-| `medieval/song-of-roland/old_french_original.txt` | Bibliotheca Augustana, Mortier 1940 edition; status of the edited text not checked |
-| `modern/we/russian_original.txt` | az.lib.ru; first full Russian edition 1952; US status not checked |
 | `classical/iliad/greek_original.txt`, `classical/odyssey/greek_original.txt` | "Sacred Texts Archive"; the specific edition is unknown |
 | `chinese-classical/*/chinese_original.txt` | ctext.org and Chinese Wikisource; ancient texts, but ctext.org's terms for bulk extraction not checked |
 | `arabic-persian/rubaiyat/persian_original*.txt`, `arabic-persian/shahnameh/persian_original*.txt` | Ganjoor; medieval texts, site terms not checked |

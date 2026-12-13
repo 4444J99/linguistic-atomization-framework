@@ -12,11 +12,6 @@ classical:
     directory: classical/gilgamesh
     versions:
     - language: en
-      translator: R. Campbell Thompson
-      year: 1928
-      file: english_thompson_1928.txt
-      source: Project Gutenberg
-    - language: en
       translator: Morris Jastrow
       year: 1920
       file: english_jastrow_1920.txt
@@ -42,16 +37,19 @@ classical:
       year: 1898
       file: english_butler_1898.txt
       source: Project Gutenberg 2199
+      gutenberg_title: The Iliad
     - language: en
       translator: Alexander Pope
       year: 1715
       file: english_pope_1715.txt
       source: Project Gutenberg 6130
+      gutenberg_title: The Iliad
     - language: en
       translator: Andrew Lang, Walter Leaf, Ernest Myers
       year: 1883
       file: english_lang_1883.txt
       source: Project Gutenberg 3059
+      gutenberg_title: The Iliad
     - language: en
       translator: William Cowper
       year: 1791
@@ -80,15 +78,12 @@ classical:
       file: english_butler_1900.txt
       source: Project Gutenberg
     - language: en
-      translator: Alexander Pope
-      year: 1726
-      file: english_pope_1726.txt
-      source: Project Gutenberg 1727
-    - language: en
       translator: S.H. Butcher and Andrew Lang
       year: 1879
       file: english_lang_1879.txt
       source: Project Gutenberg 1728
+      gutenberg_title: The Odyssey of Homer
+      gutenberg_translator: S. H. Butcher, Andrew Lang
     - language: en
       translator: William Cowper
       year: 1791
@@ -96,7 +91,7 @@ classical:
       source: Project Gutenberg 24269
       lines: 16892
     status: available
-    translation_count: 4
+    translation_count: 3
   aeneid:
     title: The Aeneid
     original_title: Aeneis
@@ -113,13 +108,8 @@ classical:
       translator: John Dryden
       year: 1697
       file: english_dryden_1697.txt
-    - language: en
-      translator: John Conington
-      year: 1866
-      file: english_conington_1866.txt
-      source: Project Gutenberg 227
     status: available
-    translation_count: 2
+    translation_count: 1
   metamorphoses:
     title: Metamorphoses
     author: Ovid
@@ -127,17 +117,22 @@ classical:
     original_language: la
     script: latin
     directory: classical/metamorphoses
-    versions:
-    - language: la
-      version: original
-      file: latin_original.txt
-      source: Project Gutenberg 26073
-    - language: en
-      translator: Brookes More
-      year: 1922
-      file: english_brookes_1922.txt
-      source: Project Gutenberg 21765
-    status: available
+    parts:
+      books_i_vii:
+        translations:
+        - language: en
+          translator: Henry T. Riley
+          file: english_riley_books_i_vii.txt
+          source: Project Gutenberg 21765
+          gutenberg_title: The Metamorphoses of Ovid, Books I-VII
+      books_viii_xv:
+        translations:
+        - language: en
+          translator: Henry T. Riley
+          file: english_riley_books_viii_xv.txt
+          source: Project Gutenberg 26073
+          gutenberg_title: The Metamorphoses of Ovid, Books VIII-XV
+    status: partial
 hebrew:
   tanakh:
     title: Hebrew Bible (Tanakh)
@@ -161,22 +156,10 @@ hebrew:
       year: 1611
       file: english_kjv_1611.txt
       source: Project Gutenberg 10
-    - language: en
-      translator: American Standard Version committee
-      year: 1901
-      file: english_asv_1901.txt
-      source: Project Gutenberg 4010
-    - language: en
-      translator: John Nelson Darby
-      year: 1890
-      file: english_darby_1890.txt
-      source: Project Gutenberg 478
-    - language: en
-      translator: Robert Young
-      year: 1898
-      file: english_ylt_1898.txt
+      gutenberg_title: The King James Version of the Bible
+      gutenberg_translator: null
     status: available
-    translation_count: 4
+    translation_count: 1
 medieval:
   beowulf:
     title: Beowulf
@@ -198,6 +181,8 @@ medieval:
       year: 1892
       file: english_hall_1892.txt
       source: Project Gutenberg 16328
+      gutenberg_title: 'Beowulf: An Anglo-Saxon Epic Poem'
+      gutenberg_translator: J. Lesslie Hall
     - language: en
       translator: William Morris and A.J. Wyatt
       year: 1895
@@ -219,37 +204,41 @@ medieval:
       version: original
       file: italian_original.txt
       source: Project Gutenberg 1012
+      gutenberg_title: La Divina Commedia di Dante
     - language: en
       translator: Charles Eliot Norton
       year: 1891
       file: english_norton_1891.txt
       source: Project Gutenberg 1995-1997
       lines: 17518
+    - language: en
+      translator: Henry Wadsworth Longfellow
+      year: 1867
+      file: english_longfellow_complete.txt
+      source: Project Gutenberg 1004
+      gutenberg_title: Divine Comedy, Longfellow's Translation, Complete
     parts:
       inferno:
         translations:
-        - translator: Henry Wadsworth Longfellow
-          year: 1867
-          file: english_longfellow_inferno.txt
         - translator: Henry Francis Cary
           year: 1814
           file: english_cary_inferno.txt
+          source: Project Gutenberg 8789
+          gutenberg_title: The vision of hell.
       purgatorio:
         translations:
-        - translator: Henry Wadsworth Longfellow
-          year: 1867
-          file: english_longfellow_purgatorio.txt
         - translator: Henry Francis Cary
           year: 1814
           file: english_cary_purgatorio.txt
+          source: Project Gutenberg 8795
+          gutenberg_title: The Divine Comedy by Dante, Illustrated, Purgatory, Complete
       paradiso:
         translations:
-        - translator: Henry Wadsworth Longfellow
-          year: 1867
-          file: english_longfellow_paradiso.txt
         - translator: Henry Francis Cary
           year: 1814
           file: english_cary_paradiso.txt
+          source: Project Gutenberg 8799
+          gutenberg_title: The Divine Comedy by Dante, Illustrated, Paradise, Complete
     status: available
     translation_count: 3
   canterbury_tales:
@@ -274,18 +263,12 @@ medieval:
     script: latin
     directory: medieval/song-of-roland
     versions:
-    - language: fro
-      version: Oxford Manuscript
-      file: old_french_original.txt
-      source: Bibliotheca Augustana (Mortier 1940)
-      manuscript: Bodleian MS Digby 23
-      lines: 4004
     - language: en
-      translator: John O Hagan
-      year: 1880
-      file: english_ohagan_1880.txt
+      translator: C. K. Scott-Moncrieff
+      file: english_scott_moncrieff.txt
       source: Project Gutenberg 391
-    status: available
+      gutenberg_title: The Song of Roland
+    status: partial
     translation_count: 1
 renaissance:
   don_quixote:
@@ -301,11 +284,13 @@ renaissance:
       version: original
       file: spanish_original.txt
       source: Project Gutenberg 2000
+      gutenberg_title: Don Quijote
     - language: en
       translator: John Ormsby
       year: 1885
       file: english_ormsby_1885.txt
       source: Project Gutenberg 996
+      gutenberg_title: Don Quixote
     status: available
   the_prince:
     title: The Prince
@@ -321,6 +306,8 @@ renaissance:
       year: 1908
       file: english_marriott_1908.txt
       source: Project Gutenberg 1232
+      gutenberg_title: The Prince
+      gutenberg_translator: W. K. Marriott
     status: available
   hamlet:
     title: Hamlet
@@ -334,6 +321,7 @@ renaissance:
       version: First Folio
       file: english_original.txt
       source: Project Gutenberg 1524
+      gutenberg_title: Hamlet
     status: available
   paradise_lost:
     title: Paradise Lost
@@ -347,6 +335,7 @@ renaissance:
       version: 1674 edition
       file: english_original.txt
       source: Project Gutenberg 26
+      gutenberg_title: Paradise Lost
     status: available
 enlightenment:
   candide:
@@ -361,11 +350,14 @@ enlightenment:
       version: original
       file: french_original.txt
       source: Project Gutenberg 4650
+      gutenberg_title: Candide, ou l'optimisme
     - language: en
       translator: William F. Fleming
       year: 1918
       file: english_fleming_1918.txt
       source: Project Gutenberg 19942
+      gutenberg_title: Candide
+      gutenberg_translator: null
     status: available
   gullivers_travels:
     title: Gullivers Travels
@@ -379,6 +371,7 @@ enlightenment:
       version: original
       file: english_original.txt
       source: Project Gutenberg 829
+      gutenberg_title: Gulliver's Travels into Several Remote Nations of the World
     status: available
   faust:
     title: Faust
@@ -392,11 +385,13 @@ enlightenment:
       version: original
       file: german_original.txt
       source: Project Gutenberg 21000
+      gutenberg_title: 'Faust: Eine Tragödie [erster Teil]'
     - language: en
       translator: Bayard Taylor
       year: 1870
       file: english_taylor_1870.txt
       source: Project Gutenberg 14591
+      gutenberg_title: Faust [part 1]. Translated Into English in the Original Metres
     status: available
   pride_and_prejudice:
     title: Pride and Prejudice
@@ -410,6 +405,7 @@ enlightenment:
       version: original
       file: english_original.txt
       source: Project Gutenberg 1342
+      gutenberg_title: Pride and Prejudice
     status: available
 romantic:
   frankenstein:
@@ -424,6 +420,7 @@ romantic:
       version: 1831 revised edition
       file: english_original_1831.txt
       source: Project Gutenberg 84
+      gutenberg_title: Frankenstein; Or, The Modern Prometheus
     status: available
   les_miserables:
     title: Les Miserables
@@ -437,11 +434,14 @@ romantic:
       version: original
       file: french_original.txt
       source: Project Gutenberg 17489
+      gutenberg_title: 'Les misérables Tome I: Fantine'
     - language: en
       translator: Isabel Hapgood
       year: 1887
       file: english_hapgood_1887.txt
       source: Project Gutenberg 135
+      gutenberg_title: Les Misérables
+      gutenberg_translator: Isabel Florence Hapgood
     status: available
   eugene_onegin:
     title: Eugene Onegin
@@ -452,17 +452,13 @@ romantic:
     script: cyrillic
     directory: romantic/eugene-onegin
     versions:
-    - language: ru
-      version: original
-      file: russian_original.txt
-      source: az.lib.ru
-      lines: 8833
     - language: en
       translator: Henry Spalding
       year: 1881
       file: english_spalding_1881.txt
       source: Project Gutenberg 23997
-    status: available
+      gutenberg_title: Eugene Oneguine [Onegin]
+    status: partial
   moby_dick:
     title: Moby-Dick
     author: Herman Melville
@@ -475,6 +471,7 @@ romantic:
       version: original
       file: english_original.txt
       source: Project Gutenberg 2701
+      gutenberg_title: Moby Dick; Or, The Whale
     status: available
 modern:
   crime_and_punishment:
@@ -496,6 +493,7 @@ modern:
       year: 1914
       file: english_garnett_1914.txt
       source: Project Gutenberg 2554
+      gutenberg_title: Crime and Punishment
     status: available
   dubliners:
     title: Dubliners
@@ -509,6 +507,7 @@ modern:
       version: original
       file: english_original.txt
       source: Project Gutenberg 2814
+      gutenberg_title: Dubliners
     status: available
   the_trial:
     title: The Trial
@@ -519,16 +518,14 @@ modern:
     script: latin
     directory: modern/the-trial
     versions:
-    - language: de
-      version: original
-      file: german_original.txt
     - language: en
       translator: David Wyllie
       file: english_wyllie_pg7849.txt
       source: Project Gutenberg 7849
+      gutenberg_title: The Trial
       license: Copyrighted translation (David Wyllie), redistributed under the Project Gutenberg License; keep the PG header and licence in the file
       note: Previously mislabelled as the 1937 Willa and Edwin Muir translation
-    status: available
+    status: partial
   we:
     title: We
     original_title: Мы
@@ -538,17 +535,13 @@ modern:
     script: cyrillic
     directory: modern/we
     versions:
-    - language: ru
-      version: original
-      file: russian_original.txt
-      source: az.lib.ru
-      lines: 3747
     - language: en
       translator: Gregory Zilboorg
       year: 1924
       file: english_zilboorg_1924.txt
       source: Project Gutenberg 61963
-    status: available
+      gutenberg_title: We
+    status: partial
   les_fleurs_du_mal:
     title: Les Fleurs du Mal
     original_title: Les Fleurs du Mal
@@ -591,6 +584,8 @@ early_modern:
     - language: en
       version: First Folio
       file: original.txt
+      source: Project Gutenberg 23042
+      gutenberg_title: The Tempest
     status: available
 chinese_classical:
   analects:
@@ -611,6 +606,8 @@ chinese_classical:
       translator: James Legge
       year: 1861
       file: english_legge_1861.txt
+      source: Project Gutenberg 3330
+      gutenberg_title: The Analects of Confucius (from the Chinese Classics)
     status: available
   tao_te_ching:
     title: Tao Te Ching
@@ -630,6 +627,8 @@ chinese_classical:
       translator: James Legge
       year: 1891
       file: english_legge_1891.txt
+      source: Project Gutenberg 216
+      gutenberg_title: The Tao Teh King, or the Tao and its Characteristics
     - language: en
       translator: Dwight Goddard and Henri Borel
       year: 1919
@@ -662,6 +661,7 @@ chinese_classical:
       year: 1910
       file: english_giles_1910.txt
       source: Project Gutenberg 17405
+      gutenberg_title: The Art of War
     status: available
   journey_to_the_west:
     title: Journey to the West
@@ -695,11 +695,6 @@ sanskrit:
       license: CC BY-NC-SA 4.0 (GRETIL e-text, non-commercial; see corpus/NOTICE.md)
       lines: 31651
     - language: en
-      translator: Ralph T.H. Griffith
-      year: 1896
-      file: english_griffith_sample.txt
-      note: Sample - full text on sacred-texts.com
-    - language: en
       version: Book 1
       translator: Ralph T.H. Griffith
       year: 1896
@@ -719,6 +714,8 @@ sanskrit:
       translator: Kisari Mohan Ganguli
       year: 1896
       file: english_ganguli_sample.txt
+      source: Project Gutenberg 7864
+      gutenberg_title: The Mahabharata of Krishna-Dwaipayana Vyasa Translated into English Prose
       note: Sample - full 18-book translation on sacred-texts.com
     status: partial
   ramayana:
@@ -735,6 +732,8 @@ sanskrit:
       year: 1874
       file: english_griffith_1874.txt
       source: Project Gutenberg 24869
+      gutenberg_title: The Rámáyan of Válmíki, translated into English verse
+      gutenberg_translator: Ralph T. H. Griffith
     status: available
   bhagavad_gita:
     title: Bhagavad Gita
@@ -755,8 +754,10 @@ sanskrit:
       translator: Edwin Arnold
       year: 1885
       file: english_arnold_1885.txt
-      title: The Song Celestial
       source: Project Gutenberg 2388
+      gutenberg_title: The Song Celestial; Or, Bhagavad-Gîtâ (from the Mahâbhârata)
+      gutenberg_translator: Sir Edwin Arnold
+      title: The Song Celestial
     - language: en
       translator: Annie Besant
       year: 1895
@@ -791,6 +792,8 @@ arabic_persian:
       year: 1861
       file: english_rodwell_1861.txt
       source: Project Gutenberg 3434
+      gutenberg_title: The Koran (Al-Qur'an)
+      gutenberg_translator: J. M. Rodwell
     - language: en
       translator: Marmaduke Pickthall
       year: 1930
@@ -827,12 +830,8 @@ arabic_persian:
       translator: Edward William Lane
       file: english_lane_vol1.txt
       source: Project Gutenberg 34206
-    - language: en
-      translator: Edward Lane
-      year: 1838
-      file: english_lane_1838.txt
-      source: Project Gutenberg 51931
-    status: available
+      gutenberg_title: The Thousand and One Nights, Vol. I.
+    status: partial
     translation_count: 1
   rubaiyat:
     title: Rubaiyat of Omar Khayyam
@@ -853,6 +852,7 @@ arabic_persian:
       year: 1859
       file: english_fitzgerald_1859.txt
       source: Project Gutenberg 246
+      gutenberg_title: The Rubaiyat of Omar Khayyam
     status: available
   conference_of_the_birds:
     title: The Conference of the Birds
@@ -960,8 +960,8 @@ japanese:
       lines: 1080
 statistics:
   total_texts: 46
-  available_texts: 42
+  available_texts: 36
   planned_texts: 1
-  partial_texts: 3
-  total_files: 99
-  total_translations: 58
+  partial_texts: 9
+  total_files: 85
+  total_translations: 49

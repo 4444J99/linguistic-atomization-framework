@@ -122,7 +122,7 @@ LingFrame performs **computational rhetorical analysis** through five interconne
 
 ## The Global Canonical Corpus
 
-LingFrame ships with a curated corpus of **46 canonical works** across **99 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
+LingFrame ships with a curated corpus of **46 canonical works** across **85 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
 
 **Provenance and licences.** The corpus is *not* entirely public domain, and the repository's MIT licence does not cover it. Per corpus:
 
@@ -139,20 +139,20 @@ See [corpus/NOTICE.md](corpus/NOTICE.md) for per-file sources, terms and require
 
 | Tradition | Works | Example Texts |
 |-----------|-------|---------------|
-| **Classical Greek & Latin** | Iliad, Odyssey, Aeneid, Metamorphoses | Homer (Butler, 1898), Virgil (Latin original + Dryden, 1697 + Conington, 1866), Ovid |
-| **Ancient Near Eastern** | Epic of Gilgamesh | Jastrow (1920), Thompson (1928) |
-| **Arabic-Persian** | Quran, Arabian Nights, Rubaiyat, Conference of the Birds, Shahnameh | Arabic original + 4 English translations (Pickthall, Rodwell, Sale, Yusuf Ali); FitzGerald; Persian originals |
+| **Classical Greek & Latin** | Iliad, Odyssey, Aeneid, Metamorphoses | Homer (Butler), Virgil (Latin and Dryden), Ovid (Riley, Books I–VII and VIII–XV) |
+| **Ancient Near Eastern** | Epic of Gilgamesh | Jastrow and Clay (1920) |
+| **Arabic-Persian** | Quran, Arabian Nights, Rubaiyat, Conference of the Birds, Shahnameh | Quran (Arabic + four English translations), Arabian Nights (Lane, vol. I), Rubaiyat (FitzGerald) |
 | **Chinese Classical** | Tao Te Ching, Analects, Art of War, Journey to the West | Chinese originals + multiple translations (Legge, Goddard, Medhurst, Giles) |
 | **Sanskrit** | Bhagavad Gita, Mahabharata, Ramayana, Rigveda | Sanskrit originals + English translations |
-| **Hebrew** | Tanakh | Hebrew original + English translations |
+| **Hebrew** | Tanakh | Hebrew (Westminster Leningrad Codex) and King James English |
 | **Japanese** | Tale of Genji, Heike Monogatari, Kojiki, Oku no Hosomichi | Japanese originals + English translations |
 | **Medieval European** | Beowulf, Canterbury Tales, Divine Comedy, Song of Roland | Old English, Middle English, Italian originals + translations |
 | **Renaissance** | Don Quixote, The Prince, Hamlet, The Tempest | Shakespeare (First Folio, 1623), Machiavelli, Cervantes |
 | **Enlightenment** | Candide, Gulliver's Travels, Paradise Lost | Voltaire, Swift, Milton |
-| **Romantic** | Frankenstein, Pride and Prejudice, Faust, Les Fleurs du Mal, Eugene Onegin, Les Miserables | Shelley, Austen, Goethe, Baudelaire, Pushkin (Russian original), Hugo |
-| **Modern** | Moby-Dick, Crime and Punishment, Madame Bovary, Dubliners, The Trial, We | Melville, Dostoevsky (Russian original), Flaubert, Joyce, Kafka, Zamyatin |
+| **Romantic** | Frankenstein, Pride and Prejudice, Faust, Les Fleurs du Mal, Eugene Onegin, Les Miserables | Shelley, Austen, Goethe, Baudelaire, Pushkin (Spalding), Hugo |
+| **Modern** | Moby-Dick, Crime and Punishment, Madame Bovary, Dubliners, The Trial, We | Melville, Dostoevsky (Russian original), Flaubert, Joyce, Kafka (Wyllie), Zamyatin (Zilboorg) |
 
-> **Known problem:** several indexed files hold a different book or translation than the index names, so check a file's header before relying on an analysis of it. Tracked in [issue #58](https://github.com/4444J99/linguistic-atomization-framework/issues/58).
+> CI checks the title, translator and eBook number of indexed files that carry a Project Gutenberg header. Files with stripped headers and files from other sources still need source checks before they are used as evidence.
 
 ### Corpus Design Principles
 
