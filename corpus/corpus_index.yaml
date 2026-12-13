@@ -90,8 +90,14 @@ classical:
       file: english_cowper_1791.txt
       source: Project Gutenberg 24269
       lines: 16892
+    - language: en
+      translator: Alexander Pope
+      year: 1726
+      file: english_pope_1726.txt
+      source: Project Gutenberg 3160
+      gutenberg_title: The Odyssey
     status: available
-    translation_count: 3
+    translation_count: 4
   aeneid:
     title: The Aeneid
     original_title: Aeneis
@@ -108,8 +114,15 @@ classical:
       translator: John Dryden
       year: 1697
       file: english_dryden_1697.txt
+    - language: en
+      version: prose, ed. Edgar S. Shumway
+      translator: John Conington
+      year: 1910
+      file: english_conington_prose_1910.txt
+      source: Project Gutenberg 73488
+      gutenberg_title: "The \u00c6neid of Virgil translated into English prose"
     status: available
-    translation_count: 1
+    translation_count: 2
   metamorphoses:
     title: Metamorphoses
     author: Ovid
@@ -232,6 +245,11 @@ medieval:
           file: english_cary_purgatorio.txt
           source: Project Gutenberg 8795
           gutenberg_title: The Divine Comedy by Dante, Illustrated, Purgatory, Complete
+        - translator: Henry Wadsworth Longfellow
+          year: 1867
+          file: english_longfellow_purgatorio.txt
+          source: Project Gutenberg 1002
+          gutenberg_title: Divine Comedy, Longfellow's Translation, Purgatory
       paradiso:
         translations:
         - translator: Henry Francis Cary
@@ -239,6 +257,11 @@ medieval:
           file: english_cary_paradiso.txt
           source: Project Gutenberg 8799
           gutenberg_title: The Divine Comedy by Dante, Illustrated, Paradise, Complete
+        - translator: Henry Wadsworth Longfellow
+          year: 1867
+          file: english_longfellow_paradiso.txt
+          source: Project Gutenberg 1003
+          gutenberg_title: Divine Comedy, Longfellow's Translation, Paradise
     status: available
     translation_count: 3
   canterbury_tales:
@@ -518,6 +541,11 @@ modern:
     script: latin
     directory: modern/the-trial
     versions:
+    - language: de
+      version: original
+      file: german_original.txt
+      source: Project Gutenberg 69327
+      gutenberg_title: 'Der Prozess: Roman'
     - language: en
       translator: David Wyllie
       file: english_wyllie_pg7849.txt
@@ -525,7 +553,7 @@ modern:
       gutenberg_title: The Trial
       license: Copyrighted translation (David Wyllie), redistributed under the Project Gutenberg License; keep the PG header and licence in the file
       note: Previously mislabelled as the 1937 Willa and Edwin Muir translation
-    status: partial
+    status: available
   we:
     title: We
     original_title: Мы
@@ -960,8 +988,8 @@ japanese:
       lines: 1080
 statistics:
   total_texts: 46
-  available_texts: 36
+  available_texts: 37
   planned_texts: 1
-  partial_texts: 9
-  total_files: 85
-  total_translations: 49
+  partial_texts: 8
+  total_files: 90
+  total_translations: 53
