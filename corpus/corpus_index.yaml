@@ -699,6 +699,12 @@ sanskrit:
       year: 1896
       file: english_griffith_sample.txt
       note: Sample - full text on sacred-texts.com
+    - language: en
+      version: Book 1
+      translator: Ralph T.H. Griffith
+      year: 1896
+      file: english_griffith_1896_book1.txt
+      source: sacred-texts.com
     status: partial
   mahabharata:
     title: Mahabharata
@@ -817,17 +823,17 @@ arabic_persian:
     directory: arabic-persian/arabian-nights
     versions:
     - language: en
-      translator: Richard Burton
-      year: 1885
-      volumes: 16
-      source: Project Gutenberg 34206-34221
+      version: Vol. I
+      translator: Edward William Lane
+      file: english_lane_vol1.txt
+      source: Project Gutenberg 34206
     - language: en
       translator: Edward Lane
       year: 1838
       file: english_lane_1838.txt
       source: Project Gutenberg 51931
     status: available
-    translation_count: 2
+    translation_count: 1
   rubaiyat:
     title: Rubaiyat of Omar Khayyam
     original_title: رباعیات عمر خیام
@@ -856,10 +862,7 @@ arabic_persian:
     original_language: fa
     script: arabic
     directory: arabic-persian/conference-of-birds
-    status: planned
-  conference_of_birds:
-    title: Conference of the Birds (Mantiq ut-Tair)
-    author: Farid ud-Din Attar
+    status: available
     versions:
     - language: en
       translator: Edward FitzGerald
@@ -867,6 +870,24 @@ arabic_persian:
       file: english_fitzgerald_1889.txt
       source: sacred-texts.com
       lines: 1412
+  shahnameh:
+    title: Shahnameh
+    original_title: شاهنامه
+    author: Ferdowsi
+    period: c. 977-1010 CE
+    original_language: fa
+    script: arabic
+    directory: arabic-persian/shahnameh
+    versions:
+    - language: fa
+      version: original
+      file: persian_original.txt
+      source: Ganjoor
+    - language: fa
+      version: seed excerpt
+      file: persian_original_seed.txt
+      source: Ganjoor
+    status: partial
 japanese:
   tale_of_genji:
     title: The Tale of Genji
@@ -938,9 +959,9 @@ japanese:
       source: Aozora Bunko (card 61619)
       lines: 1080
 statistics:
-  total_texts: 41
-  available_texts: 37
-  planned_texts: 2
-  partial_texts: 2
-  total_files: 100
-  total_translations: 60
+  total_texts: 46
+  available_texts: 42
+  planned_texts: 1
+  partial_texts: 3
+  total_files: 99
+  total_translations: 58
