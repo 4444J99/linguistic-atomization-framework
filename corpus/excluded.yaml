@@ -1,0 +1,60 @@
+# Text files under corpus/ that are deliberately not versions of any indexed work.
+# tests/test_corpus_index.py requires every .txt to be in corpus_index.yaml or here.
+excluded:
+- path: arabic-persian/arabian-nights/english_burton_vol1.txt
+  reason: >-
+    Misidentified download. The file header reads: The Thousand and One Nights, Vol. I (Edward William Lane), not Burton.
+- path: arabic-persian/arabian-nights/english_burton_vol2.txt
+  reason: >-
+    Misidentified download. The file header reads: The Joy of Living (Sudermann).
+- path: arabic-persian/arabian-nights/english_burton_vol3.txt
+  reason: >-
+    Misidentified download. The file header reads: The Law of Hemlock Mountain (Lundsford).
+- path: arabic-persian/arabian-nights/english_burton_vol4.txt
+  reason: >-
+    Misidentified download. The file header reads: Encyclopaedia Britannica, 11th ed., "Arundel" to "Athens".
+- path: arabic-persian/arabian-nights/english_burton_vol5.txt
+  reason: >-
+    Misidentified download. The file header reads: Cathedral Cities of England (Gilbert).
+- path: arabic-persian/arabian-nights/english_burton_vol6.txt
+  reason: >-
+    Misidentified download. The file header reads: A Treatise on Physiology and Hygiene (Hutchison).
+- path: arabic-persian/arabian-nights/english_burton_vol7.txt
+  reason: >-
+    Misidentified download. The file header reads: L'Illustration, No. 0005.
+- path: arabic-persian/arabian-nights/english_burton_vol8.txt
+  reason: >-
+    Misidentified download. The file header reads: Kort og sandfærdig Beretning om den vidtudraabte Besættelse udi Thisted.
+- path: arabic-persian/arabian-nights/english_burton_vol9.txt
+  reason: >-
+    Misidentified download. The file header reads: Francis Beaumont: Dramatist (Gayley).
+- path: arabic-persian/arabian-nights/english_burton_vol10.txt
+  reason: >-
+    Misidentified download. The file header reads: Shadowings (Hearn).
+- path: arabic-persian/arabian-nights/english_burton_vol11.txt
+  reason: >-
+    Misidentified download. The file header reads: Notes of a staff officer of our First New Jersey Brigade (Grubb).
+- path: arabic-persian/arabian-nights/english_burton_vol12.txt
+  reason: >-
+    Misidentified download. The file header reads: The Life and Public Services of James A. Garfield (Brown).
+- path: arabic-persian/arabian-nights/english_burton_vol13.txt
+  reason: >-
+    Misidentified download. The file header reads: Hildegarde's Home (Richards).
+- path: arabic-persian/arabian-nights/english_burton_vol14.txt
+  reason: >-
+    Misidentified download. The file header reads: The Enchanted Castle (Nesbit).
+- path: arabic-persian/arabian-nights/english_burton_vol15.txt
+  reason: >-
+    Misidentified download. The file header reads: Two Royal Foes (Madden).
+- path: arabic-persian/arabian-nights/english_burton_vol16.txt
+  reason: >-
+    Misidentified download. The file header reads: Electricity and Magnetism (Gray).
+- path: medieval/inferno/english_longfellow.txt
+  reason: >-
+    Second copy of the Inferno; the Divine Comedy entry already carries Longfellow under parts.inferno.
+- path: medieval/inferno/italian_original.txt
+  reason: >-
+    Second copy of the Inferno; the Divine Comedy entry already carries the Italian original.
+- path: sanskrit/rigveda/english_griffith_1896.txt
+  reason: >-
+    Not a text: a terminal pager capture of the Book 1 file, with a line-number gutter and a local path header.

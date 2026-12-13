@@ -122,7 +122,7 @@ LingFrame performs **computational rhetorical analysis** through five interconne
 
 ## The Global Canonical Corpus
 
-LingFrame ships with a curated corpus of **46 canonical works** across **115 text files** spanning **12 literary traditions** and four millennia of human literary production.
+LingFrame ships with a curated corpus of **46 canonical works** across **98 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
 
 **Provenance and licences.** The corpus is *not* entirely public domain, and the repository's MIT licence does not cover it. Per corpus:
 
@@ -141,7 +141,7 @@ See [corpus/NOTICE.md](corpus/NOTICE.md) for per-file sources, terms and require
 |-----------|-------|---------------|
 | **Classical Greek & Latin** | Iliad, Odyssey, Aeneid, Metamorphoses | Homer (Butler, 1898), Virgil (Latin original + Dryden, 1697 + Conington, 1866), Ovid |
 | **Ancient Near Eastern** | Epic of Gilgamesh | Jastrow (1920), Thompson (1928) |
-| **Arabic-Persian** | Quran, Arabian Nights, Rubaiyat, Conference of the Birds | Arabic original + 4 English translations (Pickthall, Rodwell, Sale, Yusuf Ali); Burton (16 vols); Fitzgerald |
+| **Arabic-Persian** | Quran, Arabian Nights, Rubaiyat, Conference of the Birds, Shahnameh | Arabic original + 4 English translations (Pickthall, Rodwell, Sale, Yusuf Ali); FitzGerald; Persian originals |
 | **Chinese Classical** | Tao Te Ching, Analects, Art of War, Journey to the West | Chinese originals + multiple translations (Legge, Goddard, Medhurst, Giles) |
 | **Sanskrit** | Bhagavad Gita, Mahabharata, Ramayana, Rigveda | Sanskrit originals + English translations |
 | **Hebrew** | Tanakh | Hebrew original + English translations |
@@ -151,6 +151,8 @@ See [corpus/NOTICE.md](corpus/NOTICE.md) for per-file sources, terms and require
 | **Enlightenment** | Candide, Gulliver's Travels, Paradise Lost | Voltaire, Swift, Milton |
 | **Romantic** | Frankenstein, Pride and Prejudice, Faust, Les Fleurs du Mal, Eugene Onegin, Les Miserables | Shelley, Austen, Goethe, Baudelaire, Pushkin (Russian original), Hugo |
 | **Modern** | Moby-Dick, Crime and Punishment, Madame Bovary, Dubliners, The Trial, We | Melville, Dostoevsky (Russian original), Flaubert, Joyce, Kafka, Zamyatin |
+
+> **Known problem:** several indexed files hold a different book or translation than the index names, so check a file's header before relying on an analysis of it. Tracked in [issue #58](https://github.com/4444J99/linguistic-atomization-framework/issues/58).
 
 ### Corpus Design Principles
 
@@ -215,7 +217,7 @@ linguistic-atomization-framework/
 │   ├── main.py                   # Full CLI (atomize, analyze, visualize, migrate, etc.)
 │   └── simple.py                 # Simplified one-command interface
 │
-├── corpus/                       # 46 works, 115 files, 12 traditions
+├── corpus/                       # 46 works, 98 indexed files, 12 traditions
 │   ├── classical/                # Greek & Latin
 │   ├── arabic-persian/           # Quran, Arabian Nights, Rubaiyat, etc.
 │   ├── chinese-classical/        # Tao Te Ching, Analects, Art of War, etc.
