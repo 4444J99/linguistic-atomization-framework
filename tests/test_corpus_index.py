@@ -66,7 +66,11 @@ def test_every_text_file_is_listed_or_excluded():
 
 
 def test_every_exclusion_gives_a_reason():
-    assert [e["path"] for e in _excluded() if not str(e.get("reason", "")).strip()] == []
+    def has_reason(entry):
+        reason = entry.get("reason")
+        return isinstance(reason, str) and bool(reason.strip())
+
+    assert [e["path"] for e in _excluded() if not has_reason(e)] == []
 
 
 def _counts():

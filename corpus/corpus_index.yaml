@@ -823,6 +823,11 @@ arabic_persian:
     directory: arabic-persian/arabian-nights
     versions:
     - language: en
+      version: Vol. I
+      translator: Edward William Lane
+      file: english_lane_vol1.txt
+      source: Project Gutenberg 34206
+    - language: en
       translator: Edward Lane
       year: 1838
       file: english_lane_1838.txt
@@ -958,5 +963,5 @@ statistics:
   available_texts: 42
   planned_texts: 1
   partial_texts: 3
-  total_files: 98
-  total_translations: 57
+  total_files: 99
+  total_translations: 58

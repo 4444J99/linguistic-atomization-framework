@@ -1,9 +1,6 @@
 # Text files under corpus/ that are deliberately not versions of any indexed work.
 # tests/test_corpus_index.py requires every .txt to be in corpus_index.yaml or here.
 excluded:
-- path: arabic-persian/arabian-nights/english_burton_vol1.txt
-  reason: >-
-    Misidentified download. The file header reads: The Thousand and One Nights, Vol. I (Edward William Lane), not Burton.
 - path: arabic-persian/arabian-nights/english_burton_vol2.txt
   reason: >-
     Misidentified download. The file header reads: The Joy of Living (Sudermann).
