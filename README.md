@@ -122,7 +122,7 @@ LingFrame performs **computational rhetorical analysis** through five interconne
 
 ## The Global Canonical Corpus
 
-LingFrame ships with a curated corpus of **46 canonical works** across **85 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
+LingFrame ships with a curated corpus of **46 canonical works** across **90 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
 
 **Provenance and licences.** The corpus is *not* entirely public domain, and the repository's MIT licence does not cover it. Per corpus:
 
@@ -139,7 +139,7 @@ See [corpus/NOTICE.md](corpus/NOTICE.md) for per-file sources, terms and require
 
 | Tradition | Works | Example Texts |
 |-----------|-------|---------------|
-| **Classical Greek & Latin** | Iliad, Odyssey, Aeneid, Metamorphoses | Homer (Butler), Virgil (Latin and Dryden), Ovid (Riley, Books I–VII and VIII–XV) |
+| **Classical Greek & Latin** | Iliad, Odyssey, Aeneid, Metamorphoses | Homer (Butler and Pope), Virgil (Latin, Dryden and Conington), Ovid (Riley, Books I–VII and VIII–XV) |
 | **Ancient Near Eastern** | Epic of Gilgamesh | Jastrow and Clay (1920) |
 | **Arabic-Persian** | Quran, Arabian Nights, Rubaiyat, Conference of the Birds, Shahnameh | Quran (Arabic + four English translations), Arabian Nights (Lane, vol. I), Rubaiyat (FitzGerald) |
 | **Chinese Classical** | Tao Te Ching, Analects, Art of War, Journey to the West | Chinese originals + multiple translations (Legge, Goddard, Medhurst, Giles) |
@@ -150,7 +150,7 @@ See [corpus/NOTICE.md](corpus/NOTICE.md) for per-file sources, terms and require
 | **Renaissance** | Don Quixote, The Prince, Hamlet, The Tempest | Shakespeare (First Folio, 1623), Machiavelli, Cervantes |
 | **Enlightenment** | Candide, Gulliver's Travels, Paradise Lost | Voltaire, Swift, Milton |
 | **Romantic** | Frankenstein, Pride and Prejudice, Faust, Les Fleurs du Mal, Eugene Onegin, Les Miserables | Shelley, Austen, Goethe, Baudelaire, Pushkin (Spalding), Hugo |
-| **Modern** | Moby-Dick, Crime and Punishment, Madame Bovary, Dubliners, The Trial, We | Melville, Dostoevsky (Russian original), Flaubert, Joyce, Kafka (Wyllie), Zamyatin (Zilboorg) |
+| **Modern** | Moby-Dick, Crime and Punishment, Madame Bovary, Dubliners, The Trial, We | Melville, Dostoevsky (Russian original), Flaubert, Joyce, Kafka (German original and Wyllie), Zamyatin (Zilboorg) |
 
 > CI checks the title, translator and eBook number of indexed files that carry a Project Gutenberg header. Files with stripped headers and files from other sources still need source checks before they are used as evidence.
 
@@ -217,7 +217,7 @@ linguistic-atomization-framework/
 │   ├── main.py                   # Full CLI (atomize, analyze, visualize, migrate, etc.)
 │   └── simple.py                 # Simplified one-command interface
 │
-├── corpus/                       # 46 works, 99 indexed files, 12 traditions
+├── corpus/                       # 46 works, 90 indexed files, 12 traditions
 │   ├── classical/                # Greek & Latin
 │   ├── arabic-persian/           # Quran, Arabian Nights, Rubaiyat, etc.
 │   ├── chinese-classical/        # Tao Te Ching, Analects, Art of War, etc.

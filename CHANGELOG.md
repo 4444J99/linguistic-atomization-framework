@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Platinum Sprint: CI/CD workflow, standardized badge row, ADR documentation
 - Initial CHANGELOG following Keep a Changelog format
+- Header-verified Project Gutenberg texts: Pope's Odyssey (#3160), Conington's prose Aeneid (#73488), Longfellow's Purgatorio and Paradiso (#1002, #1003) and Kafka's Der Prozess in German (#69327) (#58)
 
 ## [1.0.1] - 2026-10-06
 

@@ -21,6 +21,20 @@ and its exact title in `gutenberg_title`. Use `gutenberg_translator` only when t
 differs from the display credit, including `null` when the header gives no translator. CI checks
 these values against the file preamble. A stripped header cannot establish source identity.
 
+### Texts added for #58 (checked 2026-12-13)
+
+Each is the unmodified Project Gutenberg download, header and licence included. None carries
+Project Gutenberg's "copyrighted eBook" notice. The public-domain basis is publication before
+1931, which applies to the United States only.
+
+| File | Project Gutenberg eBook | First publication relied on |
+|---|---|---|
+| `classical/odyssey/english_pope_1726.txt` | #3160, tr. Alexander Pope | 1725-1726 |
+| `classical/aeneid/english_conington_prose_1910.txt` | #73488, tr. John Conington, ed. Edgar S. Shumway | this edition, 1910 |
+| `medieval/divine-comedy/english_longfellow_purgatorio.txt` | #1002, tr. H. W. Longfellow | 1867 |
+| `medieval/divine-comedy/english_longfellow_paradiso.txt` | #1003, tr. H. W. Longfellow | 1867 |
+| `modern/the-trial/german_original.txt` | #69327, Franz Kafka, *Der Prozess* | 1925 |
+
 ## 2. Files under their own terms
 
 ### OpenScriptures Hebrew Bible (morphhb): `hebrew/tanakh/hebrew_masoretic.txt`
