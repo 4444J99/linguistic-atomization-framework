@@ -1,7 +1,6 @@
 """Unit tests for corpus observatory index loading and collision prevention."""
 
 from pathlib import Path
-import pytest
 import yaml
 
 from app.components.corpus_observatory import load_corpus_index

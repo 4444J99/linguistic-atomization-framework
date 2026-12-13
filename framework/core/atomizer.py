@@ -17,7 +17,7 @@ import json
 import re
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 from .ontology import (
     Atom,
@@ -26,8 +26,8 @@ from .ontology import (
     Corpus,
     Document,
 )
-from .tokenizers import TokenizerFactory, TokenizerConfig, get_tokenizer, tokenize_sentences
-from .language import detect_language, detect_script, detect_all
+from .tokenizers import TokenizerFactory, TokenizerConfig
+from .language import detect_all
 from ..loaders import PDFLoader
 
 

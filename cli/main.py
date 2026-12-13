@@ -23,7 +23,7 @@ import shutil
 import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 try:
     from framework import __version__ as FRAMEWORK_VERSION
@@ -159,23 +159,8 @@ def setup_framework():
     # Discover domains
     registry.discover_domains(DOMAINS_DIR)
 
-    # Import analysis modules to trigger registration
-    from framework.analysis import (
-        SemanticAnalysis,
-        TemporalAnalysis,
-        SentimentAnalysis,
-        EntityAnalysis,
-        EvaluationAnalysis,
-    )
-
-    # Import visualization adapters to trigger registration
-    from framework.visualization import (
-        ForceGraphAdapter,
-        SankeyAdapter,
-        SentimentChartAdapter,
-        EntityBrowserAdapter,
-        EvaluationDashboardAdapter,
-    )
+    # Importing these packages registers the analysis modules and adapters.
+    from framework import analysis, visualization  # noqa: F401
 
     return registry
 
@@ -222,7 +207,6 @@ def cmd_atomize(args: argparse.Namespace) -> int:
     from framework.core import Atomizer, AtomizationSchema
 
     # Get schema with naming configuration
-    schema_name = config.get("atomization", {}).get("schema", "default")
     schema = AtomizationSchema.default()
 
     # Apply naming configuration from project config
@@ -310,7 +294,7 @@ def cmd_analyze_project(args: argparse.Namespace) -> int:
     config, project_dir = load_project_config(args.project)
     reg = setup_framework()
 
-    from framework.core import Atomizer, Pipeline
+    from framework.core import Atomizer
 
     # Load atomized corpus
     raw_dir = project_dir / config.get("output", {}).get("raw_dir", "data/raw")

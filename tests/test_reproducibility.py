@@ -5,9 +5,7 @@ These tests verify that analysis runs can be tracked and verified
 for scholarly reproducibility.
 """
 
-import pytest
 import json
-from pathlib import Path
 from framework.core.reproducibility import (
     InputFingerprint,
     EnvironmentInfo,

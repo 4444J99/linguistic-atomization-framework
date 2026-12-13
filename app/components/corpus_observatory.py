@@ -12,7 +12,7 @@ import streamlit as st
 from pathlib import Path
 import re
 import yaml
-from typing import Optional, Dict, List, Any
+from typing import Optional, Dict
 
 # Script to emoji/flag mapping for visual display
 SCRIPT_DISPLAY = {

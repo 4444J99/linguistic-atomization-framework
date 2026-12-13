@@ -14,7 +14,7 @@ determines actual applicability and priority.
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any, Dict, List, Optional
 
 from .suggestions import Suggestion, SuggestionPriority, SuggestionType
@@ -147,7 +147,6 @@ class QuickWinExtractor:
 
         # Analyze step scores to identify improvement areas
         steps = evaluation_output.get("data", {}).get("steps", [])
-        summary = evaluation_output.get("summary", {})
 
         # Build candidate list based on scores
         for step in steps:

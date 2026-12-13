@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from abc import abstractmethod
 from datetime import datetime
-from typing import Any, Callable, Dict, Generator, List, Optional, Tuple
+from typing import Any, Dict, Generator, List, Optional, Tuple
 
 from ..core.ontology import (
     AnalysisModule,
@@ -19,7 +19,6 @@ from ..core.ontology import (
     Document,
     DomainProfile,
 )
-from ..core.registry import registry
 
 
 class BaseAnalysisModule(AnalysisModule):

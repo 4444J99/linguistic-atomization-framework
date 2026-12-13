@@ -59,6 +59,19 @@ Homepage = "https://github.com/4444J99/linguistic-atomization-framework"
 Repository = "https://github.com/4444J99/linguistic-atomization-framework.git"
 "Bug Tracker" = "https://github.com/4444J99/linguistic-atomization-framework/issues"
 
+[tool.ruff]
+# Dated snapshots kept for provenance; they are not maintained.
+extend-exclude = [".legacy", "legacy"]
+
+[tool.ruff.lint]
+# Pinned so a ruff upgrade cannot change which rules block CI.
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+# These set up sys.path or a notebook kernel before importing.
+"app/streamlit_app.py" = ["E402"]
+"framework/notebooks/templates/*.ipynb" = ["E402"]
+
 [tool.setuptools]
 # Only files listed in package-data below are shipped (no MANIFEST/SCM auto-inclusion).
 include-package-data = false

@@ -11,10 +11,9 @@ initially - they track improvement over time.
 import pytest
 import yaml
 from pathlib import Path
-from typing import Any
 from dataclasses import dataclass
 from datetime import datetime
-from framework.core.ontology import Corpus, Document, Atom, AtomLevel, AtomizationSchema
+from framework.core.ontology import Corpus, Document, AtomLevel, AtomizationSchema
 from framework.core.atomizer import Atomizer
 
 
@@ -267,7 +266,7 @@ class TestValidationReport:
                 report["samples_by_module"][module] = 0
             report["samples_by_module"][module] += 1
 
-        print(f"\n=== Validation Data Summary ===")
+        print("\n=== Validation Data Summary ===")
         print(f"Total gold standard samples: {report['total_samples']}")
         for module, count in report["samples_by_module"].items():
             print(f"  {module}: {count} samples")

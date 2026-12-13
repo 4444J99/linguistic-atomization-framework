@@ -223,7 +223,7 @@ class TestCONLLExporter:
         assert "# Title:" in result
 
         # Check data lines contain tabs
-        lines = [l for l in result.split("\n") if l and not l.startswith("#")]
+        lines = [ln for ln in result.split("\n") if ln and not ln.startswith("#")]
         for line in lines:
             assert "\t" in line
 

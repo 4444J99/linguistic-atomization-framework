@@ -17,7 +17,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -426,7 +426,7 @@ class SuggestionGenerator:
                         original_text=None,
                         issue=f"Low score in {step_name} ({score:.0f}/100)",
                         suggestion=f"Focus improvement efforts on {step_name} analysis area.",
-                        rationale=f"This area scored significantly below average and offers high improvement potential.",
+                        rationale="This area scored significantly below average and offers high improvement potential.",
                         step_source="metrics",
                         confidence=1 - (score / 100),
                     ))

@@ -27,23 +27,8 @@ def setup_framework():
     # Discover domains
     registry.discover_domains(DOMAINS_DIR)
 
-    # Import analysis modules
-    from framework.analysis import (
-        SemanticAnalysis,
-        TemporalAnalysis,
-        SentimentAnalysis,
-        EntityAnalysis,
-        EvaluationAnalysis,
-    )
-
-    # Import visualization adapters
-    from framework.visualization import (
-        ForceGraphAdapter,
-        SankeyAdapter,
-        SentimentChartAdapter,
-        EntityBrowserAdapter,
-        EvaluationDashboardAdapter,
-    )
+    # Importing these packages registers the analysis modules and adapters.
+    from framework import analysis, visualization  # noqa: F401
 
     return registry
 
@@ -158,7 +143,7 @@ def run_analysis(
 
         return results
 
-    except Exception as e:
+    except Exception:
         import traceback
         traceback.print_exc()
         return None

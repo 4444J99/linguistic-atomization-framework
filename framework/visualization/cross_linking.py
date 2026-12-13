@@ -9,8 +9,7 @@ Provides URL-based linking between different visualization types, allowing users
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
-from pathlib import Path
+from typing import Any, Dict
 import json
 
 

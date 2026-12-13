@@ -10,7 +10,6 @@ Compares original texts with their translations to identify:
 
 from __future__ import annotations
 
-from collections import defaultdict
 from importlib.util import find_spec
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple

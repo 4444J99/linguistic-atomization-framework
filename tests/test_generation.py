@@ -5,16 +5,13 @@ These tests verify that the generation layer correctly maps
 findings to suggestions and extracts actionable quick wins.
 """
 
-import pytest
 from framework.generation.suggestions import (
-    SuggestionGenerator,
     Suggestion,
     SuggestionType,
     SuggestionPriority,
     SUGGESTION_TEMPLATES,
 )
 from framework.generation.quick_wins import (
-    QuickWinExtractor,
     QuickWin,
     QUICK_WIN_TEMPLATES,
 )

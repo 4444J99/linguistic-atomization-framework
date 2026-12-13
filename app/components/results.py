@@ -11,11 +11,8 @@ import streamlit as st
 from typing import Any, Dict
 
 from framework.output.terminology import (
-    friendly,
     interpret_score,
-    score_to_percentage,
     get_phase_icon,
-    get_step_icon,
 )
 
 
@@ -115,7 +112,6 @@ def render_details_tab(report, results: Dict[str, Any]):
 
     # Render each phase as an expandable section
     for section in report.sections:
-        phase_class = section.id
         icon = section.icon or get_phase_icon(section.id)
         score = section.score
 
@@ -238,7 +234,6 @@ def render_explore_tab(report, results: Dict[str, Any]):
 
     with col2:
         # Export JSON
-        import json
         json_content = generator.to_json(report)
 
         st.download_button(

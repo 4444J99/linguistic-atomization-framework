@@ -47,11 +47,10 @@ import logging
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from statistics import mean, stdev
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from ..core.ontology import (
     AnalysisOutput,
-    Atom,
     AtomLevel,
     Corpus,
     DomainProfile,
@@ -1034,7 +1033,6 @@ ANALYSIS:"""
             # Check if sentences flow logically
             para_score = 50.0
             for i, sent in enumerate(sentences[1:], 1):
-                prev_text = sentences[i-1].text.lower()
                 curr_text = sent.text.lower()
 
                 # Check for pronoun references (basic coherence)
