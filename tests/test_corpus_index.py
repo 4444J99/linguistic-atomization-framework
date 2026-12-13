@@ -1,5 +1,6 @@
 """The corpus index must account for every text file that ships in corpus/."""
 
+import hashlib
 import re
 from pathlib import Path
 
@@ -108,6 +109,28 @@ def test_project_gutenberg_headers_match_the_index():
             )
             if actual != expected or not expected[0] or not expected[2]:
                 mismatches.append((str(path.relative_to(CORPUS)), expected, actual))
+    assert mismatches == []
+
+
+def test_recorded_checksums_and_verse_counts_match_the_files():
+    """A file with no publisher header is identified by the digest taken when it was checked."""
+    checked, mismatches = 0, []
+    for _, work in _works():
+        for version in _versions(work):
+            if "sha256" not in version:
+                continue
+            checked += 1
+            data = (CORPUS / work["directory"] / version["file"]).read_bytes()
+            lines = data.decode("utf-8").splitlines()
+            actual = (
+                hashlib.sha256(data).hexdigest(),
+                len(lines),
+                len({line.split(" ", 1)[0] for line in lines}),
+            )
+            expected = (version["sha256"], version["verses"], version["books"])
+            if actual != expected:
+                mismatches.append((version["file"], expected, actual))
+    assert checked >= 3
     assert mismatches == []
 
 

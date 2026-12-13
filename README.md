@@ -122,7 +122,7 @@ LingFrame performs **computational rhetorical analysis** through five interconne
 
 ## The Global Canonical Corpus
 
-LingFrame ships with a curated corpus of **46 canonical works** across **90 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
+LingFrame ships with a curated corpus of **46 canonical works** across **93 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
 
 **Provenance and licences.** The corpus is *not* entirely public domain, and the repository's MIT licence does not cover it. Per corpus:
 
@@ -144,7 +144,7 @@ See [corpus/NOTICE.md](corpus/NOTICE.md) for per-file sources, terms and require
 | **Arabic-Persian** | Quran, Arabian Nights, Rubaiyat, Conference of the Birds, Shahnameh | Quran (Arabic + four English translations), Arabian Nights (Lane, vol. I), Rubaiyat (FitzGerald) |
 | **Chinese Classical** | Tao Te Ching, Analects, Art of War, Journey to the West | Chinese originals + multiple translations (Legge, Goddard, Medhurst, Giles) |
 | **Sanskrit** | Bhagavad Gita, Mahabharata, Ramayana, Rigveda | Sanskrit originals + English translations |
-| **Hebrew** | Tanakh | Hebrew (Westminster Leningrad Codex) and King James English |
+| **Hebrew** | Tanakh | Hebrew (Westminster Leningrad Codex); English (King James, ASV, Darby, Young) |
 | **Japanese** | Tale of Genji, Heike Monogatari, Kojiki, Oku no Hosomichi | Japanese originals + English translations |
 | **Medieval European** | Beowulf, Canterbury Tales, Divine Comedy, Song of Roland | Old English, Middle English, Italian originals + translations |
 | **Renaissance** | Don Quixote, The Prince, Hamlet, The Tempest | Shakespeare (First Folio, 1623), Machiavelli, Cervantes |

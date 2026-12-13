@@ -23,8 +23,8 @@ these values against the file preamble. A stripped header cannot establish sourc
 
 ### Texts added for #58 (checked 2026-12-13)
 
-Each is the unmodified Project Gutenberg download, header and licence included. None carries
-Project Gutenberg's "copyrighted eBook" notice. The public-domain basis is publication before
+Each is the Project Gutenberg download with its header and licence included; Git stores it with LF
+line endings. None carries Project Gutenberg's "copyrighted eBook" notice. The public-domain basis is publication before
 1931, which applies to the United States only.
 
 | File | Project Gutenberg eBook | First publication relied on |
@@ -34,6 +34,21 @@ Project Gutenberg's "copyrighted eBook" notice. The public-domain basis is publi
 | `medieval/divine-comedy/english_longfellow_purgatorio.txt` | #1002, tr. H. W. Longfellow | 1867 |
 | `medieval/divine-comedy/english_longfellow_paradiso.txt` | #1003, tr. H. W. Longfellow | 1867 |
 | `modern/the-trial/german_original.txt` | #69327, Franz Kafka, *Der Prozess* | 1925 |
+
+### eBible.org Old Testament extracts (checked 2026-12-13)
+
+eBible.org's page for each translation, and its `translations.csv`, state "public domain". Each
+file holds the 39 Old Testament books of the publisher's verse-per-line download
+(`https://ebible.org/Scriptures/<id>_vpl.zip`), one `BOOK chapter:verse text` line per verse, in
+that download's book order (not the order of the Tanakh). The New Testament lines are left out,
+the byte-order mark and trailing spaces are removed, and lines end with LF. The verse wording is
+unchanged. `corpus_index.yaml` records each file's SHA-256, which CI checks.
+
+| File | eBible.org id | SHA-256 of the archive read |
+|---|---|---|
+| `hebrew/tanakh/english_asv_1901.txt` | `eng-asv` | `7102251c55f754e4799c5803bce501b0877e632508e0ac684822e5800ca1f7be` |
+| `hebrew/tanakh/english_darby_1890.txt` | `engDBY` | `ff79f8808bb31a592a9dbb6655e86b646944024addd91970f2641059b1cdea2a` |
+| `hebrew/tanakh/english_ylt_1898.txt` | `engylt` | `74dab46e77dfb94163bc500ded20d17b8c5eeb9c06c36822bfdd244de7f6a23c` |
 
 ## 2. Files under their own terms
 
