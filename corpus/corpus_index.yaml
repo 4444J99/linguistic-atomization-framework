@@ -95,6 +95,7 @@ classical:
       year: 1726
       file: english_pope_1726.txt
       source: Project Gutenberg 3160
+      license: Public domain in the US (published before 1931); keep the Project Gutenberg header and licence in the file
       gutenberg_title: The Odyssey
     status: available
     translation_count: 4
@@ -120,6 +121,7 @@ classical:
       year: 1910
       file: english_conington_prose_1910.txt
       source: Project Gutenberg 73488
+      license: Public domain in the US (published before 1931); keep the Project Gutenberg header and licence in the file
       gutenberg_title: "The \u00c6neid of Virgil translated into English prose"
     status: available
     translation_count: 2
@@ -249,6 +251,7 @@ medieval:
           year: 1867
           file: english_longfellow_purgatorio.txt
           source: Project Gutenberg 1002
+          license: Public domain in the US (published before 1931); keep the Project Gutenberg header and licence in the file
           gutenberg_title: Divine Comedy, Longfellow's Translation, Purgatory
       paradiso:
         translations:
@@ -261,6 +264,7 @@ medieval:
           year: 1867
           file: english_longfellow_paradiso.txt
           source: Project Gutenberg 1003
+          license: Public domain in the US (published before 1931); keep the Project Gutenberg header and licence in the file
           gutenberg_title: Divine Comedy, Longfellow's Translation, Paradise
     status: available
     translation_count: 3
@@ -545,6 +549,7 @@ modern:
       version: original
       file: german_original.txt
       source: Project Gutenberg 69327
+      license: Public domain in the US (published before 1931); keep the Project Gutenberg header and licence in the file
       gutenberg_title: 'Der Prozess: Roman'
     - language: en
       translator: David Wyllie
