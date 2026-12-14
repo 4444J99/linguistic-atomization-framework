@@ -782,8 +782,8 @@ sanskrit:
       file: english_griffith_1896_books2-10.txt
       source: English Wikisource
       license: Public-domain translation; Wikisource transcription under CC BY-SA 4.0 (see corpus/NOTICE.md)
-      lines: 19530
-      sha256: 1bb7c6e05be788a51f0f89e2c12ac31116f53cfe1d4d2367adc897b23c7b0d30
+      lines: 19531
+      sha256: 91a4596c318cb74ef48a6ff24304b4e58676692876e9c45a0419b26137af735d
     status: available
   mahabharata:
     title: Mahabharata

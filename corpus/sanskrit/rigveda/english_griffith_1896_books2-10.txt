@@ -1,7 +1,7 @@
 ======================================================================
 THE RIGVEDA, BOOKS 2-10
 Translated by Ralph T.H. Griffith (1896)
-Source: English Wikisource, The Hymns of the Rigveda (page revisions in SOURCE)
+Source: English Wikisource, The Hymns of the Rigveda (page revisions in corpus/NOTICE.md)
 ======================================================================
 
 
@@ -642,7 +642,7 @@ BOOK 2
 15. For him the Twain united pour their fulness, the rain from heaven: he thrives most highly favoured.
      He goes to war mastering both the mansions: to him both portions of the world are gracious.
 16. Your guiles, ye Holy Ones, to quell oppressors, your snares spread out against the foe, Adityas,
-     May I car-borne pass like a skillful horseman: uninjured may we dwell in spacious shelter.
+     May I car-borne pass like a skilful horseman: uninjured may we dwell in spacious shelter.
 17. May not live, O Varuna, to witness my wealthy, liberal, dear friend's destitution.
      King, may never lack well-ordered riches. Loud may we speak, with heroes, in assembly.
 
@@ -886,7 +886,7 @@ BOOK 2
      Even the waters bend them to his service: even this wind rests in the circling region.
 3. Though borne by swift steeds he will yet unyoke them: e'en the fleet chariot hath he stayed from going.
      He hath checked e'en their haste who glide like serpents. Night closely followed Savitar's dominion.
-4. What was spread out she weaves afresh, re-weaving: the skillful leaves his labour half-completed.
+4. What was spread out she weaves afresh, re-weaving: the skilful leaves his labour half-completed.
      He hath arisen from rest, and parted seasons: Savitar hath approached, God, holy-minded.
 5. Through various dwellings, through entire existence, spreads, manifest, the household light of Agni.
      The Mother gives her Son the goodliest portion, and Savitar hath sped to meet his summons.
@@ -1067,7 +1067,7 @@ BOOK 3
      Yea, with raised ladles, him bright, dear to all the Gods, perfecting aims of works, Rudra of solemn rites.
 6. Around thy dwelling-place, O brightly-shining Priest, are men at sacrifice, whose sacred grass is trimmed.
      Wishing to do thee service, Agni, they are there, desirous of thy friendship grant them store of wealth.
-7. He hath filled heaven and earth and the great realm of light, when at his birth the skillful held him in their hold.
+7. He hath filled heaven and earth and the great realm of light, when at his birth the skilful held him in their hold.
      He like a horse is led forth to the sacrifice Sage, graciously inclined, that he may win us strength.
 8. Honour the oblation-bearer, him who knows fair rites, serve ye the Household Friend who knows all things that be.
      He drives the chariot of the lofty ordinance: Agni most active, is the great High Priest of Gods.
@@ -1148,7 +1148,7 @@ BOOK 3
      Mitra as active minister, and House-Friend, Mitra of flowing rivers and of mountains.
 5. The Earth's, the Bird's dear lofty place he guardeth, he guardeth in his might the course of Surya,
      Guardeth the Seven-headed in the centre, guardeth sublime the Deities enjoyment.
-6. The skillful God who knows all forms of knowledge made for himself a fair form, meet for worship.
+6. The skilful God who knows all forms of knowledge made for himself a fair form, meet for worship.
      This Agni guards with care that never ceases the Sonia's skin, the Bird's place rich in fatness.
 7. Agni hath entered longingly the longing shrine rich with fatness, giving easy access.
      Resplendent, pure, sublime and purifying, again, again he renovates his Mothers.
@@ -1222,7 +1222,7 @@ BOOK 3
 4. Well-robed, enveloped he is come, the youthful: springing to life his glory waxeth greater.
      Contemplative in mind and God-adoring, sages of high intelligence upraise him.
 5. Sprung up he rises in the days' fair weather, increasing in the men-frequented synod.
-     With song the wise and skillful consecrate him: his voice the God-adoring singer utters.
+     With song the wise and skilful consecrate him: his voice the God-adoring singer utters.
 6, Ye whom religious men have firmly planted; thou Forest Sovran whom the axe hath fashioned,-
      Let those the Stakes divine which here are standing be fain to grant us wealth with store of children.
 7. O men who lift the ladles up, these hewn and planted in the ground,
@@ -1390,7 +1390,7 @@ BOOK 3
 
 1. DULY enkindled after ancient customs, bringing all treasures, he is balmed with unguents,-
      Flame-haired, oil-clad, the purifying Agni, skilled in fair rites, to bring the Gods for worship.
-2. As thou, O Agni, skillful Jatavedas, hast sacrificed as Priest of Earth, of Heaven,
+2. As thou, O Agni, skilful Jatavedas, hast sacrificed as Priest of Earth, of Heaven,
      So with this offering bring the Gods, and prosper this sacrifice today as erst for Manu.
 3. Three are thy times of life, O Jatavedas, and the three mornings are thy births, O Agni.
      With these, well-knowing, grant the Gods' kind favour, and help in stir aid stress the man who worships.
@@ -1882,7 +1882,7 @@ BOOK 3
 6. Three seats ye Sovrans, in the Holy synod, many, yea, all, ye honour with your presence.
      There saw I, going thither in the spirit, Gandharvas in their course with wind-blown tresses.
 7. That same companionship of her, the Milch-cow, here with the strong Bull's divers forms they stablished.
-     Enduing still some new celestial figure, the skillful workers shaped a form around him.
+     Enduing still some new celestial figure, the skilful workers shaped a form around him.
 8. Let no one here debar me from enjoying the golden light which Savitar diffuses.
      He covers both all-fostering worlds with praises even as a woman cherishes her children.
 9. Fulfil, ye twain, his work, the Great, the Ancient: as heavenly blessing keep your guard around us.
@@ -3283,7 +3283,7 @@ BOOK 4
 --- HYMN XXXIII. ---
 
 1. I SEND my voice as herald to the Rbhus; I crave the white cow for the overspreading.
-     Wind-sped, the Skillful Ones in rapid motion have in an instant compassed round the heaven.
+     Wind-sped, the Skilful Ones in rapid motion have in an instant compassed round the heaven.
 2. What time the Rbus had with care and marvels done proper service to assist their Parents,
      They won the friendship of the Gods; the Sages carried away the fruit of their devotion.
 3. May they who made their Parents, who were lying like posts that moulder, young again for ever,-
@@ -3667,7 +3667,7 @@ BOOK 4
 --- HYMN LIII. ---
 
 1. OF Savitar the God, the sapient Asura, we crave this great gift which is worthy of our choice,
-     Wherewith he freely grants his worshiper defense. This with his rays the Great God hath vouchsafed to us.
+     Wherewith he freely grants his worshiper defence. This with his rays the Great God hath vouchsafed to us.
 2. Sustainer of the heaven, Lord of the whole world's life, the Sage, he putteth on his golden-coloured mail.
      Clear-sighted, spreading far, filling the spacious realm, Savitar hath brought forth bliss that deserveth laud.
 3. He hath filled full the regions of the heaven and earth: the God for his own strengthening waketh up the hymn.
@@ -3705,7 +3705,7 @@ BOOK 4
 3. The Housewife Goddess, Aditi, and Sindhu, the Goddess Svasti I implore for friendship:
      And may the unobstructed Night and Morning both, day and night, provide for our protection.
 4. Aryaman, Varuna have disclosed the pathway, Agni as Lord of Strength the road to welfare.
-     Lauded in manly mode may Indra-Visnu grant us their powerful defense and shelter.
+     Lauded in manly mode may Indra-Visnu grant us their powerful defence and shelter.
 5. I have besought the favourof the Maruts, of Parvata, of Bhaga God who rescues.
      From trouble caused by man the Lord preserve us; from woe sent by his friend let Mitra save us.
 6. Agree, through these our watery oblations, Goddesses, Heaven and Earth, with Ahibudhnya.
@@ -3724,7 +3724,7 @@ BOOK 4
      When, fixing them apart, vast, most extensive, the Steer roars loudly in far-reaching courses.
 2. The Goddesses with Gods, holy with holy, the Two stand pouring out their rain, exhaustless:
      Faithful and guileless, having Gods for children, leaders of sacrifice with shining splendours.
-3. Sure in the worlds he was a skillful Craftsman, he who produced these Twain the Earth and Heaven.
+3. Sure in the worlds he was a skilful Craftsman, he who produced these Twain the Earth and Heaven.
      Wise, with his power he brought both realms, together spacious and deep, wellfashioned, unsupported.
 4. O Heaven and Earth, with one accord promoting, with high protection as of Queens, our welfare,
      Far-reaching, universal, holy, guard us. May we, car-borne, through song be victors ever.
@@ -4706,7 +4706,7 @@ BOOK 5
 4. May Visnu also and Vata who injures none, and Soma granter of possessions give us joy;
      And may the Rbhus and the Asvins, Tvastar and Vibhvan remember us so that we may have wealth.
 5. So may the band of Maruts dwelling in the sky, the holy, come to us to sit on sacred grass;
-     Brhaspati and Pusan grant us sure defense, Varuna, Mitra, Aryaman guard and shelter us.
+     Brhaspati and Pusan grant us sure defence, Varuna, Mitra, Aryaman guard and shelter us.
 6. And may the Mountains famed in noble eulogies, and the fair-gleaming Rivers keep us safe from harm.
      May Bhaga the Dispenser come with power and grace, and far-pervading Aditi listen to my call.
 7. May the Gods' Spouses aid us of their own freewill, aid us to offspring and the winning of the spoil.
@@ -7547,7 +7547,7 @@ BOOK 7
 13. Agni, preserve us from distress: consume our enemies, O God,
      Eternal, with the hottest flames.
 14. And, irresistible, be thou a mighty iron fort to us,
-     With hundred walls for man's defense.
+     With hundred walls for man's defence.
 15. Do thou preserve us, eve and morn, from sorrow, from the wicked men,
      Infallible! by day and night.
 
@@ -8520,7 +8520,7 @@ BOOK 7
 12. So at the rising of the Sun we think of you with hymns to-day,
      Even as Varuna, Mitra, Aryaman deserve: ye are the charioteers of Law.
 13. True to Law, born in Law the strengtheners of Law, terrible, haters of the false,
-     In their felicity which gives the best defense may we men and our princes dwell.
+     In their felicity which gives the best defence may we men and our princes dwell.
 14. Uprises, on the slope of heaven, that marvel that attracts die sight
      As swift celestial Etasa bears it away, prepared for every eye to see.
 15. Lord of each single head, of fixt and moving things, equally through the whole expanse,
@@ -9004,7 +9004,7 @@ BOOK 7
 
 --- HYMN XCV. ---
 
-1. THIS stream Sarasvati with fostering current comes forth, our sure defense, our fort of iron.
+1. THIS stream Sarasvati with fostering current comes forth, our sure defence, our fort of iron.
      As on a car, the flood flows on, surpassing in majesty and might all other waters.
 2. Pure in her course from mountains to the ocean, alone of streams Sarasvati hath listened.
      Thinking of wealth and the great world of creatures, she poured for Nahusa her milk and fatness.
@@ -11149,7 +11149,7 @@ BOOK 8
 17. Upward, O Agni, rise thy flames, pure and resplendent, blazing high,
      Thy lustres, fair effulgences.
 18. For, Agni, thou as Lord of Light rulest o'er choicest gifts: may I,
-     Thy singer, find defense in thee.
+     Thy singer, find defence in thee.
 19. O Agni, they who understand stir thee to action with their thoughts:
      So let our songs enhance thy might.
 20. We ever claim the friendship of Agni, the singing messenger,
@@ -11337,7 +11337,7 @@ BOOK 8
 2. O Gods, Adityas, well ye know the way to keep all woes afar.
      As the birds spread their sheltering wings, spread your protection over us.
 3. As the birds spread their sheltering wings let your protection cover us.
-     We mean all shelter and defense, ye who have all things for your own.
+     We mean all shelter and defence, ye who have all things for your own.
 4. To whomsoever they, Most Wise, have given a home and means of life,
      O'er the whole riches of this man they, the Adityas, have control.
 5. As drivers of the car avoid ill roads, let sorrows pass us by.
@@ -11638,7 +11638,7 @@ BOOK 8
      We claim to be our sure defence.
 5. Guard us, Adityas, still alive, before the deadly weapon strike:
      Are ye not they who hear our call?
-6. What sheltering defense ye have for him who toils in pouring gifts,
+6. What sheltering defence ye have for him who toils in pouring gifts,
      Graciously bless ye us therewith.
 7. Adityas, Gods, from sorrow there is freedom; for the sinless, wealth,
      O ye in whom no fault is seen.
@@ -12045,7 +12045,7 @@ BOOK 8
      Rsi and Sage by sapience,
 2. All that is bare he covers o'er, all that is sick he medicines;
      The blind man sees, the cripple walks.
-3. Thou, Soma, givest wide defense against the hate of alien men,
+3. Thou, Soma, givest wide defence against the hate of alien men,
      Hatreds that waste and weaken us.
 4. Thou by thine insight and thy skill, Impetuous One, from heaven and earth
      Drivest the sinner's enmity.
@@ -12261,7 +12261,7 @@ BOOK 8
 5. O Indra, thou art far-renowned, impetuous, O Lord of Strength.
      Alone thou slayest with the guardian of mankind resistless never-conquered foes.
 6. As such we seek thee now, O Asura, thee most wise, craving thy bounty as our share.
-     Thy sheltering defense is like a mighty cloak. So may thy glories reach to us.
+     Thy sheltering defence is like a mighty cloak. So may thy glories reach to us.
 
 --- HYMN LXXX. ---
 
@@ -13005,7 +13005,7 @@ BOOK 9
      And make us better than we are.
 2. Win thou the light, win heavenly light, and, Soma, all felicities;
      And make us better than we are.
-3. Win skillful strength and mental power. O Soma, drive away our foes;
+3. Win skilful strength and mental power. O Soma, drive away our foes;
      And make us better than we are.
 4. Ye purifiers, purify Soma for Indra, for his drink:
      Make thou us better than we are.
@@ -13050,7 +13050,7 @@ BOOK 9
 --- HYMN VI. ---
 
 1. SOMA, flow on with pleasant stream, a Bull devoted to the Gods,
-     Our Friend, unto the woolen sieve.
+     Our Friend, unto the woollen sieve.
 2. Pour hitherward, as Indra's Self, Indu, that gladdening stream of thine,
      And send us coursers full of strength.
 3. Flow to the filter hitherward, pouring that ancient gladdening juice,
@@ -13458,7 +13458,7 @@ BOOK 9
 --- HYMN XXVIII. ---
 
 1. URGED by the men, this vigorous Steed, Lord of the mind, Omniscient,
-     Runs to the woolen straining-cloth.
+     Runs to the woollen straining-cloth.
 2. Within the filter hath he flowed, this Soma for the Gods effused,
      Entering all their essences.
 3. He shines in beauty there, this God Immortal in his dwelling-place,
@@ -13607,7 +13607,7 @@ BOOK 9
 
 --- HYMN XXXVIII. ---
 
-1. THIS Steer, this Chariot, rushes through the woolen filter, as he goes
+1. THIS Steer, this Chariot, rushes through the woollen filter, as he goes
      To war that wins a thousand spoils.
 2. The Dames of Trita with the stones onward impel this Tawny One
      Indu to Indra for his drink.
@@ -14402,7 +14402,7 @@ BOOK 9
      He gladly wrapped himself in the most lucid floods, when through their glory they found the God's resting-place.
 3. May those his brilliant rays he ever free from death, inviolate, for both classes of created things,-
      Rays wherewith powers of men and Gods are purified. Yea, even for this have sages welcomed him as King.
-4. He, while he is adorned by the ten skillful ones, that he too in the Midmost Mothers may create,
+4. He, while he is adorned by the ten skilful ones, that he too in the Midmost Mothers may create,
      While he is watching o'er the lovely Amrta's ways, looks on both races as Beholder of mankind.
 5. He, while he is adorned to stream forth mighty strength, rejoices in his place between the earth and heaven.
      The Steer dispels the evil-hearted with his might, aiming at offerings as an archer at the game.
@@ -14411,7 +14411,7 @@ BOOK 9
 7. The fearful Bull is bellowing with violent might, far-sighted, sharpening his yellow coloured horns.
      Soma assumes his seat in the well-fashioned place: the cowhide and the sheepskin are his ornament.
 8. Bright, making pure his body free from spot and stain, on the sheep's back the Golden-coloured hath flowed down.
-     Acceptable to Mitra, Vayu, Varuna, he is prepared as threefold meal by skillful men.
+     Acceptable to Mitra, Vayu, Varuna, he is prepared as threefold meal by skilful men.
 9. Flow on for the God's banquet, Soma, as a Steer, and enter Indra's heart, the Soma's reservoir.
      Bear us beyond misfortune ere we be oppressed. the man who knows the land directs the man who asks.
 10. Urged like a car-steed flow to strength, O Soma: Indu, flow onward to the throat of Indra.
@@ -14443,7 +14443,7 @@ BOOK 9
 1. THEY cleanse the Gold-hued: like a red Steed is he yoked, and Soma in the jar is mingled with the milk.
      He sendeth out his voice, and many loving friends of him the highly lauded hasten with their songs.
 2. The many sages utter words in unison, while into Indra's throat they pour the Soma juice,
-     When, with the ten that dwell together closely joined, the men whose hands are skillful cleanse the lovely meath.
+     When, with the ten that dwell together closely joined, the men whose hands are skilful cleanse the lovely meath.
 3. He goes upon his way, unresting, to the cows, over the roaring sound which Sarya's Daughter loves.
      The Falcon brought it to him for his own delight: now with the twofold kindred sisters is his home.
 4. Washed by the men, stone-pressed, dear on the holy grass, faithful to seasons, Lord of cattle from of old,
@@ -14519,7 +14519,7 @@ BOOK 9
 1. ON flows the potent juice, sustainer of the heavens, the strength of Gods, whom men must hail with shouts of joy.
      The Gold-hued, started like a courser by brave men, impetuously winneth splendour in the streams.
 2. He takes his weapons, like a hero, in his hands, fain to win light, car-borne, in forays for the kine.
-     Indu, while stimulating India's might, is urged forward and balmed by sages skillful in their task.
+     Indu, while stimulating India's might, is urged forward and balmed by sages skilful in their task.
 3. Soma, as thou art purified with flowing wave, exhibiting thy strength enter thou Indra's throat.
      Make both worlds stream for us, as lightning doth the clouds: mete out exhaustless powers for us, as 'twere through song.
 4. Onward he flows, the King of all that sees the light: the Rsis' Lord hath raised the song of sacrifice;
@@ -14688,7 +14688,7 @@ BOOK 9
      O Indra, through thy wisdom, b thy thought, O Sage, Soma flows bright and pure between the earth and heaven.
 14. He, clad in mail that reaches heaven, the Holy One, filling the firmament stationed amid the worlds,
      Knowing. the realm of light, hath come to us in rain: he summons to himself his own primeval Sire.
-15. He who was first of all to penetrate his form bestowed upon his race wide shelter and defense.
+15. He who was first of all to penetrate his form bestowed upon his race wide shelter and defence.
      From that high station which he hath in loftiest heaven he comes victorious to all encounters here.
 16. Indu hath started for Indra's special place and slights not as a Friend the promise of his Friend.
      Soma speeds onward like a youth to youthful maids, and gains the beaker by a course of hundred paths.
@@ -14762,7 +14762,7 @@ BOOK 9
 1. RUN onward to the reservoir and seat thee: cleansed by the men speed forward to the battle.
      Making thee beauteous like an able courser, forth to the sacred grass with reins they lead thee.
 2. Indu, the well-armed God, is flowing onward, who quells the curse and guards from treacherous onslaught,
-     Father, begetter of the Gods, most skillful, the buttress of the heavens and earth's supporter.
+     Father, begetter of the Gods, most skilful, the buttress of the heavens and earth's supporter.
 3. Rsi and Sage, the Champion of the people, cleft and sagacious, Usana in wisdom,
      He hath discovered even their hidden nature, the Cows' concealed and most mysterious title.
 4. This thine own Soma rich in meath, O Indra, Steer for the Steer, hath flowed into the filter.
@@ -14831,7 +14831,7 @@ BOOK 9
 
 --- HYMN XCI. ---
 
-1. As for a chariot-race, the skillful Speaker, Chief, Sage, Inventor, hath, with song, been started.
+1. As for a chariot-race, the skilful Speaker, Chief, Sage, Inventor, hath, with song, been started.
      The sisters ten upon the fleecy summit drive on the Car-horse to the resting places.
 2. The drop of Soma, pressed by wise Nahusyas, becomes the banquet of the Heavenly People-
      Indu, by hands of mortal men made beauteous, immortal, with the sheep and cows and waters.
@@ -15109,7 +15109,7 @@ BOOK 9
      Him they instruct as messenger to bear the sage's morning prayer.
 6. Soma, best Cheerer, takes his seat, the while they cleanse him in the bowls.
      He as it were impregns the cow, and babbles on, the Lord of Song.
-7. He is effused and beautified, a God for Gods, by skillful men.
+7. He is effused and beautified, a God for Gods, by skilful men.
      He penetrates the mighty floods collecting all he knows therein.
 8. Pressed, Indu, guided by the men, thou art led to the cleaning sieve.
      Thou, yielding Indra highest joy, takest thy seat within the bowls.
@@ -15292,7 +15292,7 @@ BOOK 9
 12. O Soma,-for the feast of Gods, river-like he hath swelled with surge,
      With the stalk's juice, exhilarating, resting not, into the vat that drops with meath.
 13. Like a dear son who must be decked, the Lovely One hath clad him in a shining robe.
-     Men skillful at their work drive him forth, like a car, into the rivers from their bands.
+     Men skilful at their work drive him forth, like a car, into the rivers from their bands.
 14. The living drops of Soma juice pour, as they flow, the gladdening drink,
      Intelligent drops above the basin of the sea, exhilarating, finding light.
 15. May Pavamana, King and God, speed with his wave over the sea the lofty rite:
@@ -15798,7 +15798,7 @@ BOOK 10
 8. Forbear, O Agni, to upset this ladle: the Gods and they who merit Soma love it.
      This ladle, this which serves the Gods to drink from, in this the Immortal Deities rejoice them.
 9. 1 send afar flesh eating Agni, bearing off stains may he depart to Yama's subjects.
-     But let this other Jatavedas carry oblation to the Gods, for he is skillful.
+     But let this other Jatavedas carry oblation to the Gods, for he is skilful.
 10. I choose as God for Father-worship Agni, flesh-eater, who hath past within your dwelling,
      While looking on this other Jatavedas. Let him light flames in the supreme assembly.
 11. With offerings meet let Agni bring the Fathers who support the Law.
@@ -16007,7 +16007,7 @@ BOOK 10
      Be gracious-at your glad carouse-as sire to son. Preserve us even from slaughter. Thou art waxing great.
 4. Our songs in concert go to thee as streams of water to the wells.
      Soma, that we may live, grant-at your glad carouse-full powers of mind, like beakers. Thou art waxing great.
-5. O Soma, through thy might who art skillful and strong, these longing men,
+5. O Soma, through thy might who art skilful and strong, these longing men,
      These sages, have thrown open-at your glad carouse-the stall of kine and horses. Thou art waxing great
 6. Our herds thou guardest, Soma, and the moving world spread far and wide.
      Thou fittest them for living,-at your glad carouse-looking upon all beings. Thou art waxing great.
@@ -16212,7 +16212,7 @@ BOOK 10
      To these your helpers pour our meath, Immortal Gods, with whom your song of praise hath power to win their gifts.
 6. He who maintains the Laws of God informed me that thou wast lying hidden in the waters.
      Indra, who knoweth well, beheld and showed thee. By him instructed am I come, O Agni.
-7. The stranger asks the way of him who knows it: taught by the skillful guide he travels onward.
+7. The stranger asks the way of him who knows it: taught by the skilful guide he travels onward.
      This is, in truth, the blessing of instruction: he finds the path that leads directly forward.
 8. Even now he breathed: these days hath he remembered. Concealed, he sucked the bosom of his Mother.
      Yet in his youth old age hath come upon him: he hath grown gracious, good, and free from anger.
@@ -16788,7 +16788,7 @@ BOOK 10
      We cause to come to thee again that thou mayst live and sojourn here.
 2. Thy spirit, that went far away, that passed away to earth and heaven,
      We cause to come to thee again that thou mayst live and sojourn here.
-3. Thy spirit, that went far away, away to the four-eyed earth,
+3. Thy spirit, that went far away, away to the four-cornered earth,
      We cause to come to thee again that thou mayst live and sojourn here.
 4. Thy spirit, that went far away to the four quarters of the world,
      We cause to come to thee again that thou mayst live and sojourn here.
@@ -16811,7 +16811,7 @@ BOOK 10
 
 --- HYMN LIX. ---
 
-1. His life hath been renewed and carried forward as two men, car-borne, by the skillful driver.
+1. His life hath been renewed and carried forward as two men, car-borne, by the skilful driver.
      One falls, then seeks the goal with quickened vigour. Let Nirrti depart to distant places.
 2. Here is the psalm for wealth, and food, in plenty: let us do many deeds to bring us glory.
      All these our doings shall delight the singer. Let Nirrti depart to distant places.
@@ -16951,7 +16951,7 @@ BOOK 10
      Save us from uncommitted and committed sin, preserve us from all sin to-day for happiness.
 9. In battles we invoke Indra still swift to hear, and all the holy Host of Heaven who banish grief,
      Agni, Mitra, and Varuna that we may gain, Dyays, Bhaga, Maruts, Prthivi for happiness:
-10. Mightily-saving Earth, incomparable Heaven the good guide Aditi who gives secure defense
+10. Mightily-saving Earth, incomparable Heaven the good guide Aditi who gives secure defence
      The well-oared heavenly Ship that lets no waters in, free from defect, will we ascend for happiness.
 11. Bless us, all Holy Ones, that we may have your help, guard and protect us from malignant injury.
      With fruitful invocation may we call on you, Gods, who give ear to us for grace, for happiness.
@@ -17164,7 +17164,7 @@ BOOK 10
      O Holy Grass divine, with friendly spirit bring thou the willing Gods whose Chief is Indra.
 5. Touch ye the far-extending height of heaven or spring apart to suit the wide earth's measure.
      Yearning, ye Doors, with those sublime in greatness, seize eagerly the heavenly Car that cometh.
-6. Here in this shrine may Dawn and Night, the Daughters of Heaven, the skillful Goddesses, be seated.
+6. Here in this shrine may Dawn and Night, the Daughters of Heaven, the skilful Goddesses, be seated.
      In your wide lap, auspicious, willing Ladies may the Gods seat them with a willing spirit.
 7. Up stands the stone, high burns the fire enkindled: Aditi's lap contains the Friendly Natures
      Ye Two Chief Priests who serve at this our worship, may ye, more skilled, win for us rich possessions.
@@ -17300,7 +17300,7 @@ BOOK 10
      There where the men draw forth the meath for which they long, sending their voice around in rivalry of speed.
 7. The Stones press out the Soma, swift as car-borne men, and, eager for the spoil, drain forth the sap thereof
      To fill the beaker, they exhaust the udder's store, as the men purify oblations with their lips.
-8. Ye, present men, have been most skillful in your work, even ye, O Stones who pressed Soma for Indra's drink.
+8. Ye, present men, have been most skilful in your work, even ye, O Stones who pressed Soma for Indra's drink.
      May all ye have of fair go to the Heavenly Race, and all your treasure to the earthly worshipper.
 
 --- HYMN LXXVII. ---
@@ -17324,7 +17324,7 @@ BOOK 10
 
 --- HYMN LXXVIII. ---
 
-1. Ye by your hymns are like high-thoughted singers, skillful, inviting Gods with sacrifices;
+1. Ye by your hymns are like high-thoughted singers, skilful, inviting Gods with sacrifices;
      Fair to behold, like Kings, with bright adornment, like spotless gallants, leaders of the people:
 2. Like fire with flashing flame, breast-bound with chains of gold, like tempest-blasts, self-moving, swift to lend your aid;
      As best of all foreknowers, excellent to guide, like Somas, good to guard the man who follows Law.
@@ -17568,8 +17568,9 @@ BOOK 10
 12. Never, Indralni, have I joyed without my friend Vrsakapi,
      Whose welcome offering here, made pure with water, goeth to the Gods. Supreme is Indra over all.
 13. Wealthy Vrsakapayi, blest with sons and consorts of thy sons,
-14. The planets and satellites whose motion is seen to be destroyed in the sky are thirty-five.
-     In the beginning, all the planets and satellites were dependent on the last part of Revati Tara, they started moving according to the divine law, separated from Revati Tara.
+     Indra will eat thy bulls, thy dear oblation that effecteth much. Supreme is Indra over all.
+14. Fifteen in number, then, for me a score of bullocks they prepare,
+     And I devour the fat thereof: they fill my belly full with food. Supreme is Indra over all.
 15. Like as a bull with pointed horn, loud bellowing amid the herds,
      Sweet to thine heart, O Indra, is the brew which she who tends thee pours. Supreme is Indra over all.
 18. O Indra this Vrsakapi hath found a slain wild animal,
@@ -17759,7 +17760,7 @@ BOOK 10
      Hotar of all oblation, worthy of our choice, Lord, beaming, trusty friend to one who loveth him.
 2. He, excellent in glory, guest in every house, finds like a swift-winged bird a home in every tree.
      Benevolent to men, he scorns no living man: Friend to the tribes of men he dwells with every tribe.
-3. Most sage with insight, passing skillful with thy powers art thou, O Agni, wise with wisdom, knowing all.
+3. Most sage with insight, passing skilful with thy powers art thou, O Agni, wise with wisdom, knowing all.
      As Vasu, thou alone art Lord of all good things, of all the treasures that the heavens and earth produce.
 4. Foreknowing well, O Agni, thou in Ila's place hast occupied thy regular station balmed with oil.
      Marked are thy comings like the comings of the Dawns, the rays of him who shineth spotless as the Sun.
@@ -17964,7 +17965,7 @@ BOOK 10
 5. The Holy Fig tree is your home, your mansion is the Parna tree:
      Winners of cattle shall ye be if ye regain for me this man.
 6. He who hath store of Herbs at hand like Kings amid a crowd of men,-
-     Physician/Vaidya is that Bipra/sage's name, fiend-slayer, chaser of disease.
+     Physician is that sage's name, fiend-slayer, chaser of disease.
 7. Herbs rich in Soma, rich in steeds, in nourishments, in strengthening power,-
      All these have I provided here, that this man may be whole again.
 8. The healing virtues of the Plants stream forth like cattle from the stall,-
@@ -18089,7 +18090,7 @@ BOOK 10
      Prepare the implements, make all things ready, and let the sacrifice, my friends, go forward.
 3. Lay on the yokes, and fasten well the traces: formed is the furrow, sow the seed within it.
      Through song may we find bearing fraught with plenty: near to the ripened grain approach the sickle.
-4. Wise, through desire of bliss from Gods, the skillful bind the traces fast, And lay the yokes on either side.
+4. Wise, through desire of bliss from Gods, the skilful bind the traces fast, And lay the yokes on either side.
 5. Arrange the buckets in their place securely fasten on the straps.
      We will pour forth the well that hath a copious stream, fair-flowing well that never fails.
 6. I pour the water from the well with pails prepared and goodly straps,
@@ -18160,7 +18161,7 @@ BOOK 10
      May our brave men of war prevail in battle. Ye Gods, protect us in the shout of onset.
 12. Bewildering the senses of our foemen, seize thou their bodies and depart, O Apva.
      Attack them, set their hearts on fire and burn them: so let our foes abide in utter darkness.
-13. Advance, O heroes, win the day. May Indra be your sure defense.
+13. Advance, O heroes, win the day. May Indra be your sure defence.
      Exceeding mighty be your arms, that none may wound or injure you.
 
 --- HYMN CIV. ---
@@ -18201,7 +18202,7 @@ BOOK 10
 5. Borne onward by the long-maned Steeds who stretch themselves as 'twere for food,
      The God who wears the helm defends them with his jaws.
 6. The Mighty sang with Lofty Ones: the Hero fashioned with his strength,
-     Like skillful Matarisvan with his power and might,
+     Like skilful Matarisvan with his power and might,
 7. The bolt, which pierced at once the vitals of the Dasyu easy to be slain,
      With jaw uninjured like the wondrous firmament.
 8. Grind off our sins: with song will we conquer the men who sing no hymns:
@@ -18215,7 +18216,7 @@ BOOK 10
 
 --- HYMN CVI. ---
 
-1. THIS very thing ye Twain hold as your object: ye weave your songs as skillful men weave garments.
+1. THIS very thing ye Twain hold as your object: ye weave your songs as skilful men weave garments.
      That ye may come united have I waked you: ye spread out food like days of lovely weather.
 2. Like two plough-bulls ye move along in traces, and seek like eager guests your bidder's banquet.
      Ye are like glorious envoys mid the people: like bulls, approach the place where ye are watered.
@@ -18392,7 +18393,7 @@ BOOK 10
 3. When, bearing warlike weapons, fain to win thee praise, thou meetest Vrtra, yea, the Dragon, for the fight,
      Then all the Maruts who were gathered with dice there extolled, O Mighty One, thy powerful majesty.
 4. Soon as he sprang to life he forced asunder hosts: forward the Hero looked to manly deed and war.
-     He cleft the rock, he let concurrent streams flow forth, and with his skillful art stablished the heavens' wide vault.
+     He cleft the rock, he let concurrent streams flow forth, and with his skilful art stablished the heavens' wide vault.
 5. Indra hath evermore possessed surpassing power: he forced, far from each other, heaven and earth apart.
      He hurled impetuous down his iron thunderbolt, a joy to Varuna's and Mitra's worshipper.
 6. Then to the mighty powers of Indra, to his wrath, his the fierce Stormer, loud of voice, they came with speed;
@@ -18401,7 +18402,7 @@ BOOK 10
      Deep darkness fell upon the slain, and Indra won by victory the right of being first invoked.
 8. Then all the Gods extolled, with eloquence inspired by draughts of Soma juice, thy deeds of manly might.
      As Agni eats the dry food with his tongue, he ate Vrtra, the Dragon, maimed by Indra's deadly dart.
-9. Proclaim his many friendships, met with friendship, made with singers, with the skillful and the eloquent.
+9. Proclaim his many friendships, met with friendship, made with singers, with the skilful and the eloquent.
      Indra, when he subdues Dhuni and Cumuri, lists to Dabhiti for his faithful spirit's sake.
 10. Give riches manifold with noble horses, to be remembered while my songs address thee.
      May we by easy paths pass all our troubles: find us this day a ford wide and extensive.
@@ -18554,7 +18555,7 @@ BOOK 10
      With mightier power, Bold God, extend thy firmness: let not malignant Yatudhanas harm thee.
 5. Proudly we put our trust in thee in battles, when we behold great wealth the prize of combat.
      I with my words impel thy weapons onward, and sharpen with my prayer thy vital vigour.
-6. Worthy of praises, many-shaped, most skillful, most energetic, Aptya of the Aptyas:
+6. Worthy of praises, many-shaped, most skilful, most energetic, Aptya of the Aptyas:
      He with his might destroys the seven Danus, subduing many who were deemed his equals.
 7. Thou in that house which thy protection guardeth bestowest wealth, the higher and the lower.
      Thou establishest the two much-wandering Mothers, and bringest many deeds to their completion.
@@ -18679,7 +18680,7 @@ BOOK 10
 6. These lead us safely over all, Varuna, Mitra, Aryaman,
      These who are Kings of living men, over all troubles far away beyond our foes.
 7. May they give bliss to aid us well, Varuna, Mitra, Aryaman:
-     May the Adityas, when we pray, grant us wide shelter and defense beyond our foes.
+     May the Adityas, when we pray, grant us wide shelter and defence beyond our foes.
 8. As in this place, O Holy Ones, ye Vasus freed even the Gaud when her feet were fettered.
      So free us now from trouble and affliction: and let our life be lengthened still, O Api.
 

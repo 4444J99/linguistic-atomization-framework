@@ -171,6 +171,10 @@ unchanged. `corpus_index.yaml` records each file's SHA-256, which CI checks.
   marked misprint corrected as the page marks it; hymn headings added. Hymns 4.27 and 5.1 are
   transcluded on Wikisource, so their verses come from scan pages (DjVu pages [448](https://en.wikisource.org/w/index.php?oldid=14389889), [484](https://en.wikisource.org/w/index.php?oldid=14823728), [485](https://en.wikisource.org/w/index.php?oldid=14823743)).
   Hymn 10.34 is read at its first 2005 revision, because later revisions rewrite Griffith's wording.
+- Later edits: each hymn was compared with its first (2005) revision. Proofreading corrections are
+  kept. Changes that altered Griffith's text are undone here: 10.86.13-14 (replaced by unrelated text
+  on Wikisource), glosses inserted in 10.97, "four-cornered" in 10.58, and American respellings of
+  "defence", "skilful" and "woollen". This comparison cannot find an error present since 2005.
 - Numbering: Griffith prints the eleven Valakhilya hymns (standard 8.49-8.59) after 8.92, as
   8.93-8.103, so his 8.49-8.92 are standard 8.60-8.103.
 - Known gaps, checked verse by verse against the GRETIL Sanskrit numbering. Griffith put 10.61.5-9
