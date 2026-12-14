@@ -22,8 +22,10 @@ This repo participates in the **ORGAN-I (Theory)** swarm.
 
 ## Content policy (maintained by hand)
 
-- Never commit third-party manuscripts, books, theses, or other copyrighted documents, and never
-  commit anything containing another person's contact details.
+- Never commit third-party manuscripts, books, theses or other documents still under copyright,
+  and never commit anything containing another person's contact details. A public-domain text is
+  allowed as corpus only when its source and public-domain status have been checked and recorded
+  under the corpus rule below.
 - Never commit chat transcripts, saved chat pages, or agent/IDE session logs (`.specstory/`,
   `.history/`, exported ChatGPT/Grok/Copilot conversations).
 - Corpus additions must record their source and licence in `corpus/NOTICE.md` and
