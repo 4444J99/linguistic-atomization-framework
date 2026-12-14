@@ -122,7 +122,7 @@ LingFrame performs **computational rhetorical analysis** through five interconne
 
 ## The Global Canonical Corpus
 
-LingFrame ships with a curated corpus of **46 canonical works** across **96 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
+LingFrame ships with a curated corpus of **46 canonical works** across **95 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
 
 **Provenance and licences.** The corpus is *not* entirely public domain, and the repository's MIT licence does not cover it. Per corpus:
 
@@ -130,7 +130,7 @@ LingFrame ships with a curated corpus of **46 canonical works** across **96 inde
 - **Sanskrit originals** (Bhagavad Gita, Rigveda) are GRETIL e-texts under **CC BY-NC-SA 4.0** (non-commercial, share-alike).
 - **Arabic Quran** is the Tanzil Quran Text under **CC BY 3.0 with Tanzil's terms** (verbatim copies only; changing the text is not allowed; keep the notice and link to tanzil.net). The **Pickthall and Yusuf Ali** translations come from tanzil.net, whose terms say they are for non-commercial use only.
 - **Hebrew Tanakh** is the Westminster Leningrad Codex (public domain) from the OpenScriptures Hebrew Bible project, whose data is **CC BY 4.0** with attribution.
-- ***The Trial* (English)** is **David Wyllie's copyrighted translation**, redistributed under the Project Gutenberg License (Project Gutenberg eBook #7849). It was previously mislabelled as the 1937 Muir translation.
+- ***The Trial*** is indexed **German only** (*Der Prozess*, Project Gutenberg #69327). No in-copyright English translation is kept in the corpus (AGENTS.md public-domain rule).
 - **Several files have not been verified** (some Japanese, Russian, Old French, Greek, Chinese and Persian source texts).
 
 See [corpus/NOTICE.md](corpus/NOTICE.md) for per-file sources, terms and required attributions. The corpus is not shipped in the `lingframe` wheel or sdist.
@@ -150,7 +150,7 @@ See [corpus/NOTICE.md](corpus/NOTICE.md) for per-file sources, terms and require
 | **Renaissance** | Don Quixote, The Prince, Hamlet, The Tempest | Shakespeare (First Folio, 1623), Machiavelli, Cervantes |
 | **Enlightenment** | Candide, Gulliver's Travels, Paradise Lost | Voltaire, Swift, Milton |
 | **Romantic** | Frankenstein, Pride and Prejudice, Faust, Les Fleurs du Mal, Eugene Onegin, Les Miserables | Shelley, Austen, Goethe, Baudelaire, Pushkin (Russian original and Spalding), Hugo |
-| **Modern** | Moby-Dick, Crime and Punishment, Madame Bovary, Dubliners, The Trial, We | Melville, Dostoevsky (Russian original), Flaubert, Joyce, Kafka (German original and Wyllie), Zamyatin (Zilboorg) |
+| **Modern** | Moby-Dick, Crime and Punishment, Madame Bovary, Dubliners, The Trial, We | Melville, Dostoevsky (Russian original), Flaubert, Joyce, Kafka (German original), Zamyatin (Zilboorg) |
 
 > CI checks the title, translator and eBook number of indexed files that carry a Project Gutenberg header. Files with stripped headers and files from other sources still need source checks before they are used as evidence.
 
@@ -217,7 +217,7 @@ linguistic-atomization-framework/
 │   ├── main.py                   # Full CLI (atomize, analyze, visualize, migrate, etc.)
 │   └── simple.py                 # Simplified one-command interface
 │
-├── corpus/                       # 46 works, 96 indexed files, 12 traditions
+├── corpus/                       # 46 works, 95 indexed files, 12 traditions
 │   ├── classical/                # Greek & Latin
 │   ├── arabic-persian/           # Quran, Arabian Nights, Rubaiyat, etc.
 │   ├── chinese-classical/        # Tao Te Ching, Analects, Art of War, etc.
@@ -592,7 +592,7 @@ For a quick, self-contained example use `tests/fixtures/sample_rhetoric.txt` (sy
 - [x] Explainability layer for score transparency
 - [x] Reproducibility tracking with checksums
 - [x] 142 tests covering all modules
-- [x] Global Canonical Corpus: 46 works, 96 indexed files, 12 traditions, 15+ languages
+- [x] Global Canonical Corpus: 46 works, 95 indexed files, 12 traditions, 15+ languages
 - [x] Multilingual tokenization (8+ writing systems)
 - [x] Cross-translation analysis (divergence metrics, alignment)
 - [x] Original-language texts (Greek, Hebrew, Russian, Chinese, Sanskrit, Persian, Japanese, Arabic)

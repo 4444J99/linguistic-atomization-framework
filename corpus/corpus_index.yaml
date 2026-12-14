@@ -593,14 +593,7 @@ modern:
       source: Project Gutenberg 69327
       license: Public domain in the US (published before 1931); keep the Project Gutenberg header and licence in the file
       gutenberg_title: 'Der Prozess: Roman'
-    - language: en
-      translator: David Wyllie
-      file: english_wyllie_pg7849.txt
-      source: Project Gutenberg 7849
-      gutenberg_title: The Trial
-      license: Copyrighted translation (David Wyllie), redistributed under the Project Gutenberg License; keep the PG header and licence in the file
-      note: Previously mislabelled as the 1937 Willa and Edwin Muir translation
-    status: available
+    status: partial
   we:
     title: We
     original_title: Мы
@@ -1044,8 +1037,8 @@ japanese:
       lines: 1080
 statistics:
   total_texts: 46
-  available_texts: 40
+  available_texts: 39
   planned_texts: 1
-  partial_texts: 5
-  total_files: 96
-  total_translations: 57
+  partial_texts: 6
+  total_files: 95
+  total_translations: 56
