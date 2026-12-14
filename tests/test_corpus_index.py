@@ -149,6 +149,38 @@ def test_indexed_files_are_not_terminal_pager_captures():
     assert captures == []
 
 
+def _incomplete_coverage(work, versions):
+    """Indexed files that do not yet cover the work's full corpus goal."""
+    for version in versions:
+        file_name = version.get("file", "")
+        if re.search(r"(sample|seed)", file_name, re.I):
+            return True
+        if version.get("note"):
+            return True
+        label = version.get("version", "")
+        if re.search(r"\bvol\.?\s*i\b", label, re.I):
+            return True
+    orig = work.get("original_language")
+    langs = {version.get("language") for version in versions}
+    # The Trial ships the German original only; the English translation was removed.
+    if orig == "de" and langs <= {"de"}:
+        return True
+    return False
+
+
+def test_work_status_matches_coverage_rule():
+    mismatches = []
+    for name, work in _works():
+        status = work["status"]
+        if status == "planned":
+            continue
+        versions = list(_versions(work))
+        expected = "partial" if _incomplete_coverage(work, versions) else "available"
+        if status != expected:
+            mismatches.append((name, status, expected))
+    assert mismatches == []
+
+
 def _counts():
     works = [work for _, work in _works()]
     versions = [v for work in works for v in _versions(work)]

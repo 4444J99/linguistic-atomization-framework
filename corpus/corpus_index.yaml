@@ -330,8 +330,7 @@ medieval:
       file: english_scott_moncrieff.txt
       source: Project Gutenberg 391
       gutenberg_title: The Song of Roland
-    status: partial
-    translation_count: 1
+    status: available
 renaissance:
   don_quixote:
     title: Don Quixote
@@ -609,7 +608,7 @@ modern:
       file: english_zilboorg_1924.txt
       source: Project Gutenberg 61963
       gutenberg_title: We
-    status: partial
+    status: available
   les_fleurs_du_mal:
     title: Les Fleurs du Mal
     original_title: Les Fleurs du Mal
@@ -1037,8 +1036,8 @@ japanese:
       lines: 1080
 statistics:
   total_texts: 46
-  available_texts: 39
+  available_texts: 41
   planned_texts: 1
-  partial_texts: 6
+  partial_texts: 4
   total_files: 95
   total_translations: 56
