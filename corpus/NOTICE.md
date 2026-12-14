@@ -154,7 +154,9 @@ unchanged. `corpus_index.yaml` records each file's SHA-256, which CI checks.
   Onegin's journey, the tenth-chapter fragments, and the footnotes and variant readings on the pages.
 - Changes made here: wiki markup, templates, images and footnotes removed; stanza numbers written as
   plain Roman numerals; visual indents written as four spaces. The dotted rows that stand for omitted
-  lines are kept. The verse wording is unchanged.
+  lines are kept; spaces that a footnote marker stood in for are restored, runs of spaces are
+  collapsed, and one Cyrillic letter inside the French name "Staël" is replaced by the Latin one.
+  The verse wording is unchanged.
 
 ## 3. Status not verified
 
