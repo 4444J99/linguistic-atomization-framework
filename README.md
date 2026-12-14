@@ -217,7 +217,7 @@ linguistic-atomization-framework/
 │   ├── main.py                   # Full CLI (atomize, analyze, visualize, migrate, etc.)
 │   └── simple.py                 # Simplified one-command interface
 │
-├── corpus/                       # 46 works, 90 indexed files, 12 traditions
+├── corpus/                       # 46 works, 96 indexed files, 12 traditions
 │   ├── classical/                # Greek & Latin
 │   ├── arabic-persian/           # Quran, Arabian Nights, Rubaiyat, etc.
 │   ├── chinese-classical/        # Tao Te Ching, Analects, Art of War, etc.
@@ -592,7 +592,7 @@ For a quick, self-contained example use `tests/fixtures/sample_rhetoric.txt` (sy
 - [x] Explainability layer for score transparency
 - [x] Reproducibility tracking with checksums
 - [x] 142 tests covering all modules
-- [x] Global Canonical Corpus: 46 works, 115 files, 12 traditions, 15+ languages
+- [x] Global Canonical Corpus: 46 works, 96 indexed files, 12 traditions, 15+ languages
 - [x] Multilingual tokenization (8+ writing systems)
 - [x] Cross-translation analysis (divergence metrics, alignment)
 - [x] Original-language texts (Greek, Hebrew, Russian, Chinese, Sanskrit, Persian, Japanese, Arabic)

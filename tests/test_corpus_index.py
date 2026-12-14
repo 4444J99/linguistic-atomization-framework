@@ -175,3 +175,8 @@ def test_readme_corpus_counts_match_the_index():
     assert f"corpus-{works}%20works-green" in readme
     assert f"**{works} canonical works**" in readme
     assert f"**{files} indexed text files**" in readme
+    # The layout tree and the roadmap repeat the counts and had drifted.
+    tree = f"# {works} works, {files} indexed files,"
+    roadmap = f"Global Canonical Corpus: {works} works, {files} indexed files,"
+    assert tree in readme
+    assert roadmap in readme
