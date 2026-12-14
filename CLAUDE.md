@@ -389,9 +389,11 @@ This repository is a managed component of the ORGANVM meta-workspace.
 - **Intelligence:** Conductor MCP tools are available for routing and mission synthesis.
 ## Content Policy
 
-- Do not commit third-party manuscripts, books, theses or other copyrighted documents, or anything
-  containing another person's contact details. Do not commit chat transcripts, saved chat pages, or
-  IDE/agent session logs (`.specstory/`, `.history/`).
+- Do not commit third-party manuscripts, books, theses or other documents still under copyright, or
+  anything containing another person's contact details. A public-domain text is allowed as corpus only
+  when its source and public-domain status have been checked and recorded in `corpus/NOTICE.md` and
+  `corpus/corpus_index.yaml`. Do not commit chat transcripts, saved chat pages, or IDE/agent session
+  logs (`.specstory/`, `.history/`).
 - Corpus provenance and licences are recorded in `corpus/NOTICE.md`; do not describe the corpus as
   entirely public domain.
 - Packaged project data under `projects/` is an explicit allow-list in `pyproject.toml`.
