@@ -514,13 +514,20 @@ romantic:
     script: cyrillic
     directory: romantic/eugene-onegin
     versions:
+    - language: ru
+      version: original
+      file: russian_original.txt
+      source: Russian Wikisource
+      license: Public-domain work; Wikisource transcription under CC BY-SA 4.0 (see corpus/NOTICE.md)
+      lines: 6136
+      sha256: 45c872f78c9dfca45d5525c74d8c2f1e4db38f331be96aa552d8c2373c762831
     - language: en
       translator: Henry Spalding
       year: 1881
       file: english_spalding_1881.txt
       source: Project Gutenberg 23997
       gutenberg_title: Eugene Oneguine [Onegin]
-    status: partial
+    status: available
   moby_dick:
     title: Moby-Dick
     author: Herman Melville
@@ -1028,8 +1035,8 @@ japanese:
       lines: 1080
 statistics:
   total_texts: 46
-  available_texts: 38
+  available_texts: 39
   planned_texts: 1
-  partial_texts: 7
-  total_files: 94
+  partial_texts: 6
+  total_files: 95
   total_translations: 56
