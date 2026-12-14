@@ -775,7 +775,16 @@ sanskrit:
       year: 1896
       file: english_griffith_1896_book1.txt
       source: sacred-texts.com
-    status: partial
+    - language: en
+      version: Books 2-10
+      translator: Ralph T.H. Griffith
+      year: 1896
+      file: english_griffith_1896_books2-10.txt
+      source: English Wikisource
+      license: Public-domain translation; Wikisource transcription under CC BY-SA 4.0 (see corpus/NOTICE.md)
+      lines: 19530
+      sha256: 1bb7c6e05be788a51f0f89e2c12ac31116f53cfe1d4d2367adc897b23c7b0d30
+    status: available
   mahabharata:
     title: Mahabharata
     original_title: महाभारत
@@ -1035,8 +1044,8 @@ japanese:
       lines: 1080
 statistics:
   total_texts: 46
-  available_texts: 39
+  available_texts: 40
   planned_texts: 1
-  partial_texts: 6
-  total_files: 95
-  total_translations: 56
+  partial_texts: 5
+  total_files: 96
+  total_translations: 57
