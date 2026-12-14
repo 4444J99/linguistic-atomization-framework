@@ -109,16 +109,6 @@ unchanged. `corpus_index.yaml` records each file's SHA-256, which CI checks.
   under the same licence, and the GRETIL header must be kept. These terms are not compatible with
   MIT; the repository's MIT licence does not apply to them.
 
-### Project Gutenberg copyrighted eBook: `modern/the-trial/english_wyllie_pg7849.txt`
-
-- This is **David Wyllie's** English translation of Kafka's *The Trial* (Project Gutenberg eBook
-  #7849). It was previously mislabelled in this repository as the 1937 Willa and Edwin Muir
-  translation.
-- Project Gutenberg lists it as "Copyrighted". The translation is distributed by Project Gutenberg
-  with the copyright holder's permission under the Project Gutenberg License. The file keeps the
-  full Project Gutenberg header, the translator's copyright notice and the Project Gutenberg
-  licence; **do not strip them**.
-
 ### Perseus Digital Library: `classical/metamorphoses/latin_original.txt`
 
 - Source: Perseus Digital Library, Tufts University, `canonical-latinLit`,
