@@ -132,6 +132,14 @@ classical:
     original_language: la
     script: latin
     directory: classical/metamorphoses
+    versions:
+    - language: la
+      version: original
+      file: latin_original.txt
+      source: Perseus Digital Library, canonical-latinLit 669d365, ed. Hugo Magnus (1892), CC BY-SA 4.0
+      sha256: 2cb56ae8c0cccf426e07cdac078127e370b7a3ae02058d81bdcd1cadfd47523c
+      verses: 11927
+      books: 15
     parts:
       books_i_vii:
         translations:
@@ -147,7 +155,7 @@ classical:
           file: english_riley_books_viii_xv.txt
           source: Project Gutenberg 26073
           gutenberg_title: The Metamorphoses of Ovid, Books VIII-XV
-    status: partial
+    status: available
 hebrew:
   tanakh:
     title: Hebrew Bible (Tanakh)
@@ -1020,8 +1028,8 @@ japanese:
       lines: 1080
 statistics:
   total_texts: 46
-  available_texts: 37
+  available_texts: 38
   planned_texts: 1
-  partial_texts: 8
-  total_files: 93
+  partial_texts: 7
+  total_files: 94
   total_translations: 56

@@ -119,6 +119,20 @@ unchanged. `corpus_index.yaml` records each file's SHA-256, which CI checks.
   full Project Gutenberg header, the translator's copyright notice and the Project Gutenberg
   licence; **do not strip them**.
 
+### Perseus Digital Library: `classical/metamorphoses/latin_original.txt`
+
+- Source: Perseus Digital Library, Tufts University, `canonical-latinLit`,
+  [`phi0959.phi006.perseus-lat2.xml` at `669d365`](https://github.com/PerseusDL/canonical-latinLit/blob/669d3657637ee44fb0aed2c37dd0f95c2b062193/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml):
+  Ovid, *Metamorphoses*, ed. Hugo Magnus (Gotha: F.A. Perthes, 1892). SHA-256 of the XML read:
+  `8719b7d375018d4f519561287badb7bc55de57341c136e6ff4c3141bad45d407`.
+- Licence: [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/),
+  as published in that repository's `license.md` (the XML header carries no availability statement
+  of its own). This extract is shared under the same licence.
+- Changes made here: one `book line text` row per verse of the main text, XML markup removed, runs
+  of whitespace collapsed, LF line endings. The verse wording is unchanged. The editor's notes are
+  left out, including the variant and rejected verses printed inside them, so line numbers skip
+  where Magnus keeps a verse out of the text (for example 8.596 is followed by 8.601).
+
 ## 3. Status not verified
 
 These files are probably redistributable, but their status has not been checked:
