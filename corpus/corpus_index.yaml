@@ -137,8 +137,8 @@ classical:
       version: original
       file: latin_original.txt
       source: Perseus Digital Library, canonical-latinLit 669d365, ed. Hugo Magnus (1892), CC BY-SA 4.0
-      sha256: 414e12e8e440eee823ff8c52820377a859850c0e4b3b1a24b0ef65727a14232f
-      verses: 12002
+      sha256: 2cb56ae8c0cccf426e07cdac078127e370b7a3ae02058d81bdcd1cadfd47523c
+      verses: 11927
       books: 15
     parts:
       books_i_vii:

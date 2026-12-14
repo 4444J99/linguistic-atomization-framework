@@ -543,9 +543,7 @@
 1 543 Viribus absumptis expalluit illa citaeque
 1 544 victa labore fugae spectans Peneidas undas
 1 545 “fer pater” inquit “opem si flumina numen habetis.
-1 546 [qua nimium placui, tellus aut hisce vel istam,]
-1 547 [quae facit ut laedar, mutando perde figuram.]
-1 547a Qua nimium placui, mutando perde figuram!”
+1 547 Qua nimium placui, mutando perde figuram!”
 1 548 Vix prece finita torpor gravis occupat artus:
 1 549 mollia cinguntur tenui praecordia libro,
 1 550 in frondem crines, in ramos bracchia crescunt,
@@ -1903,8 +1901,6 @@
 3 248 non etiam sentire canum fera facta suorum.
 3 249 Undique circumstant mersisque in corpore rostris
 3 250 dilacerant falsi dominum sub imagine cervi.
-3 251 [nec nisi finita per plurima vulnera vita]
-3 252 [ira pharetratae fertur satiata Dianae.]
 3 253 Rumor in ambiguo est: aliis violentior aequo
 3 254 visa dea est, alii laudant dignamque severa
 3 255 virginitate vocant; pars invenit utraque causas.
@@ -2052,8 +2048,6 @@
 3 397 adducitque cutem macies et in aera sucus
 3 398 corporis omnis abit. Vox tantum atque ossa supersunt:
 3 399 vox manet; ossa ferunt lapidis traxisse figuram.
-3 400 [inde latet silvis nulloque in monte videtur;]
-3 401 [omnibus auditur: sonus est, qui vivit in illa.]
 3 402 Sic hanc, sic alias undis aut montibus ortas
 3 403 luserat hic nymphas, sic coetus ante viriles.
 3 404 Inde manus aliquis despectus ad aethera tollens
@@ -2067,9 +2061,7 @@
 3 412 silvaque sole locum passura tepescere nullo.
 3 413 Hic puer, et studio venandi lassus et aestu,
 3 414 procubuit faciemque loci fontemque secutus.
-3 415 [dumque sitim sedare cupit, sitis altera crevit.]
 3 416 Dumque bibit, visae correptus imagine formae
-3 417 [spem sine corpore amat: corpus putat esse, quod unda est]
 3 418 adstupet ipse sibi, vultuque inmotus eodem
 3 419 haeret, ut e Pario formatum marmore signum.
 3 420 Spectat humi positus geminum, sua lumina, sidus
@@ -2821,9 +2813,6 @@
 4 433 ducit ad infernas per muta silentia sedes.
 4 434 Styx nebulas exhalat iners, umbraeque recentes
 4 435 descendunt illac simulacraque functa sepulcris.
-4 436 [Pallor hiemsque tenent late loca senta, novique,]
-4 437 [qua sit iter, manes, Stygiam qua ducat ad urbem,]
-4 438 [ignorant, ubi sit nigri fera regia Ditis.]
 4 439 Mille capax aditus et apertas undique portas
 4 440 urbs habet, utque fretum de tota flumina terra,
 4 441 sic omnes animas locus accipit ille, nec ulli
@@ -2831,7 +2820,6 @@
 4 443 Errant exsangues sine corpore et ossibus umbrae,
 4 444 parsque forum celebrant, pars imi tecta tyranni,
 4 445 pars aliquas artes, antiquae imitamina vitae.
-4 446 [exercent, aliam partem sua poena coercet]
 4 447 Sustinet ire illuc caelesti sede relicta
 4 448 (tantum odiis iraeque dabat) Saturnia Iuno.
 4 449 Quo simul intravit sacroque a corpore pressum
@@ -3153,8 +3141,6 @@
 4 765 Postquam epulis functi generosi munere Bacchi
 4 766 diffudere animos, cultusque genusque locorum
 4 767 quaerit Lyncides moresque animumque virorum.
-4 767a [quaerit Abantiades: quaerenti protinus unus]
-4 768 [narrat Lyncides moresque animumque virorum]
 4 769 Quae simul edocuit, “nunc, o fortissime,” dixit
 4 770 “fare, precor, Perseu, quanta virtute quibusque
 4 771 artibus abstuleris crinita draconibus ora.”
@@ -3188,8 +3174,6 @@
 4 799 dicitur. Aversa est et castos aegide vultus
 4 800 nata Iovis texit; neve hoc inpune fuisset,
 4 801 Gorgoneum crinem turpes mutavit in hydros.
-4 802 [Nunc quoque, ut attonitos formidine terreat hostes,]
-4 803 [pectore in adverso, quos fecit, sustinet angues.”]
 5 1 Dumque ea Cephenum medio Danaeius heros
 5 2 agmine commemorat, fremida regalia turba
 5 3 atria complentur: nec coniugialia festa
@@ -4149,7 +4133,6 @@
 6 279 A quibus ad caelum liventia bracchia tollens
 6 280 “pascere, crudelis, nostro, Latona, dolore,
 6 281 pascere” ait “satiaque meo tua pectora luctu:
-6 282 [“Corque ferum satia” dixit, “per funera septem”]
 6 283 efferor. Exsulta victrixque inimica triumpha.
 6 284 Cur autem victrix? miserae mihi plura supersunt,
 6 285 quam tibi felici: post tot quoque funera vinco.”
@@ -4161,7 +4144,6 @@
 6 291 imposito fratri moribunda relanguit ore:
 6 292 altera solari miseram conata parentem
 6 293 conticuit subito duplicataque vulnere tota est.
-6 294 [oraque compressit, nisi postquam spiritus ibat.]
 6 295 Haec frustra fugiens collabitur, illa sorori
 6 296 inmoritur, latet haec, illam trepidare videres.
 6 297 Sexque datis leto diversaque vulnera passis
@@ -4733,7 +4715,6 @@
 7 142 civilique cadunt acie. Gratantur Achivi
 7 143 victoremque tenent avidisque amplexibus haerent.
 7 144 Tu quoque victorem complecti, barbara, velles:
-7 145 [obstitit incepto pudor. At complexa fuisses]
 7 146 sed te, ne faceres, tenuit reverentia famae.
 7 147 Quod licet, adfectu tacito laetaris agisque
 7 148 carminibus grates et dis auctoribus horum.
@@ -5350,7 +5331,6 @@
 7 759 Carmina Laiades non intellecta priorum
 7 760 solverat ingeniis, et praecipitata iacebat
 7 761 inmemor ambagum vates obscura suarum.
-7 762 [scilicet alma Themis non talia liquit inulta.]
 7 763 Protinus Aoniis inmittitur altera Thebis
 7 764 pestis, et exitio multi pecorumque suoque
 7 765 rurigenae pavere feram. Vicina iuventus
@@ -5540,7 +5520,6 @@
 8 84 pectora somnus habet: thalamos taciturna paternos
 8 85 intrat et (heu facinus!) fatali nata parentem
 8 86 crine suum spoliat praedaque potita nefanda
-8 87 [fert secum spolium celeris progressaque porta]
 8 88 per medios hostes (meriti fiducia tanta est)
 8 89 pervenit ad regem. Quem sic adfata paventem est:
 8 90 “Suasit amor facinus. Proles ego regia Nisi
@@ -5738,8 +5717,6 @@
 8 282 misit aprum, quanto maiores herbida tauros
 8 283 non habet Epiros, sed habent Sicula arva minores.
 8 284 Sanguine et igne micant oculi, riget horrida cervix,
-8 285 [et sactae similes rigidis hastilibus horrent]
-8 286 [stantque velut vallum, velut alta hastilia saetae]
 8 287 fervida cum rauco latos stridore per armos
 8 288 spuma fluit, dentes aequantur dentibus Indis,
 8 289 fulmen ab ore venit, frondes adflatibus ardent.
@@ -6050,17 +6027,6 @@
 8 594 propulit e scopulo periturae corpora natae.
 8 595 Excepi nantemque ferens “o proxima mundi
 8 596 regna vagae” dixi “sortite, tridentifer, undae,
-8 596a [In quo desinimus, quo sacri currimus amnes]
-8 596b [huc ades atque audi placidus, Neptune, precantem.]
-8 596c [Huic ego, quam porto, nocui. Si mitis et aequus,]
-8 596d [si pater Hippodamas, aut si minus impius esset,]
-8 596e [debuit illius misereri, ignoscere nobis.]
-8 596f [hunc quoque complectar.” Movit caput aequoreus rex]
-8 596g [concussitque suis omnes adsensibus undas.]
-8 596h [Extimuit nymphe, nabat tamen. Ipse natantis]
-8 596i [pectora tangebam trepido salientia motu.]
-8 596j [Dumque ea contrecto, totum durescere sensi]
-8 596k [corpus et inducta condi praecordia terra.]
 8 601 adfer opem mersaeque precor, feritate paterna
 8 602 da, Neptune, locum; vel sit locus ipsa licebit.”
 8 609 Dum loquor, amplexa est artus nova terra natantes,
@@ -6106,11 +6072,6 @@
 8 649 servatoque diu resecat de tergore partem
 8 650 exiguam sectamque domat ferventibus undis.
 8 651 Interea medias fallunt sermonibus horas
-8 651a [sentirique moram prohibent. Erat alveus illic]
-8 651b [fagineus, dura clavo suspensus ab ansa.]
-8 651c [Is tepidis inpletur aquis artusque fovendos]
-8 651d [accipit. In medio torus est de mollibus ulvis,]
-8 651e [impositus lecto sq.]
 8 655 concutiuntque torum de molli fluminis ulva
 8 656 impositum lecto sponda pedibusque salignis.
 8 657 Vestibus hunc velant, quas non nisi tempore festo
@@ -7069,7 +7030,6 @@
 9 726 vixque tenens lacrimas “quis me manet exitus” inquit,
 9 727 “cognita quam nulli, quam prodigiosa novaeque
 9 728 cura tenet Veneris? Si di mihi parcere vellent,
-9 729 [parcere debuerant; si non, et perdere vellent,]
 9 730 naturale malum saltem et de more dedissent.
 9 731 Nec vaccam vaccae, nec equas amor urit equarum:
 9 732 urit oves aries, sequitur sua femina cervum.
@@ -7442,7 +7402,6 @@
 10 302 desit in hac mihi parte fides, nec credite factum,
 10 303 vel, si credetis, facti quoque credite poenam.
 10 304 Si tamen admissum sinit hoc natura videri,
-10 305 [gentibus Ismariis et nostro gratulor orbi,]
 10 306 gratulor huic terrae, quod abest regionibus illis,
 10 307 quae tantum genuere nefas. Sit dives amomo
 10 308 cinnamaque costumque suum sudataque ligno
@@ -7947,8 +7906,6 @@
 11 68 amissoque dolens sacrorum vate suorum
 11 69 protinus in silvis matres Edonidas omnes,
 11 70 quae videre nefas, torta radice ligavit.
-11 71 [Quippe pedum digitos, in quantum est quaeque secuta,]
-11 72 [traxit et in solidam detrusit acumina terram,]
 11 73 utque suum laqueis, quos callidus abdidit auceps,
 11 74 crus ubi commisit volucris sensitque teneri,
 11 75 plangitur ac trepidans adstringit vincula motu:
@@ -8169,7 +8126,6 @@
 11 290 Peleusque comitesque rogant. Quibus ille profatur:
 11 291 “Forsitan hanc volucrem, rapto quae vivit et omnes
 11 292 terret aves, semper pennas habuisse putetis:
-11 293 [vir fuit et (tanta est animi constantia!) iam tum]
 11 294 acer erat belloque ferox ad vimque paratus,
 11 295 nomine Daedalion. Illo genitore creatis,
 11 296 qui vocat auroram caeloque novissimus exit,
@@ -8590,7 +8546,6 @@
 11 711 maesta locum repetit, de quo spectarat euntem.
 11 712 Dumque moratur ibi, dumque “hic retinacula solvit,
 11 713 hoc mihi discedens dedit oscula litore” dicit,
-11 714 [quae dum tota locis (s. dumque notata oculis) reminiscitur acta fretumque]
 11 715 prospicit: in liquida, spatio distante, tuetur
 11 716 nescio quid quasi corpus, aqua. Primoque, quid illud
 11 717 esset, erat dubium; postquam paulum appulit unda,
@@ -8901,8 +8856,6 @@
 12 227 surgimus, et primus “quae te vecordia,” Theseus
 12 228 “Euryte, pulsat” ait, “qui me vivente lacessas
 12 229 Pirithoum violesque duos ignarus in uno?”
-12 230 [neve ea magnanimus frustra memoraverit ore,]
-12 231 [submovet instantes raptamque furentibus aufert.]
 12 232 Ille nihil contra (neque enim defendere verbis
 12 233 talia facta potest), sed vindicis ora protervis
 12 234 insequitur manibus generosaque pectora pulsat.
@@ -9105,11 +9058,6 @@
 12 431 Phaeocomes, hominemque simul protectus equumque.
 12 432 Codice qui misso, quem vix iuga bina moverent,
 12 433 Tectaphon Oleniden a summo vertice fregit.
-12 434 [fracta volubilitas capitis latissima, perque os]
-12 435 [perque cavas nares oculosque auresque cerebrum]
-12 436 [molle fluit veluti concretum vimine querno]
-12 437 [lac solet, utve liquor rari sub pondere cribri]
-12 438 [manat et exprimitur per densa foramina spissus.]
 12 439 Ast ego, dum parat hic armis nudare iacentem,
 12 440 (scit tuus hoc genitor) gladium spoliantis in ima
 12 441 ilia demisi. Chthonius quoque Teleboasque
@@ -9529,7 +9477,6 @@
 13 227 Quidve domum fertis decimo, nisi dedecus, anno?”
 13 228 Talibus atque aliis, in quae dolor ipse disertum
 13 229 fecerat, aversos profuga de classe reduxi.
-13 230 [Convocat Atrides socios terrore paventes;]
 13 231 nec Telamoniades etiam nunc hiscere quicquam
 13 232 audet, at ausus erat reges incessere dictis
 13 233 Thersites etiam, per me haud impune protervus!
@@ -9594,7 +9541,6 @@
 13 292 Oceanum et terras cumque alto sidera caelo
 13 293 Pleiadasque hyadasque inmunemque aequoris arcton
 13 294 diversasque urbes nitidumque Orionis ensem:
-13 295 [postulat, ut capiat, quae non intelligit, arma!]
 13 296 Quid quod me duri fugientem munera belli
 13 297 arguit incepto serum accessisse labori,
 13 298 nec se magnanimo maledicere sentit Achilli?
@@ -9631,7 +9577,6 @@
 13 329 dure Philoctete, licet exsecrere meumque
 13 330 devoveas sine fine caput cupiasque dolenti
 13 331 me tibi forte dari nostrumque haurire cruorem,
-13 332 [utque tui mihi, sic fiat tibi copia nostri:]
 13 333 te tamen adgrediar mecumque reducere nitar,
 13 334 tamque tuis potiar (faveat Fortuna!) sagittis,
 13 335 quam sum Dardanio, quem cepi, vate potitus,
@@ -9678,7 +9623,6 @@
 13 376 perque deos oro, quos hosti nuper ademi,
 13 377 per siquid superest, quod sit sapienter agendum,
 13 378 siquid adhuc audax ex praecipitique petendum est,
-13 379 [si Troiae fatis aliquid restare putatis,]
 13 380 este mei memores! Aut si mihi non datis arma,
 13 381 huic date!” — et ostendit signum fatale Minervae.
 13 382 Mota manus procerum est, et quid facundia posset,
@@ -9703,10 +9647,6 @@
 13 401 vela dat, ut referat Tirynthia tela, sagittas.
 13 402 Quae postquam ad Graios, domino comitante, revexit,
 13 403 imposita estque fero tandem manus ultima bello,
-13 404 [Troia simul Priamusque cadunt: Priameia coniunx]
-13 405 [perdidit infelix hominis post omnia formam]
-13 406 [externasque novo latratu terruit auras,]
-13 407 [longus in angustum qua clauditur Hellespontus.]
 13 408 Ilion ardebat, neque adhuc consederat ignis,
 13 409 exiguumque senis Priami Iovis ara cruorem
 13 410 combiberat tracta atque comis antistita Phoebi
@@ -9759,8 +9699,6 @@
 13 457 utere iamdudum generoso sanguine!” dixit,
 13 458 “nulla mora est: aut tu iugulo vel pectore telum
 13 459 conde meo! (iugulumque simul pectusque retexit)
-13 460 [scilicet haud ulli servire Polyxena vellem.]
-13 461 [haud per tale sacrum numen placabitis ullum!]
 13 462 Mors tantum vellem matrem mea fallere posset!
 13 463 Mater obest minuitque necis mihi gaudia, quamvis
 13 464 non mea mors illi, verum sua vita gemenda est.
@@ -10096,7 +10034,6 @@
 13 794 nobilior pomis, platano conspectior alta,
 13 795 lucidior glacie, matura dulcior uva,
 13 796 mollior et cygni plumis et lacte coacto
-13 797 [et, si non fugias, riguo formosior horto]
 13 798 saevior indomitis eadem Galatea iuvencis,
 13 799 durior annosa quercu, fallacior undis,
 13 800 lentior et salicis virgis et vitibus albis,
@@ -10148,7 +10085,6 @@
 13 846 Nec mea quod rigidis horrent densissima saetis
 13 847 corpora, turpe puta turpis sine frondibus arbor,
 13 848 turpis equus, nisi colla iubae flaventia velent;
-13 849 [pluma tegit volucres, ovibus sua lana decori est]
 13 850 barba viros hirtaeque decent in corpore saetae.
 13 851 Unum est in media lumen mihi fronte, sed instar
 13 852 ingentis clipei. Quid? non haec omnia magnus
@@ -10652,7 +10588,6 @@
 14 382 Saepe retemptatis precibus Titania frustra
 14 383 “non impune feres, neque” ait “reddere Canenti,
 14 384 laesaque quid faciat, quid amans, quid femina disces.”
-14 385 [rebus, ait, sed amans et laesa et femina Circe.]
 14 386 Tum bis ad occasum, bis se convertit ad ortus,
 14 387 ter iuvenem baculo tetigit, tria carmina dixit.
 14 388 Ille fugit, sed se solito velocius ipse
@@ -10990,7 +10925,6 @@
 14 720 et Paeana voca nitidaque incingere lauru!
 14 721 Vincis enim, moriorque libens: age, ferrea, gaude!
 14 722 Certe aliquid laudare mei cogeris amoris,
-14 723 [quo tibi sim gratus, meritumque fatebere nostrum]
 14 724 Non tamen ante tui curam fugisse memento,
 14 725 quam vitam, geminaque simul mihi luce carendum est.
 14 726 Nec tibi fama mei ventura est nuntia leti:
@@ -11007,8 +10941,6 @@
 14 737 inseruitque caput, sed tum quoque versus ad illam,
 14 738 atque onus infelix elisa fauce pependit.
 14 739 Icta pedum motu est adapertaque ianua factum
-14 739a [icta pedum motu trepidantem et multa timentem]
-14 740 [visa dedisse sonum est adapertaque ianua factum]
 14 741 prodidit. Exclamant famuli frustraque levatum
 14 742 (nam pater occiderat) referunt ad limina matris;
 14 743 accipit illa sinu complexaque frigida nati
@@ -11171,8 +11103,6 @@
 15 49 Amphitryoniadae, ventisque faventibus aequor
 15 50 navigat Ionium, Sallentinumque Neretum
 15 51 praeterit et Sybarin Crimisenque et Iapygis arva;
-15 51a [praeterit et Sybarin Lacedaemoniumque Tarentum]
-15 52 [Thurinosque sinus Crimisenque et Iapygis arva]
 15 53 vixque pererratis, quae spectant litora, terris,
 15 54 invenit Aesarei fatalia fluminis ora
 15 55 nec procul hinc tumulum, sub quo sacrata Crotonis
@@ -11546,11 +11476,6 @@
 15 423 perque decem potuit tantum dare sanguinis annos,
 15 424 nunc humilis veteres tantummodo Troia ruinas
 15 425 et pro divitiis tumulos ostendit avorum.
-15 426 [Clara fuit Sparte, magnae viguere Mycenae,]
-15 427 [nec non et Cecropis nec non Amphionis arces.]
-15 428 [Vile solum Sparte est, altae cecidere Mycenae,]
-15 429 [Oedipodioniae quid sunt, nisi nomina, Thebae?]
-15 430 [Quid Pandioniae restant, nisi nomen, Athenae?]
 15 431 Nunc quoque Dardaniam fama est consurgere Romam,
 15 432 Appenninigenae quae proxima Thybridis undis
 15 433 mole sub ingenti rerum fundamina ponit:

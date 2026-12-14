@@ -122,7 +122,7 @@ LingFrame performs **computational rhetorical analysis** through five interconne
 
 ## The Global Canonical Corpus
 
-LingFrame ships with a curated corpus of **46 canonical works** across **94 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
+LingFrame ships with a curated corpus of **46 canonical works** across **93 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
 
 **Provenance and licences.** The corpus is *not* entirely public domain, and the repository's MIT licence does not cover it. Per corpus:
 
@@ -139,7 +139,7 @@ See [corpus/NOTICE.md](corpus/NOTICE.md) for per-file sources, terms and require
 
 | Tradition | Works | Example Texts |
 |-----------|-------|---------------|
-| **Classical Greek & Latin** | Iliad, Odyssey, Aeneid, Metamorphoses | Homer (Butler and Pope), Virgil (Latin, Dryden and Conington), Ovid (Latin; Riley, Books I–VII and VIII–XV) |
+| **Classical Greek & Latin** | Iliad, Odyssey, Aeneid, Metamorphoses | Homer (Butler and Pope), Virgil (Latin, Dryden and Conington), Ovid (Riley, Books I–VII and VIII–XV) |
 | **Ancient Near Eastern** | Epic of Gilgamesh | Jastrow and Clay (1920) |
 | **Arabic-Persian** | Quran, Arabian Nights, Rubaiyat, Conference of the Birds, Shahnameh | Quran (Arabic + four English translations), Arabian Nights (Lane, vol. I), Rubaiyat (FitzGerald) |
 | **Chinese Classical** | Tao Te Ching, Analects, Art of War, Journey to the West | Chinese originals + multiple translations (Legge, Goddard, Medhurst, Giles) |

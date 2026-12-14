@@ -128,11 +128,10 @@ unchanged. `corpus_index.yaml` records each file's SHA-256, which CI checks.
 - Licence: [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/),
   as published in that repository's `license.md` (the XML header carries no availability statement
   of its own). This extract is shared under the same licence.
-- Changes made here: one `book line text` row per verse, XML markup and the editor's notes removed,
-  runs of whitespace collapsed, LF line endings. The verse wording is unchanged. Lines the source
-  marks as deleted (`<del>`) are kept in square brackets. Where the source repeats a line number or
-  gives none, the row takes the last number printed plus a letter (`547a`, `596a`), so that every
-  reference is unique; those letters are added here, not by Magnus.
+- Changes made here: one `book line text` row per verse of the main text, XML markup removed, runs
+  of whitespace collapsed, LF line endings. The verse wording is unchanged. The editor's notes are
+  left out, including the variant and rejected verses printed inside them, so line numbers skip
+  where Magnus keeps a verse out of the text (for example 8.596 is followed by 8.601).
 
 ## 3. Status not verified
 
