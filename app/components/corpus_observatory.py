@@ -227,7 +227,7 @@ def load_corpus_index(corpus_dir: Optional[Path | str] = None) -> list[dict]:
                         metadata["description"] = desc_match.group(1).strip()[:200]
 
                 # Find all text files
-                text_files = list(text_dir.glob("*.txt"))
+                text_files = sorted(text_dir.glob("*.txt"))
                 if text_files:
                     metadata["files"] = [
                         {

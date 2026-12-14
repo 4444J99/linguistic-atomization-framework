@@ -122,7 +122,7 @@ LingFrame performs **computational rhetorical analysis** through five interconne
 
 ## The Global Canonical Corpus
 
-LingFrame ships with a curated corpus of **46 canonical works** across **95 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
+LingFrame ships with a curated corpus of **46 canonical works** across **96 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
 
 **Provenance and licences.** The corpus is *not* entirely public domain, and the repository's MIT licence does not cover it. Per corpus:
 
