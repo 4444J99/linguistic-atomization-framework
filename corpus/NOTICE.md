@@ -133,6 +133,31 @@ unchanged. `corpus_index.yaml` records each file's SHA-256, which CI checks.
   left out, including the variant and rejected verses printed inside them, so line numbers skip
   where Magnus keeps a verse out of the text (for example 8.596 is followed by 8.601).
 
+### Russian Wikisource: `romantic/eugene-onegin/russian_original.txt`
+
+- Source: the text of A. S. Pushkin, *Полное собрание сочинений в 10 томах*, 4th edition
+  (Leningrad: Nauka, 1977–79), as transcribed on Russian Wikisource, read at these revisions:
+  - [Посвящение](https://ru.wikisource.org/w/index.php?oldid=4582194) (revision 4582194)
+  - [Глава 1](https://ru.wikisource.org/w/index.php?oldid=5059920) (revision 5059920)
+  - [Глава 2](https://ru.wikisource.org/w/index.php?oldid=5692132) (revision 5692132)
+  - [Глава 3](https://ru.wikisource.org/w/index.php?oldid=5741784) (revision 5741784)
+  - [Глава 4](https://ru.wikisource.org/w/index.php?oldid=5745332) (revision 5745332)
+  - [Глава 5](https://ru.wikisource.org/w/index.php?oldid=5745333) (revision 5745333)
+  - [Глава 6](https://ru.wikisource.org/w/index.php?oldid=5058205) (revision 5058205)
+  - [Глава 7](https://ru.wikisource.org/w/index.php?oldid=5058206) (revision 5058206)
+  - [Глава 8](https://ru.wikisource.org/w/index.php?oldid=5790735) (revision 5790735)
+- Licence: the work was first published complete in 1833 and is in the public domain (the chapter
+  pages mark it `PD-old`). Wikisource's contributions are offered under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); this file is shared under the same
+  licence.
+- Contents: the dedication and chapters one to eight. Left out: Pushkin's notes, the fragments of
+  Onegin's journey, the tenth-chapter fragments, and the footnotes and variant readings on the pages.
+- Changes made here: wiki markup, templates, images and footnotes removed; stanza numbers written as
+  plain Roman numerals; visual indents written as four spaces. The dotted rows that stand for omitted
+  lines are kept; spaces that a footnote marker stood in for are restored, runs of spaces are
+  collapsed, and one Cyrillic letter inside the French name "Staël" is replaced by the Latin one.
+  The verse wording is unchanged.
+
 ## 3. Status not verified
 
 These files are probably redistributable, but their status has not been checked:

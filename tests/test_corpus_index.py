@@ -122,12 +122,17 @@ def test_recorded_checksums_and_verse_counts_match_the_files():
             checked += 1
             data = (CORPUS / work["directory"] / version["file"]).read_bytes()
             lines = data.decode("utf-8").splitlines()
-            actual = (
-                hashlib.sha256(data).hexdigest(),
-                len(lines),
-                len({line.split(" ", 1)[0] for line in lines}),
-            )
-            expected = (version["sha256"], version["verses"], version["books"])
+            if "verses" in version:
+                # One "book line text" row per verse, so the first column names the book.
+                actual = (
+                    hashlib.sha256(data).hexdigest(),
+                    len(lines),
+                    len({line.split(" ", 1)[0] for line in lines}),
+                )
+                expected = (version["sha256"], version["verses"], version["books"])
+            else:
+                actual = (hashlib.sha256(data).hexdigest(), len(lines))
+                expected = (version["sha256"], version["lines"])
             if actual != expected:
                 mismatches.append((version["file"], expected, actual))
     assert checked >= 3

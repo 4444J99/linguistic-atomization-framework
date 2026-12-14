@@ -122,7 +122,7 @@ LingFrame performs **computational rhetorical analysis** through five interconne
 
 ## The Global Canonical Corpus
 
-LingFrame ships with a curated corpus of **46 canonical works** across **94 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
+LingFrame ships with a curated corpus of **46 canonical works** across **95 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
 
 **Provenance and licences.** The corpus is *not* entirely public domain, and the repository's MIT licence does not cover it. Per corpus:
 
@@ -149,7 +149,7 @@ See [corpus/NOTICE.md](corpus/NOTICE.md) for per-file sources, terms and require
 | **Medieval European** | Beowulf, Canterbury Tales, Divine Comedy, Song of Roland | Old English, Middle English, Italian originals + translations |
 | **Renaissance** | Don Quixote, The Prince, Hamlet, The Tempest | Shakespeare (First Folio, 1623), Machiavelli, Cervantes |
 | **Enlightenment** | Candide, Gulliver's Travels, Paradise Lost | Voltaire, Swift, Milton |
-| **Romantic** | Frankenstein, Pride and Prejudice, Faust, Les Fleurs du Mal, Eugene Onegin, Les Miserables | Shelley, Austen, Goethe, Baudelaire, Pushkin (Spalding), Hugo |
+| **Romantic** | Frankenstein, Pride and Prejudice, Faust, Les Fleurs du Mal, Eugene Onegin, Les Miserables | Shelley, Austen, Goethe, Baudelaire, Pushkin (Russian original and Spalding), Hugo |
 | **Modern** | Moby-Dick, Crime and Punishment, Madame Bovary, Dubliners, The Trial, We | Melville, Dostoevsky (Russian original), Flaubert, Joyce, Kafka (German original and Wyllie), Zamyatin (Zilboorg) |
 
 > CI checks the title, translator and eBook number of indexed files that carry a Project Gutenberg header. Files with stripped headers and files from other sources still need source checks before they are used as evidence.
