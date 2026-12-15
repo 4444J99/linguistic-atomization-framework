@@ -149,6 +149,121 @@ def test_indexed_files_are_not_terminal_pager_captures():
     assert captures == []
 
 
+VALID_COVERAGE = {"complete", "partial"}
+
+
+def _expected_work_status(work, versions):
+    """Derive available vs partial from explicit coverage signals, never filenames or notes."""
+    partial_reason = work.get("partial_reason")
+    if isinstance(partial_reason, str) and partial_reason.strip():
+        return "partial"
+    has_complete_version = any(
+        version.get("coverage", "complete") == "complete" for version in versions
+    )
+    return "available" if has_complete_version else "partial"
+
+
+def test_work_status_matches_coverage_rule():
+    invalid_coverage = []
+    invalid_reasons = []
+    mismatches = []
+    for name, work in _works():
+        versions = list(_versions(work))
+        for version in versions:
+            if "coverage" in version and version["coverage"] not in VALID_COVERAGE:
+                invalid_coverage.append((name, version.get("file"), version["coverage"]))
+        if "partial_reason" in work:
+            reason = work["partial_reason"]
+            if not isinstance(reason, str) or not reason.strip():
+                invalid_reasons.append((name, reason))
+        status = work["status"]
+        if status == "planned":
+            continue
+        expected = _expected_work_status(work, versions)
+        if status != expected:
+            mismatches.append((name, status, expected))
+    assert invalid_coverage == []
+    assert invalid_reasons == []
+    assert mismatches == []
+
+
+def test_the_trial_partial_status_is_explicit():
+    works = dict(_works())
+    trial = works["modern.the_trial"]
+    assert trial["status"] == "partial"
+    assert isinstance(trial.get("partial_reason"), str) and trial["partial_reason"].strip()
+    trial_versions = list(_versions(trial))
+    assert len(trial_versions) == 1
+    assert trial_versions[0]["file"] == "german_original.txt"
+    assert trial_versions[0].get("coverage", "complete") == "complete"
+
+
+def test_coverage_rule_avoids_heuristic_false_positives():
+    german_only = {
+        "original_language": "de",
+        "versions": [{"language": "de", "file": "german_original.txt"}],
+    }
+    french_only = {
+        "original_language": "fr",
+        "versions": [{"language": "fr", "file": "french_original.txt"}],
+    }
+    assert _expected_work_status(german_only, german_only["versions"]) == "available"
+    assert _expected_work_status(french_only, french_only["versions"]) == "available"
+
+    with_incidental_note = {
+        "original_language": "ru",
+        "versions": [
+            {
+                "language": "en",
+                "file": "english_translator.txt",
+                "note": "Revised second edition.",
+            }
+        ],
+    }
+    assert (
+        _expected_work_status(with_incidental_note, with_incidental_note["versions"])
+        == "available"
+    )
+
+    with_supplementary_sample = {
+        "original_language": "sa",
+        "versions": [
+            {"language": "en", "file": "english_complete.txt"},
+            {
+                "language": "sa",
+                "file": "sanskrit_sample.txt",
+                "coverage": "partial",
+            },
+        ],
+    }
+    assert (
+        _expected_work_status(
+            with_supplementary_sample, with_supplementary_sample["versions"]
+        )
+        == "available"
+    )
+
+    partial_only = {
+        "original_language": "fa",
+        "versions": [
+            {"language": "fa", "file": "persian_excerpt.txt", "coverage": "partial"}
+        ],
+    }
+    assert _expected_work_status(partial_only, partial_only["versions"]) == "partial"
+
+    explicit_work_partial = {
+        "original_language": "de",
+        "partial_reason": "German original only; English translation removed.",
+        "versions": [{"language": "de", "file": "german_original.txt"}],
+    }
+    assert (
+        _expected_work_status(
+            explicit_work_partial, explicit_work_partial["versions"]
+        )
+        == "partial"
+    )
+
+
 def _counts():
     works = [work for _, work in _works()]
     versions = [v for work in works for v in _versions(work)]

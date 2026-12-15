@@ -69,7 +69,7 @@ corpus/
 **The corpus is not entirely public domain.** Most files are US public-domain transcriptions, but
 some are under their own terms (CC BY-NC-SA 4.0 GRETIL Sanskrit e-texts, the CC BY 3.0
 no-modification Tanzil Quran text, non-commercial Tanzil translations, OpenScriptures data under
-CC BY 4.0, and a copyrighted Project Gutenberg translation of *The Trial*). The repository's MIT
+CC BY 4.0). The repository's MIT
 licence does not apply to corpus texts.
 
 See **[NOTICE.md](NOTICE.md)** for per-file provenance, licences and required attributions.
