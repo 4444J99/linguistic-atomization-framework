@@ -593,6 +593,7 @@ modern:
       license: Public domain in the US (published before 1931); keep the Project Gutenberg header and licence in the file
       gutenberg_title: 'Der Prozess: Roman'
     status: partial
+    partial_reason: German original only; English translation removed pending a verified public-domain replacement.
   we:
     title: We
     original_title: Мы
@@ -792,6 +793,7 @@ sanskrit:
       file: english_ganguli_sample.txt
       source: Project Gutenberg 7864
       gutenberg_title: The Mahabharata of Krishna-Dwaipayana Vyasa Translated into English Prose
+      coverage: partial
       note: Sample - full 18-book translation on sacred-texts.com
     status: partial
   ramayana:
@@ -907,6 +909,7 @@ arabic_persian:
       file: english_lane_vol1.txt
       source: Project Gutenberg 34206
       gutenberg_title: The Thousand and One Nights, Vol. I.
+      coverage: partial
     status: partial
     translation_count: 1
   rubaiyat:
@@ -959,10 +962,12 @@ arabic_persian:
       version: original
       file: persian_original.txt
       source: Ganjoor
+      coverage: partial
     - language: fa
       version: seed excerpt
       file: persian_original_seed.txt
       source: Ganjoor
+      coverage: partial
     status: partial
 japanese:
   tale_of_genji:
