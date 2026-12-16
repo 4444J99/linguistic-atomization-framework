@@ -39,7 +39,7 @@ Both files are in `chinese-classical/tao-te-ching/`. Every change is a deletion.
   New York printing, copyright 1919
   ([archive.org](https://archive.org/details/laotzustaoandwu00laogoog), where the record says 1935;
   PDF SHA-1 `53d6596fca77b0481aac95ec2274405b977f5937`), which prints `*` for the two page footnotes.
-- **`english_medhurst_1905.txt`**: 2 lines of `Click to enlarge` captions, 28 page-marker lines,
+- **`english_medhurst_1905.txt`**: 2 lines of `Click to enlarge` captions, 37 page-marker lines (nine with Roman numerals),
   5 page markers inside sentences and 246 in-text footnote digits. Checked against two copies of the
   1905 printing: [first](https://archive.org/details/taotehkingshorts00laoz) (PDF SHA-1
   `3a2450b31563582ef48ac535a696f1b8e4091439`) and

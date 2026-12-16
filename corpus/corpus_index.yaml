@@ -726,7 +726,7 @@ chinese_classical:
       year: 1905
       file: english_medhurst_1905.txt
       source: sacred-texts.com
-      lines: 948
+      lines: 939
     status: available
   art_of_war:
     title: The Art of War

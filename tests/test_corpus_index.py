@@ -308,7 +308,7 @@ def test_no_sacred_texts_pagination_labels():
 
 def test_no_sacred_texts_page_markers_or_image_captions():
     """A line holding only page markers, or an image caption, is site furniture, not text."""
-    furniture = re.compile(r"Click to enlarge|^(?:p\. (?:\d+|title|verso) ?)+$", re.M)
+    furniture = re.compile(r"Click to enlarge|^(?:p\. (?:\d+|[ivxl]+|title|verso) ?)+$", re.M)
     found = [
         path
         for path in _listed()
