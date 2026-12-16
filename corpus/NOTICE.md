@@ -27,7 +27,7 @@ The Sacred Texts label `[paragraph continues]` was removed from the start of 89 
 `chinese-classical/tao-te-ching/english_goddard_1919.txt`,
 `chinese-classical/tao-te-ching/english_medhurst_1905.txt`,
 `japanese/kojiki/english_chamberlain_1919.txt` and `sanskrit/bhagavad-gita/english_telang_1882.txt`.
-No other wording changed.
+No other wording changed. Footnote digits and notes remain in the Kojiki and Telang files.
 
 ### Page markers, image captions and footnote digits removed (2026-12-16)
 
