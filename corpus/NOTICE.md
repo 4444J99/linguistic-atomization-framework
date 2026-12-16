@@ -27,7 +27,28 @@ The Sacred Texts label `[paragraph continues]` was removed from the start of 89 
 `chinese-classical/tao-te-ching/english_goddard_1919.txt`,
 `chinese-classical/tao-te-ching/english_medhurst_1905.txt`,
 `japanese/kojiki/english_chamberlain_1919.txt` and `sanskrit/bhagavad-gita/english_telang_1882.txt`.
-No other wording changed. Page markers, footnote digits and notes remain in some of these files.
+No other wording changed.
+
+### Page markers, image captions and footnote digits removed (2026-12-16)
+
+Both files are in `chinese-classical/tao-te-ching/`. Every change is a deletion.
+
+- **`english_goddard_1919.txt`**: 3 lines of `Click to enlarge` captions, 21 lines holding only page
+  markers, 17 in-text footnote markers (digits, one garbled as `[xr. 7}` and one as a stray
+  quotation mark for note 12) and one stray `}` in endnote 7. Checked against a scan of the Brentano's,
+  New York printing, copyright 1919
+  ([archive.org](https://archive.org/details/laotzustaoandwu00laogoog), where the record says 1935;
+  PDF SHA-1 `53d6596fca77b0481aac95ec2274405b977f5937`), which prints `*` for the two page footnotes.
+- **`english_medhurst_1905.txt`**: 2 lines of `Click to enlarge` captions, 28 page-marker lines,
+  5 page markers inside sentences and 246 in-text footnote digits. Checked against two copies of the
+  1905 printing: [first](https://archive.org/details/taotehkingshorts00laoz) (PDF SHA-1
+  `3a2450b31563582ef48ac535a696f1b8e4091439`) and
+  [second](https://archive.org/details/taotehking01laoz) (PDF SHA-1
+  `cacc6f3c27a559748fd85d74542fa005da5cd76a`). Three of the digits (after "motiveless.",
+  "indispensable servant." and "proves at the last;") have no marker in either copy.
+
+The notes themselves, their `page:note` labels and Goddard's numbered endnotes (printed in the book)
+are kept. Some transcription errors remain, and lines split at page breaks were not rejoined.
 
 ### Texts added for #58 (checked 2026-12-13)
 

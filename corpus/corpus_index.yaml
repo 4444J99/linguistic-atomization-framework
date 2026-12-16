@@ -720,13 +720,13 @@ chinese_classical:
       year: 1919
       file: english_goddard_1919.txt
       source: sacred-texts.com
-      lines: 301
+      lines: 277
     - language: en
       translator: C. Spurgeon Medhurst
       year: 1905
       file: english_medhurst_1905.txt
       source: sacred-texts.com
-      lines: 978
+      lines: 948
     status: available
   art_of_war:
     title: The Art of War
