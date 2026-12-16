@@ -61,8 +61,12 @@ records each output file's SHA-256 and line count, which CI verifies.
   published before 1931). Extracted from Internet Sacred Text Archive
   (<https://archive.sacred-texts.com/ane/eog/index.htm>, Tablets I–XII, `eog03.htm`–`eog14.htm`).
   Changes made here: HTML navigation chrome, green page-number markers, marginal line-number spans,
-  footnote anchor markers/sections, and the printer's colophon removed; UTF-8 LF endings; verse
-  wording unchanged. Source page SHA-256 digests read:
+  footnote anchor markers/sections, and the printer's colophon removed; UTF-8 LF endings.
+  Transcription corrections on printed pp. 23 and 56 were checked against the
+  [1928 scan](https://archive.org/details/thompson-1928-gilgamesh) (Internet Archive PDF
+  SHA-1 `131105965b6149ab686e6b0c2b33bc7483212c4a`). The comparison restored a capital
+  letter and the printed gap and question-mark punctuation, leaving the superscript
+  footnote marker out. Source HTML page SHA-256 digests read:
   - `eog03.htm` `f6710d40ace6f8a7d721ef08d0e958c95c2a73b07355f915fbb0f00075f8d657`
   - `eog04.htm` `94b44b94392fa31bcbdd8dbae1c8199ade0f27de76650e8c635ec78a317a25d4`
   - `eog05.htm` `6e3762774068c7ed0e16946bb879a1095e04d8f83696ffaa0f31de7eebe9515a`
