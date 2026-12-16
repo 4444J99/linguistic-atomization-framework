@@ -295,3 +295,12 @@ def test_readme_corpus_counts_match_the_index():
     roadmap = f"Global Canonical Corpus: {works} works, {files} indexed files,"
     assert tree in readme
     assert roadmap in readme
+
+
+def test_no_sacred_texts_pagination_labels():
+    labelled = [
+        path
+        for path in _listed()
+        if "[paragraph continues]" in (CORPUS / path).read_text(encoding="utf-8", errors="replace")
+    ]
+    assert labelled == []
