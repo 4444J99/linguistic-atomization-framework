@@ -21,6 +21,14 @@ and its exact title in `gutenberg_title`. Use `gutenberg_translator` only when t
 differs from the display credit, including `null` when the header gives no translator. CI checks
 these values against the file preamble. A stripped header cannot establish source identity.
 
+### Pagination labels removed (2026-12-16)
+
+The Sacred Texts label `[paragraph continues]` was removed from the start of 89 lines in
+`chinese-classical/tao-te-ching/english_goddard_1919.txt`,
+`chinese-classical/tao-te-ching/english_medhurst_1905.txt`,
+`japanese/kojiki/english_chamberlain_1919.txt` and `sanskrit/bhagavad-gita/english_telang_1882.txt`.
+No other wording changed. Page markers, footnote digits and notes remain in some of these files.
+
 ### Texts added for #58 (checked 2026-12-13)
 
 Each is the Project Gutenberg download with its header and licence included; Git stores it with LF
