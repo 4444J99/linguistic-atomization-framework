@@ -24,7 +24,7 @@ classical:
       source: sacred-texts.com (https://archive.sacred-texts.com/ane/eog/)
       license: Public domain in the US (published 1928, before 1931; see corpus/NOTICE.md)
       lines: 1895
-      sha256: 03cfdf0eb515d92171f7a82a93b25ae60032704131dd88256eaebf4b8a557bdb
+      sha256: 671ada244cdc86c47946d66343df16027fb9967df5e76e33f18df6cc42f948e6
     status: available
     translation_count: 2
   iliad:
