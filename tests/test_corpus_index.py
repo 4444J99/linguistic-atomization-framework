@@ -304,3 +304,14 @@ def test_no_sacred_texts_pagination_labels():
         if "[paragraph continues]" in (CORPUS / path).read_text(encoding="utf-8", errors="replace")
     ]
     assert labelled == []
+
+
+def test_no_sacred_texts_page_markers_or_image_captions():
+    """A line holding only page markers, or an image caption, is site furniture, not text."""
+    furniture = re.compile(r"Click to enlarge|^(?:p\. (?:\d+|[ivxl]+|title|verso) ?)+$", re.M)
+    found = [
+        path
+        for path in _listed()
+        if furniture.search((CORPUS / path).read_text(encoding="utf-8", errors="replace"))
+    ]
+    assert found == []
