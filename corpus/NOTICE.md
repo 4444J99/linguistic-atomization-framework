@@ -58,6 +58,49 @@ unchanged. `corpus_index.yaml` records each file's SHA-256, which CI checks.
 | `hebrew/tanakh/english_darby_1890.txt` | `engDBY` | `ff79f8808bb31a592a9dbb6655e86b646944024addd91970f2641059b1cdea2a` |
 | `hebrew/tanakh/english_ylt_1898.txt` | `engylt` | `74dab46e77dfb94163bc500ded20d17b8c5eeb9c06c36822bfdd244de7f6a23c` |
 
+### Public-domain translations added 2026-12-16
+
+Both files below are US public-domain translations first published before 1931; `corpus_index.yaml`
+records each output file's SHA-256 and line count, which CI verifies.
+
+- **`classical/gilgamesh/english_thompson_1928.txt`**: R. Campbell Thompson, *The Epic of
+  Gilgamish: A New Translation from a Collation of the Cuneiform Tablets in the British Museum
+  Rendered Literally into English Hexameters* (London: Luzac & Co., 1928; US public domain as
+  published before 1931). Extracted from Internet Sacred Text Archive
+  (<https://archive.sacred-texts.com/ane/eog/index.htm>, Tablets I–XII, `eog03.htm`–`eog14.htm`).
+  Changes made here: HTML navigation chrome, green page-number markers, marginal line-number spans,
+  footnote anchor markers/sections, and the printer's colophon removed; UTF-8 LF endings.
+  Transcription corrections on printed pp. 23 and 56 were checked against the
+  [1928 scan](https://archive.org/details/thompson-1928-gilgamesh) (Internet Archive PDF
+  SHA-1 `131105965b6149ab686e6b0c2b33bc7483212c4a`). The comparison restored a capital
+  letter and the printed gap and question-mark punctuation, leaving the superscript
+  footnote marker out. Source HTML page SHA-256 digests read:
+  - `eog03.htm` `f6710d40ace6f8a7d721ef08d0e958c95c2a73b07355f915fbb0f00075f8d657`
+  - `eog04.htm` `94b44b94392fa31bcbdd8dbae1c8199ade0f27de76650e8c635ec78a317a25d4`
+  - `eog05.htm` `6e3762774068c7ed0e16946bb879a1095e04d8f83696ffaa0f31de7eebe9515a`
+  - `eog06.htm` `006fde16c225f677fdbb781a0e73bdeef4e536242526ea3340afa77931428879`
+  - `eog07.htm` `5f020cce5773d7e37f15cdcd762d99334bad1956504e6e4a0243f839ff77492e`
+  - `eog08.htm` `196ede80afdd0f6662294af34eba50bb119bb41d42f2c2c0a6a3c7ecfd7347e4`
+  - `eog09.htm` `b6a10e7c612fe114613771f2a5544ffc49973ddcc0f24fca217b9ce8303f0d31`
+  - `eog10.htm` `5d8abf7066cbdd4ed968cafe872f1396701643df06345f0058a74293a59f3524`
+  - `eog11.htm` `135c3f128abbe5cac536d5b96ddc4feaf3251c21a9c3d4e00828cccfc4dfe8b0`
+  - `eog12.htm` `edb52cbc033b2f632d9d46bf012b3baacd6a3a832d8927b011705224bf18bb89`
+  - `eog13.htm` `ee669e59e7a806efc235707ccd91a93078d69435e0468b96a135ed3458c0bcdd`
+  - `eog14.htm` `54e8d01327aed05525a7253a6807c5b7ddaa336aa0a8c8352fa2d3ff58a3df85`
+- **`medieval/song-of-roland/english_ohagan_1880.txt`**: John O'Hagan, *The Song of Roland*
+  (first published London: C. Kegan Paul & Co., 1880; reprinted in *The Harvard Classics*, Vol. 49,
+  *Epic and Saga*, ed. Charles W. Eliot, New York: P. F. Collier & Son, 1910; US public domain as
+  published before 1931). Extracted from Project Gutenberg eBook #14019 (`pg14019.txt`, SHA-256
+  `6536d90a32107271660956a499ea852eed2c386ac05f8b64aaf94ea2b79ea842`, which carries no "copyrighted
+  eBook" notice). Changes made here: extracted *The Song of Roland* only (excluding *The Destruction
+  of Dá Derga's Hostel* and the 1910 volume introductory note), removed the Project Gutenberg header
+  and footer as required for extracts, normalized CRLF to LF and trimmed trailing spaces; verse
+  wording unchanged.
+- **Deferred (copyright not verified US public domain):** Yevgeny Zamyatin's Russian *We* (*Мы*)
+  was not added. Its first complete Russian edition appeared in New York in 1952 (Chekhov Publishing
+  House); without a verified US Copyright Office non-renewal / URAA clearance, it stays out under
+  `AGENTS.md`.
+
 ## 2. Files under their own terms
 
 ### OpenScriptures Hebrew Bible (morphhb): `hebrew/tanakh/hebrew_masoretic.txt`

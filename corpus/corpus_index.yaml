@@ -17,7 +17,16 @@ classical:
       file: english_jastrow_1920.txt
       source: Project Gutenberg 11000
       lines: 5073
+    - language: en
+      translator: R. Campbell Thompson
+      year: 1928
+      file: english_thompson_1928.txt
+      source: sacred-texts.com (https://archive.sacred-texts.com/ane/eog/)
+      license: Public domain in the US (published 1928, before 1931; see corpus/NOTICE.md)
+      lines: 1895
+      sha256: de50101ae92bf6092f9d759911a23729cd6d7a4d541a61b3d4f2b949dc0d00aa
     status: available
+    translation_count: 2
   iliad:
     title: The Iliad
     original_title: Ἰλιάς
@@ -330,7 +339,16 @@ medieval:
       file: english_scott_moncrieff.txt
       source: Project Gutenberg 391
       gutenberg_title: The Song of Roland
+    - language: en
+      translator: John O'Hagan
+      year: 1880
+      file: english_ohagan_1880.txt
+      source: Project Gutenberg 14019 (The Harvard Classics, Vol. 49, 1910)
+      license: Public domain in the US (published 1880; Harvard Classics Vol. 49, 1910; extract without PG header, see corpus/NOTICE.md)
+      lines: 4523
+      sha256: 42595d3562e66957dbc3bd01c1eada3ac88f01544941c2d99198ac40fda60456
     status: available
+    translation_count: 2
 renaissance:
   don_quixote:
     title: Don Quixote
@@ -1044,5 +1062,5 @@ statistics:
   available_texts: 41
   planned_texts: 1
   partial_texts: 4
-  total_files: 95
-  total_translations: 56
+  total_files: 97
+  total_translations: 58

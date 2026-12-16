@@ -122,7 +122,7 @@ LingFrame performs **computational rhetorical analysis** through five interconne
 
 ## The Global Canonical Corpus
 
-LingFrame ships with a curated corpus of **46 canonical works** across **95 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
+LingFrame ships with a curated corpus of **46 canonical works** across **97 indexed text files** spanning **12 literary traditions** and four millennia of human literary production.
 
 **Provenance and licences.** The corpus is *not* entirely public domain, and the repository's MIT licence does not cover it. Per corpus:
 
@@ -140,7 +140,7 @@ See [corpus/NOTICE.md](corpus/NOTICE.md) for per-file sources, terms and require
 | Tradition | Works | Example Texts |
 |-----------|-------|---------------|
 | **Classical Greek & Latin** | Iliad, Odyssey, Aeneid, Metamorphoses | Homer (Butler and Pope), Virgil (Latin, Dryden and Conington), Ovid (Latin; Riley, Books I–VII and VIII–XV) |
-| **Ancient Near Eastern** | Epic of Gilgamesh | Jastrow and Clay (1920) |
+| **Ancient Near Eastern** | Epic of Gilgamesh | Jastrow and Clay (1920), R. Campbell Thompson (1928) |
 | **Arabic-Persian** | Quran, Arabian Nights, Rubaiyat, Conference of the Birds, Shahnameh | Quran (Arabic + four English translations), Arabian Nights (Lane, vol. I), Rubaiyat (FitzGerald) |
 | **Chinese Classical** | Tao Te Ching, Analects, Art of War, Journey to the West | Chinese originals + multiple translations (Legge, Goddard, Medhurst, Giles) |
 | **Sanskrit** | Bhagavad Gita, Mahabharata, Ramayana, Rigveda | Sanskrit originals + English translations |
@@ -217,7 +217,7 @@ linguistic-atomization-framework/
 │   ├── main.py                   # Full CLI (atomize, analyze, visualize, migrate, etc.)
 │   └── simple.py                 # Simplified one-command interface
 │
-├── corpus/                       # 46 works, 95 indexed files, 12 traditions
+├── corpus/                       # 46 works, 97 indexed files, 12 traditions
 │   ├── classical/                # Greek & Latin
 │   ├── arabic-persian/           # Quran, Arabian Nights, Rubaiyat, etc.
 │   ├── chinese-classical/        # Tao Te Ching, Analects, Art of War, etc.
@@ -592,7 +592,7 @@ For a quick, self-contained example use `tests/fixtures/sample_rhetoric.txt` (sy
 - [x] Explainability layer for score transparency
 - [x] Reproducibility tracking with checksums
 - [x] 142 tests covering all modules
-- [x] Global Canonical Corpus: 46 works, 95 indexed files, 12 traditions, 15+ languages
+- [x] Global Canonical Corpus: 46 works, 97 indexed files, 12 traditions, 15+ languages
 - [x] Multilingual tokenization (8+ writing systems)
 - [x] Cross-translation analysis (divergence metrics, alignment)
 - [x] Original-language texts (Greek, Hebrew, Russian, Chinese, Sanskrit, Persian, Japanese, Arabic)
