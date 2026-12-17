@@ -27,7 +27,8 @@ The Sacred Texts label `[paragraph continues]` was removed from the start of 89 
 `chinese-classical/tao-te-ching/english_goddard_1919.txt`,
 `chinese-classical/tao-te-ching/english_medhurst_1905.txt`,
 `japanese/kojiki/english_chamberlain_1919.txt` and `sanskrit/bhagavad-gita/english_telang_1882.txt`.
-No other wording changed. Footnote digits and notes remain in the Kojiki and Telang files.
+No other wording changed. Footnote digits and notes remain in the Kojiki file; the Telang markers were removed on 2026-12-17
+(below).
 
 ### Page markers, image captions and footnote digits removed (2026-12-16)
 
@@ -49,6 +50,29 @@ Both files are in `chinese-classical/tao-te-ching/`. Every change is a deletion.
 
 The notes themselves, their `page:note` labels and Goddard's numbered endnotes (printed in the book)
 are kept. Some transcription errors remain, and lines split at page breaks were not rejoined.
+
+### Footnote markers removed from the Telang Gita (2026-12-17)
+
+`sanskrit/bhagavad-gita/english_telang_1882.txt`: 2,070 in-text footnote markers removed, each with
+the space before it, on 482 lines. Nothing else changed. The index now counts 3,307 lines, not 3,306:
+the file has no final newline, so this is a change of counting, not of the file. Checked against
+a scan of the Clarendon Press, Oxford printing of 1882
+([archive.org](https://archive.org/details/bhagavadgtwi00tela), PDF SHA-1
+`54e195739b641a4d1d50765c92b0a8c8506d1499`). Each digit group in the text was paired with the
+`page:note` labels and then read on a crop or page image of the scan.
+
+- **Kept, 111 digit groups in the text:** 57 chapter, stanza, sutra and section numbers; 39 page
+  references; 7 dates; 4 verse totals; 2 digits in the file header; and the `1` in `1 am born of a
+  Sûdra womb` and `1 have heard about penance`, where print has the pronoun `I`. Digits in headings,
+  the contents line, note labels and the notes themselves were not candidates and are unchanged.
+- **Removed without a note of their own:** some markers repeat an earlier note number on the same
+  page, and note `16:1` is missing from the text.
+- **Transcription gaps, not fixed:** notes `14:1` and `14:2` have no marker because the passage that
+  carries them (printed page 14) is missing from the text.
+- **Not covered:** the check started from digit groups, so a marker transcribed as some other
+  character would not have been found. The two `I`/`1` errors are left because every change is a deletion.
+
+The Kojiki file still has its footnote digits.
 
 ### Texts added for #58 (checked 2026-12-13)
 
