@@ -865,7 +865,8 @@ sanskrit:
       year: 1882
       file: english_telang_1882.txt
       source: Sacred Books of the East Vol. 8
-      lines: 3306
+      lines: 3307
+      sha256: 0ed3006df70faf021a7d7222b7da9b47c0dcdc4fd1b15457ce7557ca50355f19
     status: available
     translation_count: 3
 arabic_persian:
