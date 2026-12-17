@@ -58,15 +58,17 @@ the space before it, on 482 lines. Nothing else changed. The index now counts 3,
 the file has no final newline, so this is a change of counting, not of the file. Checked against
 a scan of the Clarendon Press, Oxford printing of 1882
 ([archive.org](https://archive.org/details/bhagavadgtwi00tela), PDF SHA-1
-`54e195739b641a4d1d50765c92b0a8c8506d1499`). Each digit group in the text was paired with the
-`page:note` labels and then read on a crop or page image of the scan.
+`54e195739b641a4d1d50765c92b0a8c8506d1499`). The digit groups in the text were paired with
+the `page:note` labels, and each one outside the file header was then read on a crop or page image of
+the scan.
 
 - **Kept, 111 digit groups in the text:** 57 chapter, stanza, sutra and section numbers; 39 page
   references; 7 dates; 4 verse totals; 2 digits in the file header; and the `1` in `1 am born of a
   Sûdra womb` and `1 have heard about penance`, where print has the pronoun `I`. Digits in headings,
   the contents line, note labels and the notes themselves were not candidates and are unchanged.
-- **Removed without a note of their own:** some markers repeat an earlier note number on the same
-  page, and note `16:1` is missing from the text.
+- **Markers and notes:** 2,059 of the removed markers are the reference to a labelled note, 9 repeat a
+  reference to a note on the same page, and 2 belong to notes `11:2` and `16:1`, which are printed but
+  missing from the text.
 - **Transcription gaps, not fixed:** notes `14:1` and `14:2` have no marker because the passage that
   carries them (printed page 14) is missing from the text.
 - **Not covered:** the check started from digit groups, so a marker transcribed as some other
