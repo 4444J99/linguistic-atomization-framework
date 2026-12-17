@@ -866,7 +866,7 @@ sanskrit:
       file: english_telang_1882.txt
       source: Sacred Books of the East Vol. 8
       lines: 3307
-      sha256: 4d83b72962657f1977b728badc0d2191ad1faca0e8b30a1a38edb6d9a0a49121
+      sha256: d4a82ac4cf9a5903cc8e7f28bef62698be13c41a97122ce0ab7499782d79c6f2
     status: available
     translation_count: 3
 arabic_persian:
