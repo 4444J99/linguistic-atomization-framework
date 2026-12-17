@@ -55,7 +55,8 @@ are kept. Some transcription errors remain, and lines split at page breaks were 
 
 `sanskrit/bhagavad-gita/english_telang_1882.txt`: 2,070 in-text footnote markers removed on 482
 lines, each with the space before it except two (`himself 1by`, `nature 7as`), where that space is all
-that separates the words. Nothing else changed. The index now counts 3,307 lines, not 3,306:
+that separates the words. One more space was deleted
+where the text had `actions 4 .` (printed page 240), leaving `actions.`. Nothing else changed. The index now counts 3,307 lines, not 3,306:
 the file has no final newline, so this is a change of counting, not of the file. Checked against
 a scan of the Clarendon Press, Oxford printing of 1882
 ([archive.org](https://archive.org/details/bhagavadgtwi00tela), PDF SHA-1
