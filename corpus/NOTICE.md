@@ -87,8 +87,7 @@ unchanged, so this is a change of counting.
 Checked against a scan of the Asiatic Society of Japan's *Transactions*, vol. X, Supplement, in its
 February 1906 Tokyo reprint
 ([in.ernet.dli.2015.70896](https://archive.org/details/in.ernet.dli.2015.70896), PDF SHA-1
-`c908b7e503913ac60416127315749a4709cc514c`). The file transcribes the May 1919 reprint, of which no
-scan was found; the scan's page numbers agree with the file's `p. N` labels. Digit groups were paired
+`c908b7e503913ac60416127315749a4709cc514c`). Digit groups were paired
 with the `page:note` labels and read on a crop or page image of the scan. Where the two disagreed, the
 image decided. The scan's printed pages 260-261 are missing, as in a second copy
 (`in.gov.ignca.26016`, PDF SHA-1 `e8644876aba60465ebb2a936ff4a3c4bde9db0c5`).
@@ -118,6 +117,25 @@ image decided. The scan's printed pages 260-261 are missing, as in a second copy
   (Section V) is absent. The other 19 labels are scattered and were not checked one by one.
 - **Not covered:** the check started from digit groups, so a marker transcribed as some other
   character would not have been found.
+
+**The check used a different printing from the one transcribed.** The file transcribes the May 1919
+reprint; the scan is the February 1906 reprint. No May 1919 scan or title page was found, and nothing
+that says it was printed from the same plates as 1906. Indirect evidence that the two agree:
+
+- The 1906 reprint introduced a new pagination: the index added to it gives pages "in the present new
+  edition" beside those of "the old editions previous to 1906" (scan of that index, PDF page 574:
+  [transactionsasi27japagoog](https://archive.org/details/transactionsasi27japagoog), PDF SHA-1
+  `cb0a63ee9a73d2904bc788d1a27cbd9101e5ca2c`).
+- The file's `p. N` labels, which mark where the 1919 pages began, follow that pagination. All 104 that
+  fall inside a line of the file and could be tested are at the same word in the 1906 scan. Labels at
+  the start of a line are not part of that figure: 96 of 222 passed an automated text match and the
+  rest were not read.
+- The Society's Council report for 1919 calls the 1919 printing "a second reprint of the Supplement to
+  Vol. X, the Kojiki" (*Transactions* vol. XLVIII;
+  [in.ernet.dli.2015.70948](https://archive.org/details/in.ernet.dli.2015.70948), PDF SHA-1
+  `9058a67a3a0b79da26b7aebd1efe45ef07c7f29a`). It does not say how it was printed.
+
+Page breaks say nothing about line breaks or about corrections within a page.
 
 ### Texts added for #58 (checked 2026-12-13)
 
