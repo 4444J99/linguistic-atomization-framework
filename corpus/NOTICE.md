@@ -27,8 +27,8 @@ The Sacred Texts label `[paragraph continues]` was removed from the start of 89 
 `chinese-classical/tao-te-ching/english_goddard_1919.txt`,
 `chinese-classical/tao-te-ching/english_medhurst_1905.txt`,
 `japanese/kojiki/english_chamberlain_1919.txt` and `sanskrit/bhagavad-gita/english_telang_1882.txt`.
-No other wording changed. Footnote digits and notes remain in the Kojiki file; the Telang markers were removed on 2026-12-17
-(below).
+No other wording changed. The footnote markers in the Kojiki and Telang files were removed on 2026-12-17
+(below); the notes remain.
 
 ### Page markers, image captions and footnote digits removed (2026-12-16)
 
@@ -76,7 +76,46 @@ the scan.
 - **Not covered:** the check started from digit groups, so a marker transcribed as some other
   character would not have been found. The two `I`/`1` errors are left because every change is a deletion.
 
-The Kojiki file still has its footnote digits.
+### Footnote markers removed from the Kojiki (2026-12-17)
+
+`japanese/kojiki/english_chamberlain_1919.txt`: 2,237 in-text footnote markers removed on 552 lines,
+each with the space before it except one (line 2732), where that space separates two words. 47 of
+them were written with a letter (`1a`, `2b`); the letter went with the digits. Nothing else changed.
+The index now counts 4,865 lines, not 4,864: the file has no final newline and its line count is
+unchanged, so this is a change of counting.
+
+Checked against a scan of the Asiatic Society of Japan's *Transactions*, vol. X, Supplement, in its
+February 1906 Tokyo reprint
+([in.ernet.dli.2015.70896](https://archive.org/details/in.ernet.dli.2015.70896), PDF SHA-1
+`c908b7e503913ac60416127315749a4709cc514c`). The file transcribes the May 1919 reprint, of which no
+scan was found; the scan's page numbers agree with the file's `p. N` labels. Digit groups were paired
+with the `page:note` labels and read on a crop or page image of the scan. Where the two disagreed, the
+image decided. The scan's printed pages 260-261 are missing, as in a second copy
+(`in.gov.ignca.26016`, PDF SHA-1 `e8644876aba60465ebb2a936ff4a3c4bde9db0c5`).
+
+- **Kept:** 321 bracketed margin page numbers (`[n]`) and 3 unbracketed ones (lines 3418, 4201,
+  4751); 116 section and note numbers in the appendix; 12 `p. An` labels; 52 dates, quantities, page
+  and note references in the introduction; 8 inline `p. N` page labels in the text; 8 figures in the closing
+  chronology; 1 in an editorial remark (line 4569); and the `1` of `1-toramu`, where print has `I`.
+  Digits in the file header, note labels and note text were not candidates.
+- **Unverified, left in place:** 11 markers on the missing pages (line 2375, `1` to `8`; line 2387,
+  `1` to `3`); and two whose place in the scan was not found (line 3407, `1`; line 4245, `14`).
+- **No superscript visible on the scan page, left in place:** 12 digits, at lines 639 (`6`), 1219
+  (`30`), 1780 (`29`), 2161 (`9`), 2187 (`32`), 2423 (`3`, only a faint speck), 2639 (`7`), 2944
+  (`19`), 2991 (`6`), 3174 (`6`), 3274 (`14`) and 3751 (`3`).
+- **Markers and notes:** 2,217 removed markers match a note label one-to-one. The other 20 are a
+  number printed twice for one note, a note that is missing from the text, or a digit that differs
+  from its label. 207 labels have no removed marker: 11 are the unverified markers above
+  (`260:1`-`260:8`, `261:1`-`261:3`) and 196 have no candidate among the body digits.
+- **Heading marker, left in place:** line 363, `=== PREFACE. 2 ===` (note `1:2`). Headings were not
+  edited.
+- **Transcription gaps, not fixed:** passages of the print are missing from this file. 164 of the 196
+  labels are in eight runs that belong to such passages: `21:3`-`21:6` and the notes starting at
+  `22:1`, `28:1`, `50:1`, `107:1`, `130:14`, `205:1` and `333:1`. For example, the text from
+  "Hereupon the two Deities took counsel" through "When they had finished giving birth to countries"
+  (Section V) is absent. The other 32 labels are scattered and were not checked one by one.
+- **Not covered:** the check started from digit groups, so a marker transcribed as some other
+  character would not have been found.
 
 ### Texts added for #58 (checked 2026-12-13)
 
