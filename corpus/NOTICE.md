@@ -165,16 +165,18 @@ printed on a heading row (`88`, `267`) are likewise not added.
 | 7 `205:1`-`205:28` | 205 | 616 | 1 | 1880 |
 | 8 `333:1`-`333:17` | 333 | 742 | 1 | 3023 |
 
-Pages 22-27 hold Sect. V and VI notes only, and pages 30-32 notes only, as the scan shows; the text on
-printed pp. 24-27 and 30-31 is notes. Printed pages 260-261 are missing from both scans and remain a
-gap. Printed as in the scan and kept: `the began afresh` (p. 28), `Earthly Dark-Door`,
+Printed pp. 24-27 and 30-31 carry notes only, as the scan shows (pp. 22-23 have the restored Sect. V
+text; Sect. VII starts on p. 32). Printed pages 260-261 are missing from both scans and remain a gap.
+Printed as in the scan and kept: `the began afresh` (p. 28), `Earthly Dark-Door`,
 `Heavenly-Elder of the-Passes`, `Heavenly-Rock-Door Opener`, `Great Furnace-Princess`, `Futa go`,
-`Oho-sazaki`/`Oho-sakaki` (p. 333), no full stop after `Princess-of-Autumn)`, `Great-Food` and
-`Great-Vale-Princess`. Macrons and accents over `Oho-bibi` and `Oho-mata` (p. 205) are not carried, as
-elsewhere in the translation body. Low-confidence readings: small-type `Possessor.)` (p. 29, scan
-shows blurred letters), `Foam-Prince` (p. 28), and the full stops inside the small-type
-`(Two Deities)`, `(Five Kings and one Queen)` (p. 333). The 1906 and 1919 printings may differ;
-only the scan was checked. Not touched: line 1063's missing `[92]`, and the stray `30` at line 1219.
+`Oho-sazaki`/`Oho-sakaki` (p. 333), no full stop after `Princess-of-Autumn)`, `Great-Food`,
+`Great-Vale-Princess` and `(Five Kings and one Queen)`, and the small-type `Possessess.)` on p. 28
+(the second small-type line after the Foam-Calm list; read in the clearer second scan, in.gov.ignca.26016; the
+first scan's blurred print is consistent with it; not normalized to `Possessor.)`). `(Two Deities.)` on p. 333 has its stop
+inside the parenthesis. Macrons and accents over `Oho-bibi` and `Oho-mata` (p. 205) are not carried, as
+elsewhere in the translation body. Lower-confidence readings: `Foam-Prince` (p. 28, confirmed in the
+second scan) and the small-type stops on p. 333. The 1906 and 1919 printings may differ; only the
+scans were checked. Not touched: line 1063's missing `[92]`, and the stray `30` at line 1219.
 
 ### Texts added for #58 (checked 2026-12-13)
 
