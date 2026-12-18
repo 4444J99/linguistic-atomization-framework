@@ -71,8 +71,11 @@ the scan.
 - **Markers and notes:** 2,059 of the removed markers are the reference to a labelled note, 9 repeat a
   reference to a note on the same page, and 2 belong to notes `11:2` and `16:1`, which are printed but
   missing from the text.
-- **Transcription gaps, not fixed:** notes `14:1` and `14:2` have no marker because the passage that
-  carries them (printed page 14) is missing from the text.
+- **Transcription gaps, not fixed:** passages of the print are missing from this file. 163 of those
+  182 labels are in eight runs that belong to such passages: `21:3`-`21:6` and the runs starting at
+  `22:1`, `28:1`, `50:1`, `107:1`, `130:14`, `205:1` and `333:1`. For example, the text from
+  "Hereupon the two Deities took counsel" through "When they had finished giving birth to countries"
+  (Section V) is absent. The other 19 labels are scattered and were not checked one by one.
 - **Not covered:** the check started from digit groups, so a marker transcribed as some other
   character would not have been found. The two `I`/`1` errors are left because every change is a deletion.
 
@@ -105,8 +108,10 @@ image decided. The scan's printed pages 260-261 are missing, as in a second copy
   (`19`), 2991 (`6`), 3174 (`6`), 3274 (`14`) and 3751 (`3`).
 - **Markers and notes:** 2,217 removed markers match a note label one-to-one. The other 20 are a
   number printed twice for one note, a note that is missing from the text, or a digit that differs
-  from its label. 207 labels have no removed marker: 11 are the unverified markers above
-  (`260:1`-`260:8`, `261:1`-`261:3`) and 196 have no candidate among the body digits.
+  from its label. 207 labels have no removed marker: 11 are the unverified markers on the missing
+  pages (`260:1`-`260:8`, `261:1`-`261:3`); 14 correspond to the other digits left in place above
+  (`44:6`, `131:30`, `197:29`, `234:9`, `239:32`, `265:3`, `289:7`, `324:19`, `329:6`, `350:6`,
+  `362:14`, `374:1`, `420:3`, `A12:14`); and 182 have no candidate among the body digits.
 - **Heading marker, left in place:** line 363, `=== PREFACE. 2 ===` (note `1:2`). Headings were not
   edited.
 - **Transcription gaps, not fixed:** passages of the print are missing from this file. 164 of the 196
