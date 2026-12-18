@@ -137,6 +137,45 @@ that says it was printed from the same plates as 1906. Indirect evidence that th
 
 Page breaks say nothing about line breaks or about corrections within a page.
 
+### Passages restored to the Kojiki (2026-12-18, #80)
+
+`japanese/kojiki/english_chamberlain_1919.txt`: 10 lines (8 runs) inserted at the
+holes found in #79; no existing line changed. The index now counts 4,875 lines.
+
+Transcribed from the Asiatic Society of Japan *Transactions* vol. X, Supplement, February 1906 reprint
+([in.ernet.dli.2015.70896](https://archive.org/details/in.ernet.dli.2015.70896), PDF SHA-1
+`c908b7e503913ac60416127315749a4709cc514c`, checked on download). Each restored page was OCR'd at
+300 dpi, then every line was read against the page image (cropped and enlarged where doubtful);
+footnote markers were left out, as in #79. A word-level comparison with the OCR was used only to catch
+slips; every difference was an OCR error. Layout follows the file: one line per printed page,
+paragraph and page breaks start a new line, margin line numbers are kept as `[n]`, small-type
+asides stay in the sentence, row-end hyphens are closed up. Where a margin number falls inside a word
+or compound split across two rows, `[n]` is put after the completed word. Headings (Sects. IV, VI,
+VII, XI, XII, XXIX, LXII, CXIX, "VOL. III.") are not in the file and were not added; margin numbers
+printed on a heading row (`88`, `267`) are likewise not added.
+
+| Run | Printed pages | Scan PDF pages | Lines | Inserted after line (on main) |
+|---|---|---|---|---|
+| 1 `21:3`-`21:6` | 21 | 432 | 1 | 476 |
+| 2 `22:1`-`23:35` | 22-23 | 433-434 | 2 | 488 |
+| 3 `28:1`-`29:26` | 28-29 | 439-440 | 2 | 527 |
+| 4 `50:1`-`50:4` | 50 | 461 | 1 | 672 |
+| 5 `107:1`-`107:32` | 107 | 518 | 1 | 1062 |
+| 6 `130:14`-`131:29` | 130 | 541 | 1 | 1218 |
+| 7 `205:1`-`205:28` | 205 | 616 | 1 | 1880 |
+| 8 `333:1`-`333:17` | 333 | 742 | 1 | 3023 |
+
+Pages 22-27 hold Sect. V and VI notes only, and pages 30-32 notes only, as the scan shows; the text on
+printed pp. 24-27 and 30-31 is notes. Printed pages 260-261 are missing from both scans and remain a
+gap. Printed as in the scan and kept: `the began afresh` (p. 28), `Earthly Dark-Door`,
+`Heavenly-Elder of the-Passes`, `Heavenly-Rock-Door Opener`, `Great Furnace-Princess`, `Futa go`,
+`Oho-sazaki`/`Oho-sakaki` (p. 333), no full stop after `Princess-of-Autumn)`, `Great-Food` and
+`Great-Vale-Princess`. Macrons and accents over `Oho-bibi` and `Oho-mata` (p. 205) are not carried, as
+elsewhere in the translation body. Low-confidence readings: small-type `Possessor.)` (p. 29, scan
+shows blurred letters), `Foam-Prince` (p. 28), and the full stops inside the small-type
+`(Two Deities)`, `(Five Kings and one Queen)` (p. 333). The 1906 and 1919 printings may differ;
+only the scan was checked. Not touched: line 1063's missing `[92]`, and the stray `30` at line 1219.
+
 ### Texts added for #58 (checked 2026-12-13)
 
 Each is the Project Gutenberg download with its header and licence included; Git stores it with LF
