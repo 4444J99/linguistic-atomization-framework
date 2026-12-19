@@ -176,7 +176,7 @@ first scan's blurred print is consistent with it; not normalized to `Possessor.)
 inside the parenthesis. Macrons and accents over `Oho-bibi` and `Oho-mata` (p. 205) are not carried, as
 elsewhere in the translation body. Lower-confidence readings: `Foam-Prince` (p. 28, confirmed in the
 second scan) and the small-type stops on p. 333. The 1906 and 1919 printings may differ; only the
-scans were checked. Not touched: line 1063's missing `[92]`, and the stray `30` at line 1219.
+scans were checked. Not touched: the stray `30` at line 1219. The `[92]` missing from the paragraph beginning "In the above paragraph the children of the Great-Harvest-Deity" (printed p. 107, line 1 of the scan's row break) was added under #82, after `Harvest-Deity,`.
 
 ### Texts added for #58 (checked 2026-12-13)
 
