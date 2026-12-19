@@ -1043,7 +1043,7 @@ japanese:
       file: english_chamberlain_1919.txt
       source: sacred-texts.com
       lines: 4875
-      sha256: f936a65c1316352127b8fec17e99823b02ed003ee75752fd6edcdc55ed10f84d
+      sha256: 5cedec091023cf4e52bd3331ddd5e281f7049b2ff2936a6b8c3e6805d368836a
   oku_no_hosomichi:
     title: The Narrow Road to the Deep North
     original_title: 奥の細道
