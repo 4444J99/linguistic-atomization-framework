@@ -1,6 +1,5 @@
 [![ORGAN-I: Theoria](https://img.shields.io/badge/ORGAN--I-Theoria-311b92?style=flat-square)](https://github.com/organvm-i-theoria)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-3776ab?style=flat-square&logo=python&logoColor=white)]()
-[![Tests: 142](https://img.shields.io/badge/tests-142-brightgreen?style=flat-square)]()
 [![Corpus: 46 Works](https://img.shields.io/badge/corpus-46%20works-green?style=flat-square)]()
 [![Languages: 15+](https://img.shields.io/badge/languages-15%2B-purple?style=flat-square)]()
 [![HTML](https://img.shields.io/badge/language-HTML%20%7C%20Python-e34c26?style=flat-square)]()
@@ -235,7 +234,7 @@ linguistic-atomization-framework/
 │   └── literary-analysis/        # Sample project (MET4MORFOSES)
 │
 ├── templates/                    # HTML report templates
-├── tests/                        # 142 tests across all modules
+├── tests/                        # Automated test suite across all modules
 ├── docs/                         # Theory, methodology, limitations, tutorials
 ├── lingframe.py                  # CLI entry point
 └── run_web.py                    # Web app launcher
@@ -591,7 +590,7 @@ For a quick, self-contained example use `tests/fixtures/sample_rhetoric.txt` (sy
 - [x] Recursion capability (iterative analysis with comparison)
 - [x] Explainability layer for score transparency
 - [x] Reproducibility tracking with checksums
-- [x] 142 tests covering all modules
+- [x] Automated test suite covering all modules
 - [x] Global Canonical Corpus: 46 works, 97 indexed files, 12 traditions, 15+ languages
 - [x] Multilingual tokenization (8+ writing systems)
 - [x] Cross-translation analysis (divergence metrics, alignment)
