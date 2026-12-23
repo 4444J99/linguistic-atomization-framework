@@ -15,7 +15,7 @@ def _lazy_import_matplotlib():
         import matplotlib.pyplot as plt
         from matplotlib.patches import FancyBboxPatch
     except ImportError as exc:  # pragma: no cover - CLI dependency guard
-        raise RuntimeError("matplotlib is required for render_architecture_diagram.py. Install it yourself with `pip install matplotlib`; the locked dev extra leaves it out.") from exc
+        raise RuntimeError("matplotlib is required for render_architecture_diagram.py. The locked dev extra leaves it out: run `uv run --extra dev --with matplotlib python scripts/render_architecture_diagram.py`, or `pip install matplotlib` first.") from exc
     return plt, FancyBboxPatch
 
 
