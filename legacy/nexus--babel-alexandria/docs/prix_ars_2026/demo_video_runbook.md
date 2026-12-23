@@ -15,10 +15,10 @@ Record a <=3 minute MP4 showing:
 1. Install deps: `uv sync --extra dev` (or `uv run --extra dev ...`)
 2. Verify tests: `uv run --extra dev pytest -q`
 3. Generate visuals:
-   - `uv run --extra dev python scripts/render_architecture_diagram.py`
-   - `uv run --extra dev python scripts/visualize_atoms.py`
+   - `uv run --extra dev --with matplotlib python scripts/render_architecture_diagram.py`
+   - `uv run --extra dev --with matplotlib python scripts/visualize_atoms.py`
 4. Dry-run demo script:
-   - `uv run --extra dev python scripts/demo_sequence.py --dry-run`
+   - `uv run --extra dev --with matplotlib python scripts/demo_sequence.py --dry-run`
 
 ## Recording Sequence (Suggested)
 
@@ -37,7 +37,7 @@ Record a <=3 minute MP4 showing:
 ### 0:40 - 2:05 Scripted Demo
 
 - Terminal B:
-  - `uv run --extra dev python scripts/demo_sequence.py --base-url http://127.0.0.1:8000`
+  - `uv run --extra dev --with matplotlib python scripts/demo_sequence.py --base-url http://127.0.0.1:8000`
 - Keep font size large enough for screen recording.
 - Let the script print all ten steps without manual interruption.
 
