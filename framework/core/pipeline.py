@@ -12,7 +12,7 @@ import json
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Set
 
 from .atomizer import Atomizer
 from .naming import OutputNaming, OutputNamingConfig
@@ -309,6 +309,7 @@ class Pipeline:
         analysis_name: str,
         output_path: Path,
         config: Optional[Dict[str, Any]] = None,
+        pages: Optional[Set[str]] = None,
     ) -> Path:
         """
         Generate a visualization for an analysis output.
@@ -318,6 +319,7 @@ class Pipeline:
             analysis_name: Name of analysis to visualize
             output_path: Path for output file
             config: Optional adapter-specific configuration
+            pages: File names being written together, for the navigation bar
 
         Returns:
             Path to generated visualization
@@ -327,6 +329,7 @@ class Pipeline:
 
         analysis = self._analyses[analysis_name]
         adapter = self.registry.create_adapter(adapter_name)
+        adapter.available_pages = pages
 
         return adapter.generate(analysis, output_path, config)
 
@@ -474,6 +477,12 @@ class Pipeline:
             vis_dir = self.config.output_dir.parent / "visualizations"
             vis_dir.mkdir(parents=True, exist_ok=True)
 
+            pages = {
+                f"{c['analysis']}_{c['type']}.html"
+                for c in self.config.visualization_adapters
+                if c.get("type") and c.get("analysis") in result.analyses
+            }
+
             for viz_config in self.config.visualization_adapters:
                 adapter_type = viz_config.get("type")
                 analysis_name = viz_config.get("analysis")
@@ -485,6 +494,7 @@ class Pipeline:
                             analysis_name,
                             output_path,
                             viz_config.get("config"),
+                            pages=pages,
                         )
                         result.visualizations[f"{analysis_name}_{adapter_type}"] = path
                     except KeyError as e:

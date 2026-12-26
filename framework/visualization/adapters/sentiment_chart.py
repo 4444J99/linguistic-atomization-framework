@@ -6,13 +6,12 @@ Generates emotional arc and sentiment distribution charts from sentiment analysi
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from ...core.ontology import AnalysisOutput
 from ...core.registry import registry
-from ..base import BaseVisualizationAdapter
+from ..base import BaseVisualizationAdapter, script_json
 
 
 @registry.register_adapter("sentiment_chart")
@@ -40,10 +39,10 @@ class SentimentChartAdapter(BaseVisualizationAdapter):
     ) -> str:
         """Generate Chart.js visualization script."""
         return f"""
-        const sentenceData = {json.dumps(sentence_data, indent=2)};
-        const themeStats = {json.dumps(theme_stats, indent=2)};
-        const overallStats = {json.dumps(overall_stats, indent=2)};
-        const peaks = {json.dumps(peaks, indent=2)};
+        const sentenceData = {script_json(sentence_data)};
+        const themeStats = {script_json(theme_stats)};
+        const overallStats = {script_json(overall_stats)};
+        const peaks = {script_json(peaks)};
 
         // Emotional Arc Line Chart
         new Chart(document.getElementById('emotional-arc'), {{

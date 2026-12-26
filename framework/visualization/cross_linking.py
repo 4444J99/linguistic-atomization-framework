@@ -9,7 +9,7 @@ Provides URL-based linking between different visualization types, allowing users
 
 from __future__ import annotations
 
-from typing import Any, Dict
+from typing import Any, Collection, Dict, Optional
 import json
 
 
@@ -40,19 +40,25 @@ class CrossVizLinker:
     }
     
     @staticmethod
-    def get_nav_bar_html(current_viz: str, viz_dir: str = ".") -> str:
+    def get_nav_bar_html(
+        current_viz: str, viz_dir: str = ".", available: Optional[Collection[str]] = None
+    ) -> str:
         """
         Generate navigation bar HTML for cross-visualization linking.
         
         Args:
             current_viz: Current visualization type
             viz_dir: Directory containing visualization files
+            available: File names being written; other views are left out.
+                None lists every view.
             
         Returns:
             HTML string for navigation bar
         """
         nav_items = []
         for viz_type, viz_file in CrossVizLinker.VIZ_TYPES.items():
+            if available is not None and viz_file not in available:
+                continue
             is_current = viz_type == current_viz
             active_class = "nav-item-active" if is_current else ""
             icon = CrossVizLinker._get_viz_icon(viz_type)

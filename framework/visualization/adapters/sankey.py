@@ -6,13 +6,12 @@ Generates narrative flow diagrams from temporal analysis output.
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any, Dict, Optional
 
 from ...core.ontology import AnalysisOutput
 from ...core.registry import registry
-from ..base import BaseVisualizationAdapter
+from ..base import BaseVisualizationAdapter, script_json
 
 
 @registry.register_adapter("sankey")
@@ -33,8 +32,8 @@ class SankeyAdapter(BaseVisualizationAdapter):
     def get_plotly_script(self, sankey_data: Dict[str, Any], stats: Dict[str, Any]) -> str:
         """Generate Plotly.js visualization script."""
         return f"""
-        const sankeyData = {json.dumps(sankey_data, indent=2)};
-        const stats = {json.dumps(stats, indent=2)};
+        const sankeyData = {script_json(sankey_data)};
+        const stats = {script_json(stats)};
 
         // Sankey diagram
         const sankeyNodes = sankeyData.nodes.map(n => n.name);
