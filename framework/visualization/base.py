@@ -10,7 +10,7 @@ import json
 import re
 from abc import abstractmethod
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Collection, Dict, List, Optional
 
 from ..core.ontology import AnalysisOutput, VisualizationAdapter
 
@@ -19,6 +19,16 @@ from ..core.ontology import AnalysisOutput, VisualizationAdapter
 def _get_cross_linking():
     from .cross_linking import CrossVizLinker
     return CrossVizLinker
+
+
+def script_json(data: Any) -> str:
+    """
+    JSON for embedding inside an inline <script>.
+
+    The data carries analysed text. Escaping "<" keeps a "</script>" in that
+    text from closing the block; the parsed value is unchanged.
+    """
+    return json.dumps(data, indent=2).replace("<", "\\u003c")
 
 
 class TemplateEngine:
@@ -141,6 +151,10 @@ class BaseVisualizationAdapter(VisualizationAdapter):
     description: str = "Base visualization adapter"
     supported_analysis: List[str] = []
 
+    # File names of the pages written in this run, set by the writer so the
+    # navigation bar links only to those. None lists every view.
+    available_pages: Optional[Collection[str]] = None
+
     # Default styling
     DEFAULT_STYLES = {
         "background_gradient": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
@@ -223,6 +237,7 @@ class BaseVisualizationAdapter(VisualizationAdapter):
         scripts: str = "",
         styles: str = "",
         head_extras: str = "",
+        viz_type: Optional[str] = None,
     ) -> str:
         """
         Wrap content in a complete HTML document.
@@ -233,11 +248,22 @@ class BaseVisualizationAdapter(VisualizationAdapter):
             scripts: JavaScript to include
             styles: Additional CSS
             head_extras: Extra content for <head> (e.g., CDN links)
+            viz_type: Key in CrossVizLinker.VIZ_TYPES; adds the navigation
+                bar and linking script for that view
 
         Returns:
             Complete HTML document
         """
         base_css = self.get_base_css()
+        nav_bar = ""
+        linking_script = ""
+        # Built into the template, not patched into finished HTML: the page
+        # embeds analysed text, which may itself contain closing tags.
+        if viz_type:
+            linker = _get_cross_linking()
+            styles = f"{styles}\n{linker.get_nav_bar_css()}"
+            nav_bar = linker.get_nav_bar_html(viz_type, available=self.available_pages)
+            linking_script = f"<script>\n{linker.get_linking_js()}\n</script>"
 
         return f"""<!DOCTYPE html>
 <html lang="en">
@@ -253,8 +279,10 @@ class BaseVisualizationAdapter(VisualizationAdapter):
 </head>
 <body>
     <div class="container">
+{nav_bar}
 {content}
     </div>
+    {linking_script}
     <script>
 {scripts}
     </script>

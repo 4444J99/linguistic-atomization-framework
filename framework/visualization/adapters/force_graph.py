@@ -6,13 +6,12 @@ Generates interactive semantic network visualizations from semantic analysis out
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any, Dict, Optional
 
 from ...core.ontology import AnalysisOutput
 from ...core.registry import registry
-from ..base import BaseVisualizationAdapter
+from ..base import BaseVisualizationAdapter, script_json
 
 
 @registry.register_adapter("force_graph")
@@ -35,7 +34,7 @@ class ForceGraphAdapter(BaseVisualizationAdapter):
     def get_d3_script(self, data: Dict[str, Any]) -> str:
         """Generate D3.js visualization script."""
         return f"""
-        const data = {json.dumps(data, indent=2)};
+        const data = {script_json(data)};
 
         const width = document.getElementById('network').clientWidth;
         const height = 600;

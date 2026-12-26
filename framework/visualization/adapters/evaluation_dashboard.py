@@ -13,13 +13,12 @@ See docs/limitations.md for methodology details.
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from ...core.ontology import AnalysisOutput
 from ...core.registry import registry
-from ..base import BaseVisualizationAdapter
+from ..base import BaseVisualizationAdapter, script_json
 
 
 @registry.register_adapter("evaluation_dashboard")
@@ -652,7 +651,7 @@ class EvaluationDashboardAdapter(BaseVisualizationAdapter):
     def get_dashboard_script(self, data: Dict[str, Any]) -> str:
         """Generate dashboard JavaScript."""
         return f"""
-        const analysisData = {json.dumps(data, indent=2)};
+        const analysisData = {script_json(data)};
 
         // Tab switching
         function switchTab(tabName) {{

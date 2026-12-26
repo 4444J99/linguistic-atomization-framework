@@ -6,13 +6,12 @@ Generates a searchable entity browser from entity analysis output.
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any, Dict, Optional
 
 from ...core.ontology import AnalysisOutput
 from ...core.registry import registry
-from ..base import BaseVisualizationAdapter
+from ..base import BaseVisualizationAdapter, script_json
 
 
 @registry.register_adapter("entity_browser")
@@ -34,8 +33,8 @@ class EntityBrowserAdapter(BaseVisualizationAdapter):
     def get_browser_script(self, stats: Dict[str, Any], enhanced_data: Dict[str, Any]) -> str:
         """Generate entity browser JavaScript using safe DOM methods."""
         return f"""
-        const stats = {json.dumps(stats, indent=2)};
-        const enhancedData = {json.dumps(enhanced_data, indent=2)};
+        const stats = {script_json(stats)};
+        const enhancedData = {script_json(enhanced_data)};
 
         // Populate statistics using textContent for safety
         document.getElementById('total-entities').textContent = stats.total_entities;

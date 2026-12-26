@@ -366,6 +366,12 @@ def cmd_visualize(args: argparse.Namespace) -> int:
     # Get adapters to run
     adapters_config = config.get("visualization", {}).get("adapters", [])
 
+    pages = {
+        f"{c.get('analysis')}_{c.get('type')}.html"
+        for c in adapters_config
+        if (processed_dir / f"{c.get('analysis')}_data.json").exists()
+    }
+
     for adapter_config in adapters_config:
         adapter_type = adapter_config.get("type")
         analysis_name = adapter_config.get("analysis")
@@ -390,6 +396,7 @@ def cmd_visualize(args: argparse.Namespace) -> int:
 
         try:
             adapter = reg.create_adapter(adapter_type)
+            adapter.available_pages = pages
             output_path = viz_dir / f"{analysis_name}_{adapter_type}.html"
             adapter.generate(analysis, output_path, viz_config)
             print(f"  Created: {output_path}")
