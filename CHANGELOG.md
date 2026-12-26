@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `lingframe visualize` and `lingframe run --visualize` crashed with `TypeError` in every visualization adapter; pages now render with the cross-view navigation bar, and its links match the generated file names
+
 ### Added
 
 - Platinum Sprint: CI/CD workflow, standardized badge row, ADR documentation

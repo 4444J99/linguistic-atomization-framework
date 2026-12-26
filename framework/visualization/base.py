@@ -223,6 +223,7 @@ class BaseVisualizationAdapter(VisualizationAdapter):
         scripts: str = "",
         styles: str = "",
         head_extras: str = "",
+        viz_type: Optional[str] = None,
     ) -> str:
         """
         Wrap content in a complete HTML document.
@@ -233,11 +234,22 @@ class BaseVisualizationAdapter(VisualizationAdapter):
             scripts: JavaScript to include
             styles: Additional CSS
             head_extras: Extra content for <head> (e.g., CDN links)
+            viz_type: Key in CrossVizLinker.VIZ_TYPES; adds the navigation
+                bar and linking script for that view
 
         Returns:
             Complete HTML document
         """
         base_css = self.get_base_css()
+        nav_bar = ""
+        linking_script = ""
+        # Built into the template, not patched into finished HTML: the page
+        # embeds analysed text, which may itself contain closing tags.
+        if viz_type:
+            linker = _get_cross_linking()
+            styles = f"{styles}\n{linker.get_nav_bar_css()}"
+            nav_bar = linker.get_nav_bar_html(viz_type)
+            linking_script = f"<script>\n{linker.get_linking_js()}\n</script>"
 
         return f"""<!DOCTYPE html>
 <html lang="en">
@@ -253,8 +265,10 @@ class BaseVisualizationAdapter(VisualizationAdapter):
 </head>
 <body>
     <div class="container">
+{nav_bar}
 {content}
     </div>
+    {linking_script}
     <script>
 {scripts}
     </script>

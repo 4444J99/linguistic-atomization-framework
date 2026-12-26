@@ -29,13 +29,14 @@ class CrossVizLinker:
     PARAM_FOCUS = "focus"
     PARAM_VIEW = "view"
     
-    # Visualization file names
+    # Visualization file names: "<analysis>_<adapter>.html", as written by
+    # `lingframe visualize` and `lingframe run --visualize`
     VIZ_TYPES = {
         "semantic": "semantic_force_graph.html",
         "temporal": "temporal_sankey.html",
-        "sentiment": "sentiment_chart.html",
-        "entity": "entity_browser.html",
-        "evaluation": "evaluation_dashboard.html",
+        "sentiment": "sentiment_sentiment_chart.html",
+        "entity": "entity_entity_browser.html",
+        "evaluation": "evaluation_evaluation_dashboard.html",
     }
     
     @staticmethod
@@ -154,13 +155,7 @@ class CrossVizLinker:
             
             // Navigate to another visualization with context
             linkTo(vizType, params = {}) {
-                const vizFiles = {
-                    semantic: "semantic_force_graph.html",
-                    temporal: "temporal_sankey.html",
-                    sentiment: "sentiment_chart.html",
-                    entity: "entity_browser.html",
-                    evaluation: "evaluation_dashboard.html"
-                };
+                const vizFiles = __VIZ_FILES__;
                 
                 const file = vizFiles[vizType];
                 if (!file) {
@@ -208,7 +203,7 @@ class CrossVizLinker:
             const params = CrossVizLink.getParams();
             console.log("Cross-viz params:", params);
         });
-        """
+        """.replace("__VIZ_FILES__", json.dumps(CrossVizLinker.VIZ_TYPES))
     
     @staticmethod
     def _get_viz_icon(viz_type: str) -> str:
