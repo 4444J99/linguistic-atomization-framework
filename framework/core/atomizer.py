@@ -401,6 +401,7 @@ class Atomizer:
                 document_id=config.get("id", f"DOC{i+1:03d}"),
                 title=config.get("title"),
                 author=config.get("author"),
+                language=config.get("language"),
             )
             corpus.documents.append(doc)
 

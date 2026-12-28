@@ -39,6 +39,9 @@ class PipelineConfig:
     analysis_pipelines: List[Dict[str, Any]] = field(default_factory=list)
     visualization_adapters: List[Dict[str, Any]] = field(default_factory=list)
     output_dir: Path = field(default_factory=lambda: Path("data"))
+    raw_dir: Optional[Path] = None
+    processed_dir: Optional[Path] = None
+    visualizations_dir: Optional[Path] = None
 
     # Ontological naming configuration
     naming_strategy: str = "legacy"  # hierarchical | semantic | uuid | hybrid | legacy
@@ -53,20 +56,34 @@ class PipelineConfig:
         """Create config from dictionary (e.g., parsed YAML)."""
         base = base_dir or Path(".")
 
-        # Parse output directory
+        # Parse output directories without mutating input
         output_dir = base / data.get("output_dir", "data")
-        # Also check nested output config
         output_config = data.get("output", {})
         if "data_dir" in output_config:
             output_dir = base / output_config["data_dir"]
+        raw_dir = base / output_config["raw_dir"] if "raw_dir" in output_config else None
+        processed_dir = (
+            base / output_config["processed_dir"]
+            if "processed_dir" in output_config
+            else None
+        )
+        visualizations_dir = (
+            base / output_config["visualizations_dir"]
+            if "visualizations_dir" in output_config
+            else None
+        )
 
-        # Parse corpus config
-        corpus_config = data.get("corpus", {})
-        if "documents" in corpus_config:
-            # Resolve document paths relative to base_dir
-            for doc in corpus_config["documents"]:
-                if "source" in doc:
-                    doc["source"] = str(base / doc["source"])
+        # Copy corpus config so resolving paths does not mutate caller data
+        raw_corpus_config = data.get("corpus", {})
+        corpus_config = dict(raw_corpus_config)
+        if "documents" in raw_corpus_config:
+            resolved_docs = []
+            for doc in raw_corpus_config["documents"]:
+                doc_copy = dict(doc)
+                if "source" in doc_copy:
+                    doc_copy["source"] = str(base / doc_copy["source"])
+                resolved_docs.append(doc_copy)
+            corpus_config["documents"] = resolved_docs
 
         # Parse naming configuration
         naming_config_data = data.get("naming", data.get("atomization", {}).get("naming", {}))
@@ -83,6 +100,9 @@ class PipelineConfig:
             analysis_pipelines=data.get("analysis", {}).get("pipelines", []),
             visualization_adapters=data.get("visualization", {}).get("adapters", []),
             output_dir=output_dir,
+            raw_dir=raw_dir,
+            processed_dir=processed_dir,
+            visualizations_dir=visualizations_dir,
             naming_strategy=naming_strategy,
             naming_config=naming_config_data if naming_config_data else None,
             output_naming_config=output_naming_data if output_naming_data else None,
@@ -376,7 +396,12 @@ class Pipeline:
         Returns:
             Dict mapping analysis names to output paths
         """
-        out_dir = output_dir or (self.config.output_dir / "processed" if self.config else Path("data/processed"))
+        if output_dir is not None:
+            out_dir = output_dir
+        elif self.config:
+            out_dir = self.config.processed_dir or (self.config.output_dir / "processed")
+        else:
+            out_dir = Path("data/processed")
         out_dir.mkdir(parents=True, exist_ok=True)
 
         # Determine naming mode
@@ -461,7 +486,8 @@ class Pipeline:
 
             # Also export atomized corpus
             if self.config:
-                corpus_path = self.config.output_dir / "raw" / f"{self.config.project_name}_atomized.json"
+                raw_dir = self.config.raw_dir or (self.config.output_dir / "raw")
+                corpus_path = raw_dir / f"{self.config.project_name}_atomized.json"
             else:
                 corpus_path = Path("data/raw/corpus_atomized.json")
             corpus_path.parent.mkdir(parents=True, exist_ok=True)
@@ -474,13 +500,17 @@ class Pipeline:
         if visualize and self.config and self.config.visualization_adapters:
             if verbose:
                 print("Generating visualizations...")
-            vis_dir = self.config.output_dir.parent / "visualizations"
+            vis_dir = self.config.visualizations_dir or (
+                self.config.output_dir.parent / "visualizations"
+            )
             vis_dir.mkdir(parents=True, exist_ok=True)
 
+            registered_adapters = set(self.registry.list_adapters())
             pages = {
                 f"{c['analysis']}_{c['type']}.html"
                 for c in self.config.visualization_adapters
-                if c.get("type") and c.get("analysis") in result.analyses
+                if c.get("type") in registered_adapters
+                and c.get("analysis") in result.analyses
             }
 
             for viz_config in self.config.visualization_adapters:
