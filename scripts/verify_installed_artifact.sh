@@ -18,6 +18,8 @@ if [[ ! -f "$SAMPLE" ]]; then
 fi
 
 WORK="$(mktemp -d /tmp/lingframe-verify-XXXXXX)"
+# Resolve once: on macOS /tmp is a symlink to /private/tmp, and the CLI prints the resolved report path.
+WORK="$(cd "$WORK" && pwd -P)"
 VENV="$WORK/venv"
 RUNDIR="$WORK/rundir"
 NBDIR="$WORK/notebooks"
