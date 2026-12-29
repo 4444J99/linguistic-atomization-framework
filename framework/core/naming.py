@@ -525,7 +525,15 @@ class OutputNaming:
         match = re.fullmatch(expression.replace(marker, r"(?P=stamp)"), filename)
         if not match:
             return False
-        stamp = match["stamp"]
+        return self._is_timestamp(match["stamp"])
+
+    def ends_with_timestamp(self, text: str) -> bool:
+        """Check for a trailing timestamp, which may itself contain "_"."""
+        parts = text.split("_")
+        return any(self._is_timestamp("_".join(parts[i:])) for i in range(len(parts)))
+
+    def _is_timestamp(self, stamp: str) -> bool:
+        """Round-trip a string through the configured timestamp format."""
         fmt = self.config.timestamp_format
         try:
             return datetime.strptime(stamp, fmt).strftime(fmt) == stamp

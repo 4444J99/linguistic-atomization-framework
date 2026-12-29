@@ -186,6 +186,30 @@ def test_cmd_visualize_supports_legacy_data_json(tmp_path, monkeypatch):
     assert "LEGACY_OK" in html
 
 
+@pytest.mark.parametrize(
+    ("extra", "real_name"),
+    [
+        ({"naming": {"strategy": "hybrid"}}, "demo_semantic_theme-network_1.0.0_20260120.json"),
+        ({"naming": {"strategy": "legacy"}}, "semantic_data.json"),
+        (
+            {"output_naming": {"timestamp_format": "%Y%m%d_%H%M%S"}},
+            "demo_semantic_old-descriptor_0.9_20260120_101500.json",
+        ),
+    ],
+)
+def test_resolve_analysis_data_path_ignores_undated_loose_matches(tmp_path, extra, real_name):
+    cfg = PipelineConfig.from_dict(
+        {"project": {"name": "demo", "version": "1.0.0"}, **extra}, base_dir=tmp_path
+    )
+    real = tmp_path / real_name
+    notes = tmp_path / "demo_semantic_notes.json"
+    for mtime, path in enumerate((real, notes), start=1_700_000_000):
+        path.write_text("{}", encoding="utf-8")
+        os.utime(path, (mtime, mtime))
+
+    assert cli_main._resolve_analysis_data_path(tmp_path, "semantic", cfg) == real
+
+
 def test_staged_cli_roundtrip_hybrid_multidoc_and_module_config(tmp_path, monkeypatch):
     projects_root = tmp_path / "projects"
     project_dir = _write_project(

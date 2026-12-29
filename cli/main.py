@@ -238,8 +238,10 @@ def _resolve_analysis_data_path(
     if project_dir is not None:
         slugs.add(OntologicalNaming.slug_from_text(project_dir.name, 20))
     for slug in ([] if custom_pattern else slugs):
-        for match in processed_dir.glob(f"{glob.escape(slug)}_{glob.escape(analysis_name)}_*.json"):
-            _add(match)
+        prefix = f"{slug}_{analysis_name}_"
+        for match in processed_dir.glob(f"{glob.escape(prefix)}*.json"):
+            if pipeline_config.output_naming.ends_with_timestamp(match.stem[len(prefix):]):
+                _add(match)
 
     if not candidates:
         return None
