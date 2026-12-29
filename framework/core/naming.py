@@ -18,6 +18,7 @@ Unicode Support:
 
 from __future__ import annotations
 
+import glob
 import re
 import unicodedata
 import uuid
@@ -512,6 +513,47 @@ class OutputNaming:
 
         return filename
 
+    def generate_glob_pattern(
+        self,
+        project_name: str,
+        module_name: str,
+        descriptor: Optional[str] = None,
+        version: Optional[str] = None,
+        extension: str = "json",
+    ) -> str:
+        """
+        Generate a glob pattern matching historical exports for the configured pattern.
+
+        Replaces ``{timestamp}`` with a wildcard while escaping literal characters
+        so exports generated on earlier dates or times still resolve cleanly.
+        """
+        if descriptor is None:
+            descriptor = self.config.descriptor_overrides.get(module_name)
+            if descriptor is None:
+                desc_enum = MODULE_DESCRIPTORS.get(module_name, ContentDescriptor.DATA)
+                descriptor = desc_enum.value
+
+        if version is None:
+            version = self.config.default_version
+
+        project_slug = OntologicalNaming.slug_from_text(project_name, 20)
+        ts_sentinel = "\x00TIMESTAMP\x00"
+
+        parts = {
+            "project": project_slug,
+            "module": module_name,
+            "descriptor": descriptor,
+            "version": version,
+            "timestamp": ts_sentinel if self.config.include_timestamp else "",
+            "ext": extension,
+        }
+
+        filename = self.config.pattern.format(**parts)
+        filename = re.sub(r"_+", "_", filename)
+        filename = filename.strip("_")
+
+        return "*".join(glob.escape(segment) for segment in filename.split(ts_sentinel))
+
     def generate_path(
         self,
         base_dir,
@@ -557,8 +599,9 @@ def create_naming_system(
         Configured OntologicalNaming instance
     """
     if config_dict:
-        config_dict["strategy"] = strategy
-        config = NamingConfig.from_dict(config_dict)
+        cfg = dict(config_dict)
+        cfg["strategy"] = strategy
+        config = NamingConfig.from_dict(cfg)
     else:
         config = NamingConfig(strategy=NamingStrategy(strategy))
 

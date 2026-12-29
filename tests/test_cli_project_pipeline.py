@@ -12,7 +12,11 @@ from pathlib import Path
 
 import yaml
 
+import pytest
+
+from framework.analysis.semantic import SemanticAnalysis
 from framework.core.atomizer import Atomizer
+from framework.core.ontology import AtomLevel
 from framework.core.pipeline import Pipeline, PipelineConfig
 
 cli_main = importlib.import_module("cli.main")
@@ -293,3 +297,323 @@ def test_atomize_corpus_preserves_per_document_language(tmp_path):
     )
 
     assert corpus.documents[0].language == "fr"
+
+
+def _assert_unique_ids_and_valid_links(corpus):
+    """Assert every atom across all documents has a unique ID and valid parent/back-refs."""
+    seen_ids: dict[str, str] = {}
+    doc_atom_ids: dict[str, set[str]] = {}
+
+    def _walk(doc_id: str, atom, expected_parent, ancestors):
+        assert atom.id, f"Empty atom ID in {doc_id}"
+        assert atom.id not in seen_ids, (
+            f"Duplicate atom ID {atom.id!r} in {doc_id} (already in {seen_ids[atom.id]})"
+        )
+        seen_ids[atom.id] = doc_id
+        doc_atom_ids[doc_id].add(atom.id)
+
+        assert atom.parent_id == expected_parent
+        for ref_level, ref_attr in (
+            (AtomLevel.THEME, "theme_id"),
+            (AtomLevel.PARAGRAPH, "paragraph_id"),
+            (AtomLevel.SENTENCE, "sentence_id"),
+            (AtomLevel.WORD, "word_id"),
+        ):
+            if atom.level == ref_level:
+                continue
+            if ref_level in ancestors:
+                assert getattr(atom, ref_attr) == ancestors[ref_level]
+
+        child_ancestors = {**ancestors, atom.level: atom.id}
+        for child in atom.children:
+            _walk(doc_id, child, atom.id, child_ancestors)
+
+    for doc in corpus.documents:
+        doc_atom_ids[doc.id] = set()
+        for root in doc.root_atoms:
+            _walk(doc.id, root, None, {})
+
+    return doc_atom_ids
+
+
+def test_multidoc_default_naming_preserves_distinct_ids_and_parent_links_cli_and_pipeline(
+    tmp_path, monkeypatch
+):
+    """Reproduces R288: two docs A and B with identical text under default naming."""
+    projects_root = tmp_path / "projects"
+    config = {
+        "project": {"name": "demo"},
+        "corpus": {
+            "documents": [
+                {"id": "A", "source": "docs/A.txt", "title": "Doc A"},
+                {"id": "B", "source": "docs/B.txt", "title": "Doc B"},
+            ]
+        },
+        "domain": {"profile": "base"},
+        "analysis": {"pipelines": [{"module": "semantic"}]},
+    }
+    docs = {
+        "A.txt": "First sentence here.\n",
+        "B.txt": "First sentence here.\n",
+    }
+
+    # 1. Staged CLI path (atomize -> JSON roundtrip -> semantic analysis)
+    cli_dir = _write_project(projects_root / "demo-cli", config, docs)
+    monkeypatch.setattr(cli_main, "get_projects_dir", lambda: projects_root)
+
+    assert cli_main.cmd_atomize(argparse.Namespace(project="demo-cli")) == 0
+    cli_atomized = cli_dir / "data" / "raw" / "demo-cli_atomized.json"
+    cli_corpus = Atomizer.load_json(cli_atomized)
+    cli_ids = _assert_unique_ids_and_valid_links(cli_corpus)
+    assert cli_ids["A"].isdisjoint(cli_ids["B"])
+    assert len(cli_ids["A"]) >= 5 and len(cli_ids["B"]) >= 5
+
+    sem = SemanticAnalysis()
+    cli_themes = sem.get_theme_texts(cli_corpus)
+    assert len(cli_themes) == 2
+    cli_net = sem.analyze(cli_corpus)
+    theme_nodes = [n for n in cli_net.data["nodes"] if n["type"] == "theme"]
+    assert len(theme_nodes) == 2
+    assert len({n["id"] for n in theme_nodes}) == 2
+
+    # 2. Full Pipeline path (run -> JSON roundtrip -> semantic analysis)
+    pipe_dir = _write_project(projects_root / "demo-pipe", config, docs)
+    pipeline_cfg = PipelineConfig.from_dict(config, base_dir=pipe_dir)
+    reg = cli_main.setup_framework()
+    result = Pipeline(config=pipeline_cfg, registry=reg).run(export=True, visualize=False)
+
+    pipe_reloaded = Atomizer.load_json(Path(result.metadata["corpus_file"]))
+    pipe_ids = _assert_unique_ids_and_valid_links(pipe_reloaded)
+    assert pipe_ids["A"].isdisjoint(pipe_ids["B"])
+    assert len(sem.get_theme_texts(pipe_reloaded)) == 2
+    pipe_theme_nodes = [
+        n for n in result.analyses["semantic"].data["nodes"] if n["type"] == "theme"
+    ]
+    assert len(pipe_theme_nodes) == 2
+    assert len({n["id"] for n in pipe_theme_nodes}) == 2
+
+
+@pytest.mark.parametrize("strategy", ["legacy", "hierarchical", "hybrid", "semantic"])
+def test_multidoc_naming_strategies_preserve_distinct_ids_through_json_roundtrip(
+    tmp_path, strategy
+):
+    doc_a = tmp_path / "a.txt"
+    doc_b = tmp_path / "b.txt"
+    content = "## Shared Heading\n\nFirst sentence here.\n"
+    doc_a.write_text(content, encoding="utf-8")
+    doc_b.write_text(content, encoding="utf-8")
+
+    cfg = PipelineConfig.from_dict(
+        {
+            "project": {"name": f"strat-{strategy}"},
+            "naming": {"strategy": strategy},
+            "corpus": {
+                "documents": [
+                    {"id": "A", "source": "a.txt", "title": "A"},
+                    {"id": "B", "source": "b.txt", "title": "B"},
+                ]
+            },
+        },
+        base_dir=tmp_path,
+    )
+    reg = cli_main.setup_framework()
+    result = Pipeline(config=cfg, registry=reg).run(export=True, visualize=False)
+    reloaded = Atomizer.load_json(Path(result.metadata["corpus_file"]))
+
+    doc_ids = _assert_unique_ids_and_valid_links(reloaded)
+    assert doc_ids["A"].isdisjoint(doc_ids["B"])
+    assert len(SemanticAnalysis().get_theme_texts(reloaded)) == 2
+
+
+@pytest.mark.parametrize(
+    ("pattern", "historical_name", "newer_name"),
+    [
+        (
+            "report_{module}_{timestamp}.{ext}",
+            "report_semantic_20260120.json",
+            "report_semantic_20260125.json",
+        ),
+        (
+            "{module}-{project}-{timestamp}.{ext}",
+            "semantic-demo-20200102.json",
+            "semantic-demo-20200105.json",
+        ),
+    ],
+)
+def test_cmd_visualize_resolves_historical_custom_output_naming_pattern(
+    tmp_path, monkeypatch, pattern, historical_name, newer_name
+):
+    projects_root = tmp_path / "projects"
+    project_dir = _write_project(
+        projects_root / "demo",
+        {
+            "project": {"name": "demo", "version": "1.0.0"},
+            "output_naming": {"pattern": pattern},
+            "visualization": {
+                "adapters": [{"type": "force_graph", "analysis": "semantic"}]
+            },
+        },
+        {},
+    )
+    processed_dir = project_dir / "data" / "processed"
+    processed_dir.mkdir(parents=True)
+
+    older = processed_dir / historical_name
+    older.write_text(
+        json.dumps(
+            {
+                "module": "semantic",
+                "nodes": [{"id": "T1", "label": "HISTORICAL_OLDER"}],
+                "edges": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    os.utime(older, (1_700_000_000, 1_700_000_000))
+
+    monkeypatch.setattr(cli_main, "get_projects_dir", lambda: projects_root)
+
+    # Single historical export from an earlier date resolves and renders
+    assert cli_main.cmd_visualize(argparse.Namespace(project="demo")) == 0
+    out_html = project_dir / "visualizations" / "semantic_force_graph.html"
+    assert "HISTORICAL_OLDER" in out_html.read_text(encoding="utf-8")
+
+    # Adding a newer historical export selects the newer file
+    newer = processed_dir / newer_name
+    newer.write_text(
+        json.dumps(
+            {
+                "module": "semantic",
+                "nodes": [{"id": "T1", "label": "HISTORICAL_NEWER"}],
+                "edges": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    os.utime(newer, (1_700_000_100, 1_700_000_100))
+
+    assert cli_main.cmd_visualize(argparse.Namespace(project="demo")) == 0
+    rendered = out_html.read_text(encoding="utf-8")
+    assert "HISTORICAL_NEWER" in rendered
+    assert "HISTORICAL_OLDER" not in rendered
+
+
+def test_output_data_dir_consistent_across_staged_cli_and_pipeline_run(
+    tmp_path, monkeypatch
+):
+    projects_root = tmp_path / "projects"
+    config = {
+        "project": {"name": "DataDirProj", "version": "1.0.0"},
+        "naming": {"strategy": "hybrid"},
+        "corpus": {
+            "documents": [
+                {"id": "A", "source": "docs/a.txt", "title": "Alpha"},
+                {"id": "B", "source": "docs/b.txt", "title": "Beta"},
+            ]
+        },
+        "domain": {"profile": "base"},
+        "analysis": {"pipelines": [{"module": "semantic"}]},
+        "visualization": {
+            "adapters": [{"type": "force_graph", "analysis": "semantic"}]
+        },
+        "output": {"data_dir": "custom/data"},
+    }
+    docs = {
+        "a.txt": "# Opening\n\nClear rhetoric builds shared understanding.\n",
+        "b.txt": "# Closing\n\nShared understanding strengthens clear rhetoric.\n",
+    }
+
+    # Staged CLI: atomize -> analyze -> visualize
+    staged_dir = _write_project(projects_root / "staged-data-dir", config, docs)
+    monkeypatch.setattr(cli_main, "get_projects_dir", lambda: projects_root)
+
+    assert cli_main.cmd_atomize(argparse.Namespace(project="staged-data-dir")) == 0
+    expected_raw = staged_dir / "custom" / "data" / "raw" / "staged-data-dir_atomized.json"
+    assert expected_raw.exists()
+    assert not (staged_dir / "data").exists()
+
+    assert (
+        cli_main.cmd_analyze_project(
+            argparse.Namespace(project="staged-data-dir", module="semantic")
+        )
+        == 0
+    )
+    expected_processed_dir = staged_dir / "custom" / "data" / "processed"
+    assert len(list(expected_processed_dir.glob("*.json"))) == 1
+
+    assert cli_main.cmd_visualize(argparse.Namespace(project="staged-data-dir")) == 0
+    expected_viz = staged_dir / "custom" / "visualizations" / "semantic_force_graph.html"
+    assert expected_viz.exists()
+    assert not (staged_dir / "visualizations").exists()
+
+    # Pipeline.run uses the exact same resolved raw, processed, and visualization directories
+    run_dir = _write_project(projects_root / "run-data-dir", config, docs)
+    cfg = PipelineConfig.from_dict(config, base_dir=run_dir)
+    reg = cli_main.setup_framework()
+    result = Pipeline(config=cfg, registry=reg).run(export=True, visualize=True)
+
+    assert Path(result.metadata["corpus_file"]).parent == run_dir / "custom" / "data" / "raw"
+    assert Path(result.metadata["exported_files"]["semantic"]).parent == (
+        run_dir / "custom" / "data" / "processed"
+    )
+    assert result.visualizations["semantic_force_graph"].parent == (
+        run_dir / "custom" / "visualizations"
+    )
+
+    # Interop: standalone analyze -p and visualize -p work directly on Pipeline.run outputs
+    assert (
+        cli_main.cmd_analyze_project(
+            argparse.Namespace(project="run-data-dir", module="semantic")
+        )
+        == 0
+    )
+    assert cli_main.cmd_visualize(argparse.Namespace(project="run-data-dir")) == 0
+    assert (run_dir / "custom" / "visualizations" / "semantic_force_graph.html").exists()
+
+
+def test_cmd_analyze_project_prefers_newer_corpus_export(tmp_path, monkeypatch):
+    projects_root = tmp_path / "projects"
+    project_dir = _write_project(
+        projects_root / "dir-name",
+        {
+            "project": {"name": "ConfiguredName", "version": "1.0.0"},
+            "corpus": {
+                "documents": [{"id": "D1", "source": "docs/a.txt", "title": "One"}]
+            },
+            "domain": {"profile": "base"},
+            "analysis": {"pipelines": [{"module": "semantic"}]},
+            "output": {"data_dir": "custom"},
+        },
+        {"a.txt": "# One\n\nAlpha sentence.\n"},
+    )
+    monkeypatch.setattr(cli_main, "get_projects_dir", lambda: projects_root)
+
+    # First write directory-named corpus via atomize -p
+    assert cli_main.cmd_atomize(argparse.Namespace(project="dir-name")) == 0
+    dir_corpus = project_dir / "custom" / "raw" / "dir-name_atomized.json"
+    os.utime(dir_corpus, (1_700_000_000, 1_700_000_000))
+
+    # Then write a newer project-named corpus (as Pipeline.run does) with two themes
+    two_theme_src = project_dir / "docs" / "b.txt"
+    two_theme_src.write_text("# First\n\nAlpha.\n\n## Second\n\nBeta.\n", encoding="utf-8")
+    newer_corpus = Atomizer().atomize_corpus(
+        name="ConfiguredName",
+        document_configs=[{"id": "D2", "source": str(two_theme_src), "title": "Two"}],
+    )
+    proj_corpus = project_dir / "custom" / "raw" / "ConfiguredName_atomized.json"
+    Atomizer().export_json(newer_corpus, proj_corpus)
+    os.utime(proj_corpus, (1_700_000_100, 1_700_000_100))
+
+    assert (
+        cli_main.cmd_analyze_project(
+            argparse.Namespace(project="dir-name", module="semantic")
+        )
+        == 0
+    )
+    payload = json.loads(
+        (project_dir / "custom" / "processed" / "semantic_data.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    theme_nodes = [n for n in payload["nodes"] if n["type"] == "theme"]
+    assert len(theme_nodes) == 2

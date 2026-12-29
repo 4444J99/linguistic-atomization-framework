@@ -216,6 +216,18 @@ def _resolve_analysis_data_path(
             candidates.append(path)
 
     _add(processed_dir / pipeline_config.get_output_filename(analysis_name))
+
+    if pipeline_config.uses_ontological_naming or pipeline_config.output_naming_config:
+        project_names = [pipeline_config.project_name]
+        if project_dir is not None and project_dir.name not in project_names:
+            project_names.append(project_dir.name)
+        for name in project_names:
+            pattern = pipeline_config.get_output_glob_pattern(
+                analysis_name, project_name=name
+            )
+            for match in processed_dir.glob(pattern):
+                _add(match)
+
     _add(processed_dir / f"{analysis_name}_data.json")
 
     slugs = {OntologicalNaming.slug_from_text(pipeline_config.project_name, 20)}
@@ -239,16 +251,17 @@ def cmd_atomize(args: argparse.Namespace) -> int:
     config, project_dir = load_project_config(args.project)
     reg = setup_framework()
 
-    from framework.core import Atomizer, AtomizationSchema, Corpus
+    from framework.core import Atomizer, AtomizationSchema, PipelineConfig
     from framework.core.ontology import AtomLevel
 
-    docs_config = config.get("corpus", {}).get("documents", [])
+    pipeline_config = PipelineConfig.from_dict(config, base_dir=project_dir)
+    docs_config = pipeline_config.corpus_config.get("documents", [])
     if not docs_config:
         print("Error: No documents configured under corpus.documents in project.yaml.")
         return 1
 
     # Resolve configured schema (copy registered instance before mutating naming)
-    schema_name = config.get("atomization", {}).get("schema", "default")
+    schema_name = pipeline_config.atomization_schema
     registered_schema = reg.get_schema(schema_name)
     schema = (
         copy.deepcopy(registered_schema)
@@ -256,43 +269,23 @@ def cmd_atomize(args: argparse.Namespace) -> int:
         else AtomizationSchema.default()
     )
 
-    naming_config = (
-        config.get("naming")
-        or config.get("atomization", {}).get("naming")
-        or {}
-    )
-    if naming_config:
-        strategy = naming_config.get("strategy", "legacy")
-        schema.naming_strategy = strategy
-        if strategy != "legacy":
-            schema.naming_config = naming_config
-            print(f"  Using naming strategy: {strategy}")
+    if pipeline_config.naming_strategy != "legacy":
+        schema.naming_strategy = pipeline_config.naming_strategy
+        if pipeline_config.naming_config:
+            schema.naming_config = pipeline_config.naming_config
+        print(f"  Using naming strategy: {pipeline_config.naming_strategy}")
 
     atomizer = Atomizer(schema)
 
-    # Atomize every configured document into a single corpus
-    documents = []
-    for i, doc_config in enumerate(docs_config):
-        source = project_dir / doc_config["source"]
-        print(f"\nAtomizing: {source}")
+    for doc_config in docs_config:
+        print(f"\nAtomizing: {doc_config['source']}")
 
-        doc = atomizer.atomize_document(
-            source_path=source,
-            document_id=doc_config.get("id", f"DOC{i + 1:03d}"),
-            title=doc_config.get("title"),
-            author=doc_config.get("author"),
-            language=doc_config.get("language"),
-        )
-        documents.append(doc)
-
-    corpus_name = config.get("project", {}).get("name", project_dir.name)
-    corpus = Corpus(
-        name=corpus_name,
-        documents=documents,
-        schema=schema,
+    corpus = atomizer.atomize_corpus(
+        name=pipeline_config.project_name,
+        document_configs=docs_config,
     )
 
-    output_dir = project_dir / config.get("output", {}).get("raw_dir", "data/raw")
+    output_dir = pipeline_config.resolved_raw_dir
     # Use project directory name (not full path) for output filename
     project_name = project_dir.name
     output_path = output_dir / f"{project_name}_atomized.json"
@@ -345,19 +338,22 @@ def cmd_analyze_project(args: argparse.Namespace) -> int:
 
     pipeline_config = PipelineConfig.from_dict(config, base_dir=project_dir)
 
-    # Load atomized corpus (check directory name first, then configured project name)
-    raw_dir = project_dir / config.get("output", {}).get("raw_dir", "data/raw")
+    # Load newest available atomized corpus (directory-named or configured project name)
+    raw_dir = pipeline_config.resolved_raw_dir
     project_name = project_dir.name
-    corpus_path = raw_dir / f"{project_name}_atomized.json"
-    if not corpus_path.exists():
-        alt_corpus_path = raw_dir / f"{pipeline_config.project_name}_atomized.json"
-        if alt_corpus_path.exists():
-            corpus_path = alt_corpus_path
+    default_corpus_path = raw_dir / f"{project_name}_atomized.json"
+    candidate_corpus_paths = [default_corpus_path]
+    alt_corpus_path = raw_dir / f"{pipeline_config.project_name}_atomized.json"
+    if alt_corpus_path != default_corpus_path:
+        candidate_corpus_paths.append(alt_corpus_path)
 
-    if not corpus_path.exists():
-        print(f"Error: Atomized corpus not found: {corpus_path}")
+    existing_corpus_paths = [p for p in candidate_corpus_paths if p.is_file()]
+    if not existing_corpus_paths:
+        print(f"Error: Atomized corpus not found: {default_corpus_path}")
         print("Run 'lingframe atomize' first.")
         return 1
+
+    corpus_path = max(existing_corpus_paths, key=lambda p: (p.stat().st_mtime_ns, p.name))
 
     corpus = Atomizer.load_json(corpus_path)
     print(f"Loaded corpus: {corpus.name}")
@@ -377,7 +373,7 @@ def cmd_analyze_project(args: argparse.Namespace) -> int:
         modules_to_run = configured_pipelines
 
     # Run analyses
-    processed_dir = project_dir / config.get("output", {}).get("processed_dir", "data/processed")
+    processed_dir = pipeline_config.resolved_processed_dir
     processed_dir.mkdir(parents=True, exist_ok=True)
 
     for module_entry in modules_to_run:
@@ -418,8 +414,8 @@ def cmd_visualize(args: argparse.Namespace) -> int:
 
     pipeline_config = PipelineConfig.from_dict(config, base_dir=project_dir)
 
-    processed_dir = project_dir / config.get("output", {}).get("processed_dir", "data/processed")
-    viz_dir = project_dir / config.get("output", {}).get("visualizations_dir", "visualizations")
+    processed_dir = pipeline_config.resolved_processed_dir
+    viz_dir = pipeline_config.resolved_visualizations_dir
     viz_dir.mkdir(parents=True, exist_ok=True)
 
     # Get adapters to run

@@ -58,6 +58,7 @@ class Atomizer:
         """
         self.schema = schema or AtomizationSchema.default()
         self._counters: Dict[AtomLevel, int] = {}
+        self._used_ids: set[str] = set()
         self._tokenizer_factory = TokenizerFactory(tokenizer_config)
         self._current_language: str = "en"
         self._reset_counters()
@@ -65,6 +66,7 @@ class Atomizer:
     def _reset_counters(self):
         """Reset all ID counters to 1."""
         self._counters = {level: 1 for level in self.schema.levels}
+        self._used_ids = set()
         # Also reset ontological naming system if in use
         self.schema.reset_naming()
 
@@ -96,6 +98,13 @@ class Atomizer:
             text=text,
         )
         self._counters[level] = current + 1
+        if atom_id:
+            if atom_id in self._used_ids:
+                suffix = 2
+                while f"{atom_id}-{suffix}" in self._used_ids:
+                    suffix += 1
+                atom_id = f"{atom_id}-{suffix}"
+            self._used_ids.add(atom_id)
         return atom_id
 
     def atomize_text(
@@ -305,6 +314,7 @@ class Atomizer:
         title: Optional[str] = None,
         author: Optional[str] = None,
         language: Optional[str] = None,
+        reset_counters: bool = True,
     ) -> Document:
         """
         Atomize a single document file.
@@ -315,11 +325,15 @@ class Atomizer:
             title: Optional title override
             author: Optional author metadata
             language: Language code (auto-detected if None)
+            reset_counters: Whether to reset ID counters before atomizing.
+                Pass False when atomizing multiple documents into one corpus
+                so atom IDs remain unique across documents.
 
         Returns:
             Document with atomized content including language metadata
         """
-        self._reset_counters()
+        if reset_counters:
+            self._reset_counters()
 
         # Detect format from extension
         suffix = source_path.suffix.lower()
@@ -387,6 +401,7 @@ class Atomizer:
         Returns:
             Corpus containing all atomized documents
         """
+        self._reset_counters()
         corpus = Corpus(
             name=name,
             schema=self.schema,
@@ -402,6 +417,7 @@ class Atomizer:
                 title=config.get("title"),
                 author=config.get("author"),
                 language=config.get("language"),
+                reset_counters=False,
             )
             corpus.documents.append(doc)
 

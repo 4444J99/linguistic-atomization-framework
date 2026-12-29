@@ -8,6 +8,7 @@ via YAML project files.
 
 from __future__ import annotations
 
+import copy
 import json
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -58,7 +59,7 @@ class PipelineConfig:
 
         # Parse output directories without mutating input
         output_dir = base / data.get("output_dir", "data")
-        output_config = data.get("output", {})
+        output_config = data.get("output") or {}
         if "data_dir" in output_config:
             output_dir = base / output_config["data_dir"]
         raw_dir = base / output_config["raw_dir"] if "raw_dir" in output_config else None
@@ -136,6 +137,21 @@ class PipelineConfig:
         """Check if config uses ontological naming (not legacy)."""
         return self.naming_strategy != "legacy"
 
+    @property
+    def resolved_raw_dir(self) -> Path:
+        """Return the resolved directory for atomized raw corpus exports."""
+        return self.raw_dir or (self.output_dir / "raw")
+
+    @property
+    def resolved_processed_dir(self) -> Path:
+        """Return the resolved directory for processed analysis exports."""
+        return self.processed_dir or (self.output_dir / "processed")
+
+    @property
+    def resolved_visualizations_dir(self) -> Path:
+        """Return the resolved directory for generated visualization files."""
+        return self.visualizations_dir or (self.output_dir.parent / "visualizations")
+
     def get_output_filename(
         self,
         module_name: str,
@@ -162,6 +178,24 @@ class PipelineConfig:
                 extension=extension,
             )
         # Legacy naming
+        return f"{module_name}_data.{extension}"
+
+    def get_output_glob_pattern(
+        self,
+        module_name: str,
+        descriptor: Optional[str] = None,
+        extension: str = "json",
+        project_name: Optional[str] = None,
+    ) -> str:
+        """Generate a glob pattern matching historical outputs for an analysis module."""
+        if self.uses_ontological_naming or self.output_naming_config:
+            return self.output_naming.generate_glob_pattern(
+                project_name=project_name or self.project_name,
+                module_name=module_name,
+                descriptor=descriptor,
+                version=self.version,
+                extension=extension,
+            )
         return f"{module_name}_data.{extension}"
 
 
@@ -231,9 +265,14 @@ class Pipeline:
             self._corpus = Atomizer.load_json(source)
             return self._corpus
 
-        # Get schema
+        # Get schema (copy registered instance before applying project naming)
         schema_name = self.config.atomization_schema if self.config else "default"
-        schema = self.registry.get_schema(schema_name) or AtomizationSchema.default()
+        registered_schema = self.registry.get_schema(schema_name)
+        schema = (
+            copy.deepcopy(registered_schema)
+            if registered_schema is not None
+            else AtomizationSchema.default()
+        )
 
         # Apply ontological naming configuration if specified in config
         if self.config and self.config.naming_strategy != "legacy":
@@ -399,7 +438,7 @@ class Pipeline:
         if output_dir is not None:
             out_dir = output_dir
         elif self.config:
-            out_dir = self.config.processed_dir or (self.config.output_dir / "processed")
+            out_dir = self.config.resolved_processed_dir
         else:
             out_dir = Path("data/processed")
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -486,7 +525,7 @@ class Pipeline:
 
             # Also export atomized corpus
             if self.config:
-                raw_dir = self.config.raw_dir or (self.config.output_dir / "raw")
+                raw_dir = self.config.resolved_raw_dir
                 corpus_path = raw_dir / f"{self.config.project_name}_atomized.json"
             else:
                 corpus_path = Path("data/raw/corpus_atomized.json")
@@ -500,9 +539,7 @@ class Pipeline:
         if visualize and self.config and self.config.visualization_adapters:
             if verbose:
                 print("Generating visualizations...")
-            vis_dir = self.config.visualizations_dir or (
-                self.config.output_dir.parent / "visualizations"
-            )
+            vis_dir = self.config.resolved_visualizations_dir
             vis_dir.mkdir(parents=True, exist_ok=True)
 
             registered_adapters = set(self.registry.list_adapters())
