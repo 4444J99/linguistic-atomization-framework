@@ -426,29 +426,29 @@ def test_multidoc_naming_strategies_preserve_distinct_ids_through_json_roundtrip
 
 
 @pytest.mark.parametrize(
-    ("pattern", "historical_name", "newer_name"),
+    ("pattern", "historical_name", "newer_name", "fmt"),
     [
         (
             "report_{module}_{timestamp}.{ext}",
             "report_semantic_20260120.json",
-            "report_semantic_20260125.json",
+            "report_semantic_20260125.json", "%Y%m%d",
         ),
         (
             "{module}-{project}-{timestamp}.{ext}",
-            "semantic-demo-20200102.json",
-            "semantic-demo-20200105.json",
+            "semantic-demo-2020-01-02.json",
+            "semantic-demo-2020-01-05.json", "%Y-%m-%d",
         ),
     ],
 )
 def test_cmd_visualize_resolves_historical_custom_output_naming_pattern(
-    tmp_path, monkeypatch, pattern, historical_name, newer_name
+    tmp_path, monkeypatch, pattern, historical_name, newer_name, fmt
 ):
     projects_root = tmp_path / "projects"
     project_dir = _write_project(
         projects_root / "demo",
         {
             "project": {"name": "demo", "version": "1.0.0"},
-            "output_naming": {"pattern": pattern},
+            "output_naming": {"pattern": pattern, "timestamp_format": fmt},
             "visualization": {
                 "adapters": [{"type": "force_graph", "analysis": "semantic"}]
             },
@@ -472,6 +472,13 @@ def test_cmd_visualize_resolves_historical_custom_output_naming_pattern(
     os.utime(older, (1_700_000_000, 1_700_000_000))
 
     monkeypatch.setattr(cli_main, "get_projects_dir", lambda: projects_root)
+
+    for invalid in ("notes", "20260230", "2026-02-30", "20260101", "2026-01-01"):
+        if (fmt == "%Y%m%d" and invalid == "20260101") or (fmt == "%Y-%m-%d" and invalid == "2026-01-01"):
+            continue
+        decoy = processed_dir / pattern.format(module="semantic", project="demo", timestamp=invalid, ext="json")
+        decoy.write_text("{}")
+        os.utime(decoy, (1_800_000_000, 1_800_000_000))
 
     # Single historical export from an earlier date resolves and renders
     assert cli_main.cmd_visualize(argparse.Namespace(project="demo")) == 0

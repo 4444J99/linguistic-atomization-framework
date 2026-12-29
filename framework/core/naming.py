@@ -513,7 +513,37 @@ class OutputNaming:
 
         return filename
 
+    def matches_export(self, filename: str, project_name: str, module_name: str, version: str) -> bool:
+        """Check the timestamp in a glob candidate before considering its mtime."""
+        marker = chr(0)
+        template = self._export_template(project_name, module_name, version=version)
+        if marker not in template:
+            return filename == template
+        expression = r"(?P<stamp>.+?)".join(
+            re.escape(part) for part in template.split(marker, 1)
+        )
+        match = re.fullmatch(expression.replace(marker, r"(?P=stamp)"), filename)
+        if not match:
+            return False
+        stamp = match["stamp"]
+        fmt = self.config.timestamp_format
+        try:
+            return datetime.strptime(stamp, fmt).strftime(fmt) == stamp
+        except ValueError:
+            return False
+
     def generate_glob_pattern(
+        self,
+        project_name: str,
+        module_name: str,
+        descriptor: Optional[str] = None,
+        version: Optional[str] = None,
+        extension: str = "json",
+    ) -> str:
+        template = self._export_template(project_name, module_name, descriptor, version, extension)
+        return "*".join(glob.escape(part) for part in template.split(chr(0)))
+
+    def _export_template(
         self,
         project_name: str,
         module_name: str,
@@ -537,7 +567,7 @@ class OutputNaming:
             version = self.config.default_version
 
         project_slug = OntologicalNaming.slug_from_text(project_name, 20)
-        ts_sentinel = "\x00TIMESTAMP\x00"
+        ts_sentinel = chr(0)
 
         parts = {
             "project": project_slug,
@@ -552,7 +582,7 @@ class OutputNaming:
         filename = re.sub(r"_+", "_", filename)
         filename = filename.strip("_")
 
-        return "*".join(glob.escape(segment) for segment in filename.split(ts_sentinel))
+        return filename
 
     def generate_path(
         self,

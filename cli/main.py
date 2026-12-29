@@ -226,14 +226,18 @@ def _resolve_analysis_data_path(
                 analysis_name, project_name=name
             )
             for match in processed_dir.glob(pattern):
-                _add(match)
+                if pipeline_config.output_naming.matches_export(
+                    match.name, name, analysis_name, pipeline_config.version
+                ):
+                    _add(match)
 
     _add(processed_dir / f"{analysis_name}_data.json")
 
+    custom_pattern = (pipeline_config.output_naming_config or {}).get("pattern")
     slugs = {OntologicalNaming.slug_from_text(pipeline_config.project_name, 20)}
     if project_dir is not None:
         slugs.add(OntologicalNaming.slug_from_text(project_dir.name, 20))
-    for slug in slugs:
+    for slug in ([] if custom_pattern else slugs):
         for match in processed_dir.glob(f"{glob.escape(slug)}_{glob.escape(analysis_name)}_*.json"):
             _add(match)
 
