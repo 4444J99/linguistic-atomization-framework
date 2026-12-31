@@ -227,7 +227,8 @@ def _resolve_analysis_data_path(
             )
             for match in processed_dir.glob(pattern):
                 if pipeline_config.output_naming.matches_export(
-                    match.name, name, analysis_name, pipeline_config.version
+                    match.relative_to(processed_dir).as_posix(),
+                    name, analysis_name, pipeline_config.version
                 ):
                     _add(match)
 
@@ -397,6 +398,7 @@ def cmd_analyze_project(args: argparse.Namespace) -> int:
 
             # Export using the project's configured naming convention
             output_path = processed_dir / pipeline_config.get_output_filename(module_name)
+            output_path.parent.mkdir(parents=True, exist_ok=True)
             with open(output_path, "w", encoding="utf-8") as f:
                 json.dump(output.to_dict(), f, indent=2, ensure_ascii=False)
 

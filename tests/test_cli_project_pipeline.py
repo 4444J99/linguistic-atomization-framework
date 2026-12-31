@@ -210,12 +210,14 @@ def test_resolve_analysis_data_path_ignores_undated_loose_matches(tmp_path, extr
     assert cli_main._resolve_analysis_data_path(tmp_path, "semantic", cfg) == real
 
 
-def test_staged_cli_roundtrip_hybrid_multidoc_and_module_config(tmp_path, monkeypatch):
+@pytest.mark.parametrize("nested", [False, True])
+def test_staged_cli_roundtrip_hybrid_multidoc_and_module_config(tmp_path, monkeypatch, nested):
     projects_root = tmp_path / "projects"
     project_dir = _write_project(
         projects_root / "hybrid-roundtrip",
         {
             "project": {"name": "HybridRoundtrip", "version": "1.0.0"},
+            **({"output_naming": {"pattern": "{module}/{project}-{timestamp}.{ext}"}} if nested else {}),
             "naming": {"strategy": "hybrid"},
             "corpus": {
                 "documents": [
@@ -254,9 +256,15 @@ def test_staged_cli_roundtrip_hybrid_multidoc_and_module_config(tmp_path, monkey
         == 0
     )
 
-    processed_files = list((project_dir / "data" / "processed").glob("*.json"))
+    processed_files = list((project_dir / "data" / "processed").rglob("*.json"))
     assert len(processed_files) == 1
-    assert processed_files[0].name.startswith("hybridroundtrip_semantic_theme-network_1.0.0_")
+    if nested:
+        assert processed_files[0].parent.name == "semantic"
+        processed_files[0] = processed_files[0].rename(
+            processed_files[0].with_name("hybridroundtrip-20200101.json")
+        )
+    else:
+        assert processed_files[0].name.startswith("hybridroundtrip_semantic_theme-network_1.0.0_")
     payload = json.loads(processed_files[0].read_text(encoding="utf-8"))
     assert payload["metadata"]["config"]["similarity_threshold"] == 0.42
     assert payload["metadata"]["config"]["max_features"] == 250
