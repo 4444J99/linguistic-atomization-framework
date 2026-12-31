@@ -525,7 +525,26 @@ class OutputNaming:
         match = re.fullmatch(expression.replace(marker, r"(?P=stamp)"), filename)
         if not match:
             return False
-        return self._is_timestamp(match["stamp"])
+        stamp = match["stamp"].strip()
+        if not self._is_timestamp(stamp):
+            # A precision spec may retain only the date or year.
+            from string import Formatter
+
+            specs = [spec for _, field, spec, _ in Formatter().parse(self.config.pattern)
+                     if field == "timestamp"]
+            if not all(spec.endswith(f".{len(stamp)}") for spec in specs):
+                return False
+            fmt = self.config.timestamp_format
+            for end in range(1, len(fmt)):
+                try:
+                    parsed = datetime.strptime(stamp, fmt[:end])
+                except (ValueError, KeyError):
+                    continue
+                stamp = parsed.strftime(fmt)
+                break
+            else:
+                return False
+        return filename == self._export_template(project_name, module_name, version=version, stamp=stamp)
 
     def ends_with_timestamp(self, text: str) -> bool:
         """Check for a trailing timestamp, which may itself contain "_"."""
@@ -538,7 +557,14 @@ class OutputNaming:
         try:
             return datetime.strptime(stamp, fmt).strftime(fmt) == stamp
         except ValueError:
-            return False
+            # Naive datetime.now() emits empty zone fields.
+            naive_fmt = re.sub(r"%%|%[zZ]", lambda m: "%%" if m[0] == "%%" else "", fmt)
+            if naive_fmt == fmt:
+                return False
+            try:
+                return datetime.strptime(stamp, naive_fmt).strftime(fmt) == stamp
+            except ValueError:
+                return False
 
     def generate_glob_pattern(
         self,
@@ -558,6 +584,7 @@ class OutputNaming:
         descriptor: Optional[str] = None,
         version: Optional[str] = None,
         extension: str = "json",
+        stamp: Optional[str] = None,
     ) -> str:
         """
         Generate a glob pattern matching historical exports for the configured pattern.
@@ -575,7 +602,11 @@ class OutputNaming:
             version = self.config.default_version
 
         project_slug = OntologicalNaming.slug_from_text(project_name, 20)
-        ts_sentinel = chr(0)
+        class TimestampMarker:
+            def __format__(self, spec: str) -> str:
+                return chr(0)
+
+        ts_sentinel = TimestampMarker() if stamp is None else stamp
 
         parts = {
             "project": project_slug,

@@ -58,6 +58,7 @@ class Atomizer:
         """
         self.schema = schema or AtomizationSchema.default()
         self._counters: Dict[AtomLevel, int] = {}
+        self._next_suffix: dict[str, int] = {}
         self._used_ids: set[str] = set()
         self._tokenizer_factory = TokenizerFactory(tokenizer_config)
         self._current_language: str = "en"
@@ -66,6 +67,7 @@ class Atomizer:
     def _reset_counters(self):
         """Reset all ID counters to 1."""
         self._counters = {level: 1 for level in self.schema.levels}
+        self._next_suffix.clear()
         self._used_ids = set()
         # Also reset ontological naming system if in use
         self.schema.reset_naming()
@@ -100,9 +102,10 @@ class Atomizer:
         self._counters[level] = current + 1
         if atom_id:
             if atom_id in self._used_ids:
-                suffix = 2
+                suffix = self._next_suffix.get(atom_id, 2)
                 while f"{atom_id}-{suffix}" in self._used_ids:
                     suffix += 1
+                self._next_suffix[atom_id] = suffix + 1
                 atom_id = f"{atom_id}-{suffix}"
             self._used_ids.add(atom_id)
         return atom_id

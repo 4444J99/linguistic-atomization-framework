@@ -231,7 +231,8 @@ def _resolve_analysis_data_path(
                 ):
                     _add(match)
 
-    _add(processed_dir / f"{analysis_name}_data.json")
+    if not candidates:
+        _add(processed_dir / f"{analysis_name}_data.json")
 
     custom_pattern = (pipeline_config.output_naming_config or {}).get("pattern")
     slugs = {OntologicalNaming.slug_from_text(pipeline_config.project_name, 20)}

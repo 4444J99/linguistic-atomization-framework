@@ -453,6 +453,16 @@ def test_multidoc_naming_strategies_preserve_distinct_ids_through_json_roundtrip
     ("pattern", "historical_name", "newer_name", "fmt"),
     [
         (
+            "report_{module}_{timestamp:.4}.{ext}",
+            "report_semantic_2024.json",
+            "report_semantic_2025.json", "%Y%m%d",
+        ),
+        (
+            "report_{module}_{timestamp:>20}.{ext}",
+            "report_semantic_     20240229T130705.json",
+            "report_semantic_     20240301T130705.json", "%Y%m%dT%H%M%S%z",
+        ),
+        (
             "report_{module}_{timestamp}.{ext}",
             "report_semantic_20260120.json",
             "report_semantic_20260125.json", "%Y%m%d",
@@ -498,12 +508,15 @@ def test_cmd_visualize_resolves_historical_custom_output_naming_pattern(
     monkeypatch.setattr(cli_main, "get_projects_dir", lambda: projects_root)
 
     for invalid in ("notes", "20260230", "2026-02-30", "20260101", "2026-01-01"):
+        if ".4}" in pattern and invalid.startswith("2026"):
+            continue
         if (fmt == "%Y%m%d" and invalid == "20260101") or (fmt == "%Y-%m-%d" and invalid == "2026-01-01"):
             continue
         decoy = processed_dir / pattern.format(module="semantic", project="demo", timestamp=invalid, ext="json")
         decoy.write_text("{}")
         os.utime(decoy, (1_800_000_000, 1_800_000_000))
 
+    (processed_dir / "semantic_data.json").write_text("{}")
     # Single historical export from an earlier date resolves and renders
     assert cli_main.cmd_visualize(argparse.Namespace(project="demo")) == 0
     out_html = project_dir / "visualizations" / "semantic_force_graph.html"
