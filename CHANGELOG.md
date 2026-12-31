@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `lingframe atomize -p` and `Atomizer.atomize_corpus()` now combine every document in a multi-document project into one corpus JSON with corpus-wide unique atom IDs and consistent parent/back-reference links across all naming strategies instead of overwriting earlier documents or colliding IDs
 - `lingframe atomize -p`, `lingframe analyze -p`, `lingframe visualize -p`, and `lingframe run -p` now resolve `output.data_dir` and subdirectory overrides consistently via `PipelineConfig`, align on configured `output_naming.pattern` (including historical exports) and legacy analysis filenames, and preserve module config on `analyze --module`
+- `scripts/verify_installed_artifact.sh` resolves its `/tmp` work folder so the installed-artifact check matches the report path on macOS
 - `lingframe visualize` and `lingframe run --visualize` crashed with `TypeError` in every visualization adapter; pages now render with the cross-view navigation bar, and its links match the generated file names
 
 ### Added
