@@ -183,9 +183,10 @@ visualization:
 ```
 
 <!-- ORGANVM:AUTO:START -->
-Generated system context (organ, edges, directives, density) is in `docs/organvm-context.md`.
-Read it when you need it. It is a dated snapshot, refreshed only when `organvm context sync --write` is run.
-If `.conductor/active-handoff.md` exists, read it before doing any work. *Last synced: 2026-04-14T21:31:47Z*
+If `.conductor/active-handoff.md` exists, read it before any work.
+Generated system context is in `docs/organvm-context.md`. Read it when you need it.
+If it has a Session Review Protocol, follow that before ending a session that changed files.
+It is refreshed by `organvm context sync --write`. *Last synced: 2026-04-14T21:31:47Z*
 <!-- ORGANVM:AUTO:END -->
 
 

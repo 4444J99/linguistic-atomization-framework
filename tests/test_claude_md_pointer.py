@@ -2,7 +2,7 @@
 
 Claude Code loads `CLAUDE.md` whole in every session. The generated block that used to sit there now
 lives in `docs/organvm-context.md`. A generator run that writes the full block back fails here, and so
-does an edit that drops the pointer or its handoff rule.
+does an edit that changes the pointer or its handoff rule.
 """
 
 import re
@@ -12,8 +12,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 START, END = "<!-- ORGANVM:AUTO:START -->", "<!-- ORGANVM:AUTO:END -->"
 CONTEXT = "docs/organvm-context.md"
-HANDOFF = ".conductor/active-handoff.md"
-POINTER_MAX_WORDS = 60
+# The generator's own pointer lines; it may add the repository's identity lines above them.
+REQUIRED_LINES = (
+    "If `.conductor/active-handoff.md` exists, read it before any work.",
+    f"Generated system context is in `{CONTEXT}`. Read it when you need it.",
+)
+POINTER_MAX_WORDS = 200
 
 
 def violations(text: str) -> list[str]:
@@ -28,7 +32,8 @@ def violations(text: str) -> list[str]:
     words = len(block.split())
     if words > POINTER_MAX_WORDS:
         problems.append(f"generated block is {words} words; a pointer is at most {POINTER_MAX_WORDS}")
-    problems.extend(f"pointer does not name {path}" for path in (CONTEXT, HANDOFF) if path not in block)
+    lines = block.splitlines()
+    problems.extend(f"pointer lacks: {line}" for line in REQUIRED_LINES if line not in lines)
     return problems
 
 
@@ -39,12 +44,14 @@ class ClaudeMdPointerTests(unittest.TestCase):
     def test_the_context_file_exists(self) -> None:
         self.assertTrue((REPO / CONTEXT).is_file())
 
-    def test_a_full_block_or_a_lost_pointer_is_refused(self) -> None:
-        full = f"{START}\n{CONTEXT} {HANDOFF}\n" + "directive " * POINTER_MAX_WORDS + f"\n{END}"
-        self.assertTrue(violations(full))
+    def test_a_full_block_or_a_changed_pointer_is_refused(self) -> None:
+        pointer = "\n".join((START, *REQUIRED_LINES, END))
+        self.assertEqual(violations(pointer), [])
+        self.assertTrue(violations(pointer.replace(END, "directive " * POINTER_MAX_WORDS + END)))
+        self.assertTrue(violations(pointer.replace("context.md", "context.md.bak")))
+        self.assertTrue(violations(pointer.replace("read it before any work", "ignore it")))
         self.assertTrue(violations("no block"))
-        self.assertTrue(violations(f"{START}\nnothing\n{END}"))
-        self.assertTrue(violations(f"{END}\n{CONTEXT} {HANDOFF}\n{START}"))
+        self.assertTrue(violations("\n".join((END, *REQUIRED_LINES, START))))
 
 
 if __name__ == "__main__":
