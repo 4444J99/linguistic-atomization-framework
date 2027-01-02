@@ -8,14 +8,14 @@ via YAML project files.
 
 from __future__ import annotations
 
-import json
+import copy
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set
 
-from .atomizer import Atomizer
-from .naming import OutputNaming, OutputNamingConfig
+from .atomizer import Atomizer, write_json_atomic
+from .naming import OutputNaming, OutputNamingConfig, resolve_contained_path
 from .ontology import (
     AnalysisOutput,
     AtomizationSchema,
@@ -39,6 +39,9 @@ class PipelineConfig:
     analysis_pipelines: List[Dict[str, Any]] = field(default_factory=list)
     visualization_adapters: List[Dict[str, Any]] = field(default_factory=list)
     output_dir: Path = field(default_factory=lambda: Path("data"))
+    raw_dir: Optional[Path] = None
+    processed_dir: Optional[Path] = None
+    visualizations_dir: Optional[Path] = None
 
     # Ontological naming configuration
     naming_strategy: str = "legacy"  # hierarchical | semantic | uuid | hybrid | legacy
@@ -48,25 +51,43 @@ class PipelineConfig:
     # Version tracking for output files
     version: str = "v1"
 
+    def __post_init__(self) -> None:
+        if self.output_naming_config:
+            OutputNamingConfig.from_dict(self.output_naming_config)
+
     @classmethod
     def from_dict(cls, data: Dict[str, Any], base_dir: Optional[Path] = None) -> PipelineConfig:
         """Create config from dictionary (e.g., parsed YAML)."""
         base = base_dir or Path(".")
 
-        # Parse output directory
+        # Parse output directories without mutating input
         output_dir = base / data.get("output_dir", "data")
-        # Also check nested output config
-        output_config = data.get("output", {})
+        output_config = data.get("output") or {}
         if "data_dir" in output_config:
             output_dir = base / output_config["data_dir"]
+        raw_dir = base / output_config["raw_dir"] if "raw_dir" in output_config else None
+        processed_dir = (
+            base / output_config["processed_dir"]
+            if "processed_dir" in output_config
+            else None
+        )
+        visualizations_dir = (
+            base / output_config["visualizations_dir"]
+            if "visualizations_dir" in output_config
+            else None
+        )
 
-        # Parse corpus config
-        corpus_config = data.get("corpus", {})
-        if "documents" in corpus_config:
-            # Resolve document paths relative to base_dir
-            for doc in corpus_config["documents"]:
-                if "source" in doc:
-                    doc["source"] = str(base / doc["source"])
+        # Copy corpus config so resolving paths does not mutate caller data
+        raw_corpus_config = data.get("corpus", {})
+        corpus_config = dict(raw_corpus_config)
+        if "documents" in raw_corpus_config:
+            resolved_docs = []
+            for doc in raw_corpus_config["documents"]:
+                doc_copy = dict(doc)
+                if "source" in doc_copy:
+                    doc_copy["source"] = str(base / doc_copy["source"])
+                resolved_docs.append(doc_copy)
+            corpus_config["documents"] = resolved_docs
 
         # Parse naming configuration
         naming_config_data = data.get("naming", data.get("atomization", {}).get("naming", {}))
@@ -83,6 +104,9 @@ class PipelineConfig:
             analysis_pipelines=data.get("analysis", {}).get("pipelines", []),
             visualization_adapters=data.get("visualization", {}).get("adapters", []),
             output_dir=output_dir,
+            raw_dir=raw_dir,
+            processed_dir=processed_dir,
+            visualizations_dir=visualizations_dir,
             naming_strategy=naming_strategy,
             naming_config=naming_config_data if naming_config_data else None,
             output_naming_config=output_naming_data if output_naming_data else None,
@@ -116,6 +140,21 @@ class PipelineConfig:
         """Check if config uses ontological naming (not legacy)."""
         return self.naming_strategy != "legacy"
 
+    @property
+    def resolved_raw_dir(self) -> Path:
+        """Return the resolved directory for atomized raw corpus exports."""
+        return self.raw_dir or (self.output_dir / "raw")
+
+    @property
+    def resolved_processed_dir(self) -> Path:
+        """Return the resolved directory for processed analysis exports."""
+        return self.processed_dir or (self.output_dir / "processed")
+
+    @property
+    def resolved_visualizations_dir(self) -> Path:
+        """Return the resolved directory for generated visualization files."""
+        return self.visualizations_dir or (self.output_dir.parent / "visualizations")
+
     def get_output_filename(
         self,
         module_name: str,
@@ -142,6 +181,24 @@ class PipelineConfig:
                 extension=extension,
             )
         # Legacy naming
+        return f"{module_name}_data.{extension}"
+
+    def get_output_glob_pattern(
+        self,
+        module_name: str,
+        descriptor: Optional[str] = None,
+        extension: str = "json",
+        project_name: Optional[str] = None,
+    ) -> str:
+        """Generate a glob pattern matching historical outputs for an analysis module."""
+        if self.uses_ontological_naming or self.output_naming_config:
+            return self.output_naming.generate_glob_pattern(
+                project_name=project_name or self.project_name,
+                module_name=module_name,
+                descriptor=descriptor,
+                version=self.version,
+                extension=extension,
+            )
         return f"{module_name}_data.{extension}"
 
 
@@ -211,9 +268,14 @@ class Pipeline:
             self._corpus = Atomizer.load_json(source)
             return self._corpus
 
-        # Get schema
+        # Get schema (copy registered instance before applying project naming)
         schema_name = self.config.atomization_schema if self.config else "default"
-        schema = self.registry.get_schema(schema_name) or AtomizationSchema.default()
+        registered_schema = self.registry.get_schema(schema_name)
+        schema = (
+            copy.deepcopy(registered_schema)
+            if registered_schema is not None
+            else AtomizationSchema.default()
+        )
 
         # Apply ontological naming configuration if specified in config
         if self.config and self.config.naming_strategy != "legacy":
@@ -292,6 +354,21 @@ class Pipeline:
         if not self.config or not self.config.analysis_pipelines:
             return {}
 
+        seen_modules: Set[str] = set()
+        duplicate_modules: List[str] = []
+        for pipeline_config in self.config.analysis_pipelines:
+            module_name = pipeline_config.get("module")
+            if not module_name:
+                continue
+            if module_name in seen_modules and module_name not in duplicate_modules:
+                duplicate_modules.append(module_name)
+            seen_modules.add(module_name)
+        if duplicate_modules:
+            raise ValueError(
+                "Duplicate analysis module entries in analysis.pipelines: "
+                f"{', '.join(duplicate_modules)}"
+            )
+
         for pipeline_config in self.config.analysis_pipelines:
             module_name = pipeline_config.get("module")
             if module_name:
@@ -354,12 +431,7 @@ class Pipeline:
             raise ValueError(f"Analysis '{analysis_name}' not found.")
 
         analysis = self._analyses[analysis_name]
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-
-        with open(output_path, "w", encoding="utf-8") as f:
-            json.dump(analysis.to_dict(), f, indent=indent, ensure_ascii=False)
-
-        return output_path
+        return write_json_atomic(output_path, analysis.to_dict(), indent=indent)
 
     def export_all_analyses(
         self,
@@ -376,7 +448,12 @@ class Pipeline:
         Returns:
             Dict mapping analysis names to output paths
         """
-        out_dir = output_dir or (self.config.output_dir / "processed" if self.config else Path("data/processed"))
+        if output_dir is not None:
+            out_dir = output_dir
+        elif self.config:
+            out_dir = self.config.resolved_processed_dir
+        else:
+            out_dir = Path("data/processed")
         out_dir.mkdir(parents=True, exist_ok=True)
 
         # Determine naming mode
@@ -389,10 +466,12 @@ class Pipeline:
             if ontological and self.config:
                 # Use ontological naming
                 filename = self.config.get_output_filename(name)
-                output_path = out_dir / filename
+                output_path = resolve_contained_path(out_dir, filename, allow_subdirs=True)
             else:
                 # Legacy naming
-                output_path = out_dir / f"{name}_data.json"
+                output_path = resolve_contained_path(
+                    out_dir, f"{name}_data.json", allow_subdirs=False
+                )
 
             paths[name] = self.export_analysis(name, output_path)
 
@@ -461,7 +540,10 @@ class Pipeline:
 
             # Also export atomized corpus
             if self.config:
-                corpus_path = self.config.output_dir / "raw" / f"{self.config.project_name}_atomized.json"
+                raw_dir = self.config.resolved_raw_dir
+                corpus_path = resolve_contained_path(
+                    raw_dir, f"{self.config.project_name}_atomized.json", allow_subdirs=False
+                )
             else:
                 corpus_path = Path("data/raw/corpus_atomized.json")
             corpus_path.parent.mkdir(parents=True, exist_ok=True)
@@ -474,13 +556,15 @@ class Pipeline:
         if visualize and self.config and self.config.visualization_adapters:
             if verbose:
                 print("Generating visualizations...")
-            vis_dir = self.config.output_dir.parent / "visualizations"
+            vis_dir = self.config.resolved_visualizations_dir
             vis_dir.mkdir(parents=True, exist_ok=True)
 
+            registered_adapters = set(self.registry.list_adapters())
             pages = {
                 f"{c['analysis']}_{c['type']}.html"
                 for c in self.config.visualization_adapters
-                if c.get("type") and c.get("analysis") in result.analyses
+                if c.get("type") in registered_adapters
+                and c.get("analysis") in result.analyses
             }
 
             for viz_config in self.config.visualization_adapters:

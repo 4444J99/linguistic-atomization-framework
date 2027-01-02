@@ -378,17 +378,36 @@ class Corpus:
             "total_letters": self.count_atoms(AtomLevel.LETTER),
         }
 
-        # For single-document corpora, flatten to match original format
+        # For single-document corpora, flatten to match original format while
+        # preserving document-level metadata (language, script, ID, source, etc.).
         if len(self.documents) == 1:
             doc = self.documents[0]
+            doc_meta: Dict[str, Any] = {
+                "title": doc.title or self.name,
+                "author": doc.author or "",
+                "atomized_date": self.created_at.strftime("%Y-%m-%d"),
+                "hierarchy": " → ".join(level.value for level in self.schema.levels),
+                "document_id": doc.id,
+                "source_path": str(doc.source_path),
+                "format": doc.format,
+            }
+            if doc.language:
+                doc_meta["language"] = doc.language
+            if doc.script:
+                doc_meta["script"] = doc.script
+            if doc.original_title:
+                doc_meta["original_title"] = doc.original_title
+            if doc.translation_of:
+                doc_meta["translation_of"] = doc.translation_of
+            if doc.translator:
+                doc_meta["translator"] = doc.translator
+            if doc.metadata:
+                doc_meta["document_metadata"] = doc.metadata
             return {
                 "metadata": {
-                    "title": doc.title or self.name,
-                    "author": doc.author or "",
-                    "atomized_date": self.created_at.strftime("%Y-%m-%d"),
-                    "hierarchy": " → ".join(level.value for level in self.schema.levels),
-                    **stats,
                     **self.metadata,
+                    **doc_meta,
+                    **stats,
                 },
                 "themes": [atom.to_dict() for atom in doc.root_atoms],
             }
@@ -421,10 +440,17 @@ class Corpus:
             # Old single-document atomized format (legacy themes-only JSON)
             meta = data.get("metadata", {})
             doc = Document(
-                id="DOC001",
-                source_path=Path("unknown"),
+                id=meta.get("document_id", "DOC001"),
+                source_path=Path(meta.get("source_path", "unknown")),
+                format=meta.get("format", "markdown"),
                 title=meta.get("title"),
                 author=meta.get("author"),
+                metadata=meta.get("document_metadata", {}),
+                language=meta.get("language"),
+                script=meta.get("script"),
+                original_title=meta.get("original_title"),
+                translation_of=meta.get("translation_of"),
+                translator=meta.get("translator"),
             )
             doc.root_atoms = [Atom.from_dict(t) for t in data["themes"]]
             corpus = cls(

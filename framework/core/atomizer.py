@@ -14,7 +14,10 @@ Multilingual Support:
 from __future__ import annotations
 
 import json
+import os
 import re
+import tempfile
+import threading
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -29,6 +32,35 @@ from .ontology import (
 from .tokenizers import TokenizerFactory, TokenizerConfig
 from .language import detect_all
 from ..loaders import PDFLoader
+
+
+def write_json_atomic(output_path: Path, data: Any, indent: int = 2) -> Path:
+    """Serialize data to a temporary file in output_path's directory, then replace."""
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path: Optional[Path] = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=output_path.parent,
+            prefix=f".{output_path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as tmp_file:
+            tmp_path = Path(tmp_file.name)
+            json.dump(data, tmp_file, indent=indent, ensure_ascii=False)
+            tmp_file.flush()
+            os.fsync(tmp_file.fileno())
+        os.replace(tmp_path, output_path)
+        tmp_path = None
+    finally:
+        if tmp_path is not None:
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
+    return output_path
 
 
 class Atomizer:
@@ -57,7 +89,10 @@ class Atomizer:
                    Controls CJK strategy, punctuation handling, etc.
         """
         self.schema = schema or AtomizationSchema.default()
+        self._lock = threading.RLock()
         self._counters: Dict[AtomLevel, int] = {}
+        self._next_suffix: dict[str, int] = {}
+        self._used_ids: set[str] = set()
         self._tokenizer_factory = TokenizerFactory(tokenizer_config)
         self._current_language: str = "en"
         self._reset_counters()
@@ -65,6 +100,8 @@ class Atomizer:
     def _reset_counters(self):
         """Reset all ID counters to 1."""
         self._counters = {level: 1 for level in self.schema.levels}
+        self._next_suffix.clear()
+        self._used_ids = set()
         # Also reset ontological naming system if in use
         self.schema.reset_naming()
 
@@ -96,6 +133,14 @@ class Atomizer:
             text=text,
         )
         self._counters[level] = current + 1
+        if atom_id:
+            if atom_id in self._used_ids:
+                suffix = self._next_suffix.get(atom_id, 2)
+                while f"{atom_id}-{suffix}" in self._used_ids:
+                    suffix += 1
+                self._next_suffix[atom_id] = suffix + 1
+                atom_id = f"{atom_id}-{suffix}"
+            self._used_ids.add(atom_id)
         return atom_id
 
     def atomize_text(
@@ -305,6 +350,7 @@ class Atomizer:
         title: Optional[str] = None,
         author: Optional[str] = None,
         language: Optional[str] = None,
+        reset_counters: bool = True,
     ) -> Document:
         """
         Atomize a single document file.
@@ -315,59 +361,64 @@ class Atomizer:
             title: Optional title override
             author: Optional author metadata
             language: Language code (auto-detected if None)
+            reset_counters: Whether to reset ID counters before atomizing.
+                Pass False when atomizing multiple documents into one corpus
+                so atom IDs remain unique across documents.
 
         Returns:
             Document with atomized content including language metadata
         """
-        self._reset_counters()
+        with self._lock:
+            if reset_counters:
+                self._reset_counters()
 
-        # Detect format from extension
-        suffix = source_path.suffix.lower()
-        format_map = {
-            ".md": "markdown",
-            ".markdown": "markdown",
-            ".txt": "plain",
-            ".html": "html",
-            ".htm": "html",
-            ".pdf": "pdf",
-        }
-        doc_format = format_map.get(suffix, "plain")
+            # Detect format from extension
+            suffix = source_path.suffix.lower()
+            format_map = {
+                ".md": "markdown",
+                ".markdown": "markdown",
+                ".txt": "plain",
+                ".html": "html",
+                ".htm": "html",
+                ".pdf": "pdf",
+            }
+            doc_format = format_map.get(suffix, "plain")
 
-        # Read content (handle PDF specially)
-        if doc_format == "pdf":
-            pdf_loader = PDFLoader()
-            content = pdf_loader.extract_text(source_path)
-        else:
-            with open(source_path, "r", encoding="utf-8") as f:
-                content = f.read()
+            # Read content (handle PDF specially)
+            if doc_format == "pdf":
+                pdf_loader = PDFLoader()
+                content = pdf_loader.extract_text(source_path)
+            else:
+                with open(source_path, "r", encoding="utf-8") as f:
+                    content = f.read()
 
-        # Detect language and script if not provided
-        if language:
-            self._current_language = language
-            lang_info = detect_all(content)
-            script = lang_info.script.value
-        else:
-            lang_info = detect_all(content)
-            self._current_language = lang_info.language
-            language = lang_info.language
-            script = lang_info.script.value
+            # Detect language and script if not provided
+            if language:
+                self._current_language = language
+                lang_info = detect_all(content)
+                script = lang_info.script.value
+            else:
+                lang_info = detect_all(content)
+                self._current_language = lang_info.language
+                language = lang_info.language
+                script = lang_info.script.value
 
-        # Create document with language metadata
-        doc = Document(
-            id=document_id or f"DOC{hash(str(source_path)) % 10000:04d}",
-            source_path=source_path,
-            format=doc_format,
-            title=title,
-            author=author,
-            language=language,
-            script=script,
-        )
+            # Create document with language metadata
+            doc = Document(
+                id=document_id or f"DOC{hash(str(source_path)) % 10000:04d}",
+                source_path=source_path,
+                format=doc_format,
+                title=title,
+                author=author,
+                language=language,
+                script=script,
+            )
 
-        # Start atomization from first level with language context
-        first_level = self.schema.levels[0]
-        doc.root_atoms = self.atomize_text(content, first_level, language=language)
+            # Start atomization from first level with language context
+            first_level = self.schema.levels[0]
+            doc.root_atoms = self.atomize_text(content, first_level, language=language)
 
-        return doc
+            return doc
 
     def atomize_corpus(
         self,
@@ -387,24 +438,43 @@ class Atomizer:
         Returns:
             Corpus containing all atomized documents
         """
-        corpus = Corpus(
-            name=name,
-            schema=self.schema,
-            metadata=metadata or {},
-            created_at=datetime.now(),
-        )
-
+        resolved_ids: List[str] = []
+        seen_doc_ids: set[str] = set()
+        duplicate_ids: List[str] = []
         for i, config in enumerate(document_configs):
-            source = Path(config["source"])
-            doc = self.atomize_document(
-                source_path=source,
-                document_id=config.get("id", f"DOC{i+1:03d}"),
-                title=config.get("title"),
-                author=config.get("author"),
+            raw_id = config.get("id")
+            doc_id = raw_id if raw_id else f"DOC{i+1:03d}"
+            if doc_id in seen_doc_ids and doc_id not in duplicate_ids:
+                duplicate_ids.append(doc_id)
+            seen_doc_ids.add(doc_id)
+            resolved_ids.append(doc_id)
+        if duplicate_ids:
+            raise ValueError(
+                f"Duplicate document ID(s) in corpus.documents: {', '.join(duplicate_ids)}"
             )
-            corpus.documents.append(doc)
 
-        return corpus
+        with self._lock:
+            self._reset_counters()
+            corpus = Corpus(
+                name=name,
+                schema=self.schema,
+                metadata=metadata or {},
+                created_at=datetime.now(),
+            )
+
+            for i, config in enumerate(document_configs):
+                source = Path(config["source"])
+                doc = self.atomize_document(
+                    source_path=source,
+                    document_id=resolved_ids[i],
+                    title=config.get("title"),
+                    author=config.get("author"),
+                    language=config.get("language"),
+                    reset_counters=False,
+                )
+                corpus.documents.append(doc)
+
+            return corpus
 
     def export_json(
         self,
@@ -413,7 +483,7 @@ class Atomizer:
         indent: int = 2,
     ) -> Path:
         """
-        Export corpus to JSON file.
+        Export corpus to JSON file atomically.
 
         Args:
             corpus: Corpus to export
@@ -423,10 +493,7 @@ class Atomizer:
         Returns:
             Path to written file
         """
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        with open(output_path, "w", encoding="utf-8") as f:
-            json.dump(corpus.to_dict(), f, indent=indent, ensure_ascii=False)
-        return output_path
+        return write_json_atomic(output_path, corpus.to_dict(), indent=indent)
 
     @staticmethod
     def load_json(input_path: Path) -> Corpus:
