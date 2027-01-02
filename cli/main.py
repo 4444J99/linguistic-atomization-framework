@@ -198,26 +198,69 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _is_valid_json_export(path: Path) -> bool:
+    """Return True when path is a readable JSON object export."""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return isinstance(data, dict)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return False
+
+
+def _select_newest_valid_export(candidates: list[Path]) -> Optional[Path]:
+    """Select the newest candidate containing valid JSON, skipping corrupt exports."""
+    ordered = sorted(
+        candidates,
+        key=lambda p: (p.stat().st_mtime_ns, p.name),
+        reverse=True,
+    )
+    for path in ordered:
+        if _is_valid_json_export(path):
+            return path
+    return None
+
+
 def _resolve_analysis_data_path(
     processed_dir: Path,
     analysis_name: str,
     pipeline_config: Any,
     project_dir: Optional[Path] = None,
 ) -> Optional[Path]:
-    """Locate the most recent exported JSON file for an analysis module."""
-    from framework.core.naming import OntologicalNaming
+    """Locate the most recent valid exported JSON file for an analysis module."""
+    from framework.core.naming import OntologicalNaming, resolve_contained_path
 
-    candidates = []
-    seen = set()
+    processed_resolved = processed_dir.resolve()
+    candidates: list[Path] = []
+    seen: set[Path] = set()
 
     def _add(path: Path) -> None:
-        if path.is_file() and path not in seen:
-            seen.add(path)
+        try:
+            resolved = path.resolve()
+        except OSError:
+            return
+        if not resolved.is_relative_to(processed_resolved):
+            return
+        if path.is_file() and resolved not in seen:
+            seen.add(resolved)
             candidates.append(path)
 
-    _add(processed_dir / pipeline_config.get_output_filename(analysis_name))
+    try:
+        expected_path = resolve_contained_path(
+            processed_dir,
+            pipeline_config.get_output_filename(analysis_name),
+            allow_subdirs=True,
+        )
+    except ValueError:
+        expected_path = None
+    if expected_path is not None:
+        _add(expected_path)
 
-    if pipeline_config.uses_ontological_naming or pipeline_config.output_naming_config:
+    uses_configured_naming = bool(
+        pipeline_config.uses_ontological_naming or pipeline_config.output_naming_config
+    )
+
+    if uses_configured_naming:
         project_names = [pipeline_config.project_name]
         if project_dir is not None and project_dir.name not in project_names:
             project_names.append(project_dir.name)
@@ -226,29 +269,45 @@ def _resolve_analysis_data_path(
                 analysis_name, project_name=name
             )
             for match in processed_dir.glob(pattern):
+                try:
+                    rel = match.relative_to(processed_dir).as_posix()
+                except ValueError:
+                    continue
                 if pipeline_config.output_naming.matches_export(
-                    match.relative_to(processed_dir).as_posix(),
-                    name, analysis_name, pipeline_config.version
+                    rel, name, analysis_name, pipeline_config.version
                 ):
                     _add(match)
 
-    if not candidates:
-        _add(processed_dir / f"{analysis_name}_data.json")
+        best = _select_newest_valid_export(candidates)
+        if best is not None:
+            return best
 
-    custom_pattern = (pipeline_config.output_naming_config or {}).get("pattern")
+        # Fall back to the flat legacy export only when no valid configured export exists.
+        legacy_candidates: list[Path] = []
+        legacy_path = processed_dir / f"{analysis_name}_data.json"
+        if legacy_path.is_file():
+            try:
+                if legacy_path.resolve().is_relative_to(processed_resolved):
+                    legacy_candidates.append(legacy_path)
+            except OSError:
+                pass
+        return _select_newest_valid_export(legacy_candidates)
+
+    # Legacy naming mode: prefer {analysis_name}_data.json, then dated legacy suffix exports.
+    best = _select_newest_valid_export(candidates)
+    if best is not None:
+        return best
+
     slugs = {OntologicalNaming.slug_from_text(pipeline_config.project_name, 20)}
     if project_dir is not None:
         slugs.add(OntologicalNaming.slug_from_text(project_dir.name, 20))
-    for slug in ([] if custom_pattern else slugs):
+    for slug in slugs:
         prefix = f"{slug}_{analysis_name}_"
         for match in processed_dir.glob(f"{glob.escape(prefix)}*.json"):
             if pipeline_config.output_naming.ends_with_timestamp(match.stem[len(prefix):]):
                 _add(match)
 
-    if not candidates:
-        return None
-
-    return max(candidates, key=lambda p: (p.stat().st_mtime_ns, p.name))
+    return _select_newest_valid_export(candidates)
 
 
 def cmd_atomize(args: argparse.Namespace) -> int:
@@ -260,6 +319,7 @@ def cmd_atomize(args: argparse.Namespace) -> int:
     reg = setup_framework()
 
     from framework.core import Atomizer, AtomizationSchema, PipelineConfig
+    from framework.core.naming import resolve_contained_path
     from framework.core.ontology import AtomLevel
 
     pipeline_config = PipelineConfig.from_dict(config, base_dir=project_dir)
@@ -288,15 +348,25 @@ def cmd_atomize(args: argparse.Namespace) -> int:
     for doc_config in docs_config:
         print(f"\nAtomizing: {doc_config['source']}")
 
-    corpus = atomizer.atomize_corpus(
-        name=pipeline_config.project_name,
-        document_configs=docs_config,
-    )
+    try:
+        corpus = atomizer.atomize_corpus(
+            name=pipeline_config.project_name,
+            document_configs=docs_config,
+        )
+    except ValueError as e:
+        print(f"Error: {e}")
+        return 1
 
     output_dir = pipeline_config.resolved_raw_dir
     # Use project directory name (not full path) for output filename
     project_name = project_dir.name
-    output_path = output_dir / f"{project_name}_atomized.json"
+    try:
+        output_path = resolve_contained_path(
+            output_dir, f"{project_name}_atomized.json", allow_subdirs=False
+        )
+    except ValueError as e:
+        print(f"Error: Invalid corpus output path: {e}")
+        return 1
 
     atomizer.export_json(corpus, output_path)
     print(f"\nExported: {output_path}")
@@ -343,15 +413,29 @@ def cmd_analyze_project(args: argparse.Namespace) -> int:
     reg = setup_framework()
 
     from framework.core import Atomizer, PipelineConfig
+    from framework.core.atomizer import write_json_atomic
+    from framework.core.naming import resolve_contained_path
 
     pipeline_config = PipelineConfig.from_dict(config, base_dir=project_dir)
 
     # Load newest available atomized corpus (directory-named or configured project name)
     raw_dir = pipeline_config.resolved_raw_dir
     project_name = project_dir.name
-    default_corpus_path = raw_dir / f"{project_name}_atomized.json"
+    try:
+        default_corpus_path = resolve_contained_path(
+            raw_dir, f"{project_name}_atomized.json", allow_subdirs=False
+        )
+    except ValueError as e:
+        print(f"Error: Invalid project directory name for corpus lookup: {e}")
+        return 1
     candidate_corpus_paths = [default_corpus_path]
-    alt_corpus_path = raw_dir / f"{pipeline_config.project_name}_atomized.json"
+    try:
+        alt_corpus_path = resolve_contained_path(
+            raw_dir, f"{pipeline_config.project_name}_atomized.json", allow_subdirs=False
+        )
+    except ValueError as e:
+        print(f"Error: Invalid configured project.name for corpus lookup: {e}")
+        return 1
     if alt_corpus_path != default_corpus_path:
         candidate_corpus_paths.append(alt_corpus_path)
 
@@ -380,6 +464,22 @@ def cmd_analyze_project(args: argparse.Namespace) -> int:
     else:
         modules_to_run = configured_pipelines
 
+    seen_modules: set[str] = set()
+    duplicate_modules: list[str] = []
+    for module_entry in modules_to_run:
+        mod_name = module_entry.get("module")
+        if not mod_name:
+            continue
+        if mod_name in seen_modules and mod_name not in duplicate_modules:
+            duplicate_modules.append(mod_name)
+        seen_modules.add(mod_name)
+    if duplicate_modules:
+        print(
+            "Error: Duplicate analysis module entries in analysis.pipelines: "
+            f"{', '.join(duplicate_modules)}"
+        )
+        return 1
+
     # Run analyses
     processed_dir = pipeline_config.resolved_processed_dir
     processed_dir.mkdir(parents=True, exist_ok=True)
@@ -393,19 +493,22 @@ def cmd_analyze_project(args: argparse.Namespace) -> int:
         print(f"\nRunning: {module_name}")
 
         try:
+            output_filename = pipeline_config.get_output_filename(module_name)
+            output_path = resolve_contained_path(
+                processed_dir, output_filename, allow_subdirs=True
+            )
             module = reg.create_analysis(module_name)
             output = module.analyze(corpus, domain, module_config)
 
-            # Export using the project's configured naming convention
-            output_path = processed_dir / pipeline_config.get_output_filename(module_name)
-            output_path.parent.mkdir(parents=True, exist_ok=True)
-            with open(output_path, "w", encoding="utf-8") as f:
-                json.dump(output.to_dict(), f, indent=2, ensure_ascii=False)
+            # Export using the project's configured naming convention atomically
+            write_json_atomic(output_path, output.to_dict(), indent=2)
 
             print(f"  Exported: {output_path}")
 
-        except KeyError as e:
+        except (KeyError, ValueError) as e:
             print(f"  Error: {e}")
+            if isinstance(e, ValueError):
+                return 1
 
     return 0
 
@@ -462,8 +565,14 @@ def cmd_visualize(args: argparse.Namespace) -> int:
             print(f"Skipping {adapter_type}: analysis data not found ({expected})")
             continue
 
-        with open(analysis_path, "r", encoding="utf-8") as f:
-            data = json.load(f)
+        try:
+            with open(analysis_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if not isinstance(data, dict):
+                raise ValueError("Analysis export must be a JSON object")
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as e:
+            print(f"Skipping {adapter_type}: unreadable analysis data ({analysis_path}: {e})")
+            continue
 
         analysis = AnalysisOutput(
             module_name=data.get("module", analysis_name),

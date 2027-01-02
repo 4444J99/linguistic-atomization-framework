@@ -26,7 +26,9 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
 from fnmatch import fnmatchcase
-from typing import Any, Dict, Optional
+from pathlib import Path, PureWindowsPath
+from string import Formatter
+from typing import Any, Dict, Optional, Union
 
 # Optional unidecode for better transliteration
 try:
@@ -406,6 +408,155 @@ _VALIDATION_TIMESTAMPS = (
     datetime(2024, 2, 29, 13, 14, 15, 678901),
 )
 
+MAX_OUTPUT_PATTERN_LENGTH = 255
+MAX_TIMESTAMP_FORMAT_LENGTH = 64
+MAX_OUTPUT_FORMAT_WIDTH = 64
+MAX_OUTPUT_FILENAME_LENGTH = 255
+
+_ALLOWED_OUTPUT_FIELDS = frozenset(
+    {"project", "module", "descriptor", "version", "timestamp", "ext"}
+)
+_FORMAT_SPEC_RE = re.compile(
+    r"^(?:[^<>^=]?[<>^=])?[+\- ]?#?0?(\d+)?[_,]?(?:\.(\d+))?[bcdeEfFgGnosxX%]?$"
+)
+_WINDOWS_DRIVE_RE = re.compile(r"^[A-Za-z]:")
+
+
+def _validate_output_pattern_bounds(pattern: str, timestamp_format: str) -> None:
+    """Validate pattern/format bounds before formatting to prevent memory exhaustion."""
+    if not isinstance(pattern, str) or not pattern:
+        raise ValueError(
+            "Invalid output naming configuration for "
+            f"pattern={pattern!r} and timestamp_format={timestamp_format!r}: "
+            "pattern must be a non-empty string"
+        )
+    if len(pattern) > MAX_OUTPUT_PATTERN_LENGTH:
+        raise ValueError(
+            "Invalid output naming configuration for "
+            f"pattern={pattern!r} and timestamp_format={timestamp_format!r}: "
+            f"pattern exceeds maximum length {MAX_OUTPUT_PATTERN_LENGTH}"
+        )
+    if not isinstance(timestamp_format, str):
+        raise ValueError(
+            "Invalid output naming configuration for "
+            f"pattern={pattern!r} and timestamp_format={timestamp_format!r}: "
+            "timestamp_format must be a string"
+        )
+    if len(timestamp_format) > MAX_TIMESTAMP_FORMAT_LENGTH:
+        raise ValueError(
+            "Invalid output naming configuration for "
+            f"pattern={pattern!r} and timestamp_format={timestamp_format!r}: "
+            f"timestamp_format exceeds maximum length {MAX_TIMESTAMP_FORMAT_LENGTH}"
+        )
+
+    try:
+        parsed = list(Formatter().parse(pattern))
+    except ValueError as exc:
+        raise ValueError(
+            "Invalid output naming configuration for "
+            f"pattern={pattern!r} and timestamp_format={timestamp_format!r}: {exc}"
+        ) from exc
+
+    for _, field_name, format_spec, _ in parsed:
+        if field_name is None:
+            continue
+        if field_name not in _ALLOWED_OUTPUT_FIELDS:
+            raise ValueError(
+                "Invalid output naming configuration for "
+                f"pattern={pattern!r} and timestamp_format={timestamp_format!r}: "
+                f"unsupported field {field_name!r}"
+            )
+        if format_spec:
+            spec_match = _FORMAT_SPEC_RE.fullmatch(format_spec)
+            if spec_match is None:
+                raise ValueError(
+                    "Invalid output naming configuration for "
+                    f"pattern={pattern!r} and timestamp_format={timestamp_format!r}: "
+                    f"unsupported format spec {format_spec!r}"
+                )
+            width_str, prec_str = spec_match.groups()
+            if width_str is not None and int(width_str) > MAX_OUTPUT_FORMAT_WIDTH:
+                raise ValueError(
+                    "Invalid output naming configuration for "
+                    f"pattern={pattern!r} and timestamp_format={timestamp_format!r}: "
+                    f"format width {width_str} exceeds maximum {MAX_OUTPUT_FORMAT_WIDTH}"
+                )
+            if prec_str is not None and int(prec_str) > MAX_OUTPUT_FORMAT_WIDTH:
+                raise ValueError(
+                    "Invalid output naming configuration for "
+                    f"pattern={pattern!r} and timestamp_format={timestamp_format!r}: "
+                    f"format precision {prec_str} exceeds maximum {MAX_OUTPUT_FORMAT_WIDTH}"
+                )
+
+
+def validate_relative_output_path(
+    filename: str,
+    *,
+    allow_subdirs: bool = True,
+    allow_nul: bool = False,
+    pattern: Optional[str] = None,
+    timestamp_format: Optional[str] = None,
+) -> str:
+    """Validate that an output filename is a bounded relative path without traversal."""
+    ctx = ""
+    if pattern is not None or timestamp_format is not None:
+        ctx = (
+            " for "
+            f"pattern={pattern!r} and timestamp_format={timestamp_format!r}"
+        )
+
+    if not isinstance(filename, str) or not filename:
+        raise ValueError(f"Output path must be a non-empty relative path{ctx}")
+    if not allow_nul and "\x00" in filename:
+        raise ValueError(f"Output path contains NUL byte{ctx}: {filename!r}")
+    if len(filename) > MAX_OUTPUT_FILENAME_LENGTH:
+        raise ValueError(
+            f"Output path exceeds maximum length {MAX_OUTPUT_FILENAME_LENGTH}{ctx}: "
+            f"length={len(filename)}"
+        )
+    if "\\" in filename or filename.startswith("/") or Path(filename).is_absolute():
+        raise ValueError(
+            f"Output path must be a safe relative path{ctx}: {filename!r}"
+        )
+    if PureWindowsPath(filename).drive or _WINDOWS_DRIVE_RE.match(filename):
+        raise ValueError(
+            f"Output path must not specify a drive prefix{ctx}: {filename!r}"
+        )
+
+    segments = filename.split("/")
+    if not allow_subdirs and len(segments) != 1:
+        raise ValueError(
+            f"Output filename must be a single path component{ctx}: {filename!r}"
+        )
+    for seg in segments:
+        if seg in ("", ".", ".."):
+            raise ValueError(
+                f"Output path contains disallowed path segment{ctx}: {filename!r}"
+            )
+    return filename
+
+
+def resolve_contained_path(
+    base_dir: Path,
+    relative_path: Union[str, Path],
+    *,
+    allow_subdirs: bool = True,
+) -> Path:
+    """Resolve a relative path and verify that it stays strictly beneath base_dir."""
+    rel_str = str(relative_path)
+    validate_relative_output_path(rel_str, allow_subdirs=allow_subdirs)
+    base_resolved = Path(base_dir).resolve()
+    candidate = Path(base_dir) / rel_str
+    candidate_resolved = candidate.resolve()
+    if (
+        candidate_resolved == base_resolved
+        or not candidate_resolved.is_relative_to(base_resolved)
+    ):
+        raise ValueError(
+            f"Path {rel_str!r} escapes base directory {base_dir}"
+        )
+    return candidate
+
 
 @dataclass
 class OutputNamingConfig:
@@ -466,6 +617,9 @@ class OutputNaming:
 
     def validate_config(self) -> None:
         """Verify that a sample generated name globs and matches via matches_export()."""
+        _validate_output_pattern_bounds(
+            self.config.pattern, self.config.timestamp_format
+        )
         project_name = "sample"
         version = self.config.default_version
         modules = list(dict.fromkeys(["semantic", *self.config.descriptor_overrides.keys()]))
@@ -485,6 +639,12 @@ class OutputNaming:
                     f"pattern={self.config.pattern!r} and "
                     f"timestamp_format={self.config.timestamp_format!r}: {exc}"
                 ) from exc
+            validate_relative_output_path(
+                glob_pattern,
+                allow_subdirs=True,
+                pattern=self.config.pattern,
+                timestamp_format=self.config.timestamp_format,
+            )
             glob_parts = glob_pattern.split("/")
             for ts in timestamps:
                 try:
@@ -557,6 +717,10 @@ class OutputNaming:
         # Shorten project name if needed
         project_slug = OntologicalNaming.slug_from_text(project_name, 20)
 
+        _validate_output_pattern_bounds(
+            self.config.pattern, self.config.timestamp_format
+        )
+
         # Build filename parts
         parts = {
             "project": project_slug,
@@ -574,7 +738,12 @@ class OutputNaming:
         filename = re.sub(r"_+", "_", filename)
         filename = filename.strip("_")
 
-        return filename
+        return validate_relative_output_path(
+            filename,
+            allow_subdirs=True,
+            pattern=self.config.pattern,
+            timestamp_format=self.config.timestamp_format,
+        )
 
     def matches_export(self, filename: str, project_name: str, module_name: str, version: str) -> bool:
         """Check the timestamp in a glob candidate before considering its mtime."""
@@ -591,8 +760,6 @@ class OutputNaming:
         stamp = match["stamp"].strip()
         if not self._is_timestamp(stamp):
             # A precision spec may retain only the date or year.
-            from string import Formatter
-
             specs = [spec for _, field, spec, _ in Formatter().parse(self.config.pattern)
                      if field == "timestamp"]
             if not all(spec.endswith(f".{len(stamp)}") for spec in specs):
@@ -671,6 +838,10 @@ class OutputNaming:
 
         ts_sentinel = TimestampMarker() if stamp is None else stamp
 
+        _validate_output_pattern_bounds(
+            self.config.pattern, self.config.timestamp_format
+        )
+
         parts = {
             "project": project_slug,
             "module": module_name,
@@ -684,7 +855,13 @@ class OutputNaming:
         filename = re.sub(r"_+", "_", filename)
         filename = filename.strip("_")
 
-        return filename
+        return validate_relative_output_path(
+            filename,
+            allow_subdirs=True,
+            allow_nul=(stamp is None),
+            pattern=self.config.pattern,
+            timestamp_format=self.config.timestamp_format,
+        )
 
     def generate_path(
         self,
@@ -705,10 +882,8 @@ class OutputNaming:
         Returns:
             Full Path object
         """
-        from pathlib import Path
-
         filename = self.generate_filename(project_name, module_name, **kwargs)
-        return Path(base_dir) / filename
+        return resolve_contained_path(Path(base_dir), filename, allow_subdirs=True)
 
 
 # =============================================================================

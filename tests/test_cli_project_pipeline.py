@@ -191,9 +191,10 @@ def test_cmd_visualize_supports_legacy_data_json(tmp_path, monkeypatch):
     [
         ({"naming": {"strategy": "hybrid"}}, "demo_semantic_theme-network_1.0.0_20260120.json"),
         ({"naming": {"strategy": "legacy"}}, "semantic_data.json"),
+        ({"naming": {"strategy": "legacy"}}, "demo_semantic_20260120.json"),
         (
             {"output_naming": {"timestamp_format": "%Y%m%d_%H%M%S"}},
-            "demo_semantic_old-descriptor_0.9_20260120_101500.json",
+            "demo_semantic_theme-network_1.0.0_20260120_101500.json",
         ),
     ],
 )
@@ -838,3 +839,342 @@ def test_unreadable_output_naming_config_refused_with_field_names(tmp_path, patt
     with pytest.raises(ValueError) as exc_mut:
         OutputNaming(mutated)
     assert "pattern" in str(exc_mut.value) and "timestamp_format" in str(exc_mut.value)
+
+
+def test_resolve_analysis_data_path_selects_v1_despite_newer_v2_and_wrong_descriptor(
+    tmp_path,
+):
+    """Regression for thread 5121857493: default ontological pattern must match descriptor & version."""
+    cfg = PipelineConfig.from_dict(
+        {
+            "project": {"name": "demo", "version": "v1"},
+            "naming": {"strategy": "hybrid"},
+        },
+        base_dir=tmp_path,
+    )
+    v1_file = tmp_path / "demo_semantic_theme-network_v1_20260120.json"
+    v2_file = tmp_path / "demo_semantic_theme-network_v2_20260120.json"
+    wrong_desc_file = tmp_path / "demo_semantic_term-clusters_v1_20260120.json"
+    for mtime, path in (
+        (1_700_000_000, v1_file),
+        (1_700_000_001, v2_file),
+        (1_700_000_002, wrong_desc_file),
+    ):
+        path.write_text("{}", encoding="utf-8")
+        os.utime(path, (mtime, mtime))
+
+    assert cli_main._resolve_analysis_data_path(tmp_path, "semantic", cfg) == v1_file
+
+    # Without a matching v1 export, newer v2 and wrong-descriptor exports are never selected
+    v1_file.unlink()
+    assert cli_main._resolve_analysis_data_path(tmp_path, "semantic", cfg) is None
+
+
+def test_resolve_analysis_data_path_skips_corrupt_newest_export(tmp_path, monkeypatch):
+    """Regression for Sourcery 5121857508: corrupt newest JSON falls back to older valid export."""
+    projects_root = tmp_path / "projects"
+    project_dir = _write_project(
+        projects_root / "corrupt-proj",
+        {
+            "project": {"name": "corrupt-proj", "version": "v1"},
+            "naming": {"strategy": "hybrid"},
+            "visualization": {
+                "adapters": [{"type": "force_graph", "analysis": "semantic"}]
+            },
+        },
+        {},
+    )
+    processed_dir = project_dir / "data" / "processed"
+    processed_dir.mkdir(parents=True)
+
+    older_valid = processed_dir / "corrupt-proj_semantic_theme-network_v1_20260120.json"
+    newer_corrupt = processed_dir / "corrupt-proj_semantic_theme-network_v1_20260125.json"
+    older_valid.write_text(
+        json.dumps(
+            {
+                "module": "semantic",
+                "nodes": [{"id": "T1", "label": "OLDER_VALID_MARKER"}],
+                "edges": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    newer_corrupt.write_text('{"module": "semantic", "nodes": [', encoding="utf-8")
+    os.utime(older_valid, (1_700_000_000, 1_700_000_000))
+    os.utime(newer_corrupt, (1_700_000_100, 1_700_000_100))
+
+    monkeypatch.setattr(cli_main, "get_projects_dir", lambda: projects_root)
+    assert cli_main.cmd_visualize(argparse.Namespace(project="corrupt-proj")) == 0
+    html = (project_dir / "visualizations" / "semantic_force_graph.html").read_text(
+        encoding="utf-8"
+    )
+    assert "OLDER_VALID_MARKER" in html
+
+    # When only the corrupt export exists, visualize skips cleanly without crashing
+    older_valid.unlink()
+    (project_dir / "visualizations" / "semantic_force_graph.html").unlink()
+    assert cli_main.cmd_visualize(argparse.Namespace(project="corrupt-proj")) == 0
+    assert not (project_dir / "visualizations" / "semantic_force_graph.html").exists()
+
+
+@pytest.mark.parametrize(
+    "bad_pattern",
+    [
+        "/tmp/escape_{module}_{timestamp}.{ext}",
+        "../../escape_{module}_{timestamp}.{ext}",
+        "{module}/../../escape_{timestamp}.{ext}",
+        r"sub\escape_{timestamp}.{ext}",
+        "{project}_{module}_{timestamp:>10000000}.{ext}",
+        "{project:>99999999}_{module}_{timestamp}.{ext}",
+        "{project:.99999999}_{module}_{timestamp}.{ext}",
+        "{project.__class__}_{module}_{timestamp}.{ext}",
+    ],
+)
+def test_output_naming_rejects_path_escape_and_excessive_format_widths(
+    tmp_path, bad_pattern
+):
+    """Regressions for Sourcery 5121857485 (output containment) & 5121857489 (format width bounds)."""
+    from framework.core.naming import OutputNamingConfig
+
+    with pytest.raises(ValueError) as exc:
+        OutputNamingConfig(pattern=bad_pattern)
+    assert "pattern" in str(exc.value) and "timestamp_format" in str(exc.value)
+
+    with pytest.raises(ValueError):
+        PipelineConfig.from_dict(
+            {
+                "project": {"name": "demo"},
+                "output_naming": {"pattern": bad_pattern},
+            },
+            base_dir=tmp_path,
+        )
+
+
+def test_cmd_analyze_project_rejects_traversal_project_name_for_raw_corpus(
+    tmp_path, monkeypatch
+):
+    """Regression for Sourcery 5121857488: project.name cannot read outside raw_dir."""
+    outside_corpus = tmp_path / "outside_atomized.json"
+    outside_corpus.write_text(
+        json.dumps({"metadata": {"title": "Secret"}, "themes": []}),
+        encoding="utf-8",
+    )
+    projects_root = tmp_path / "projects"
+    _write_project(
+        projects_root / "escape-proj",
+        {
+            "project": {"name": "../../../outside", "version": "1.0.0"},
+            "corpus": {
+                "documents": [{"id": "D1", "source": "docs/a.txt", "title": "A"}]
+            },
+            "analysis": {"pipelines": [{"module": "semantic"}]},
+        },
+        {"a.txt": "# One\n\nSafe sentence.\n"},
+    )
+    monkeypatch.setattr(cli_main, "get_projects_dir", lambda: projects_root)
+
+    rc = cli_main.cmd_analyze_project(
+        argparse.Namespace(project="escape-proj", module="semantic")
+    )
+    assert rc == 1
+
+
+def test_cmd_analyze_project_rejects_symlink_escape_in_processed_dir(
+    tmp_path, monkeypatch
+):
+    """Regression for Sourcery 5121857485: symlink inside processed_dir cannot write outside."""
+    outside_dir = tmp_path / "outside_target"
+    outside_dir.mkdir()
+    projects_root = tmp_path / "projects"
+    project_dir = _write_project(
+        projects_root / "symlink-proj",
+        {
+            "project": {"name": "symlink-proj", "version": "1.0.0"},
+            "output_naming": {"pattern": "{module}/{project}-{timestamp}.{ext}"},
+            "corpus": {
+                "documents": [{"id": "D1", "source": "docs/a.txt", "title": "A"}]
+            },
+            "analysis": {"pipelines": [{"module": "semantic"}]},
+        },
+        {"a.txt": "# One\n\nClear rhetorical structure.\n"},
+    )
+    monkeypatch.setattr(cli_main, "get_projects_dir", lambda: projects_root)
+    assert cli_main.cmd_atomize(argparse.Namespace(project="symlink-proj")) == 0
+
+    processed_dir = project_dir / "data" / "processed"
+    processed_dir.mkdir(parents=True, exist_ok=True)
+    (processed_dir / "semantic").symlink_to(outside_dir)
+
+    rc = cli_main.cmd_analyze_project(
+        argparse.Namespace(project="symlink-proj", module="semantic")
+    )
+    assert rc == 1
+    assert list(outside_dir.iterdir()) == []
+
+
+def test_atomic_json_export_preserves_prior_file_on_interrupted_write(
+    tmp_path, monkeypatch
+):
+    """Regression for Sourcery 5121857498: interrupted JSON write leaves prior export intact."""
+    import framework.core.atomizer as atomizer_mod
+
+    target = tmp_path / "existing.json"
+    original_payload = {"status": "prior-good-data"}
+    target.write_text(json.dumps(original_payload), encoding="utf-8")
+
+    def _boom(obj, fp, **kwargs):
+        fp.write('{"partial": ')
+        raise RuntimeError("simulated interruption")
+
+    monkeypatch.setattr(atomizer_mod.json, "dump", _boom)
+
+    with pytest.raises(RuntimeError, match="simulated interruption"):
+        atomizer_mod.write_json_atomic(target, {"status": "new-data"})
+
+    assert json.loads(target.read_text(encoding="utf-8")) == original_payload
+    assert list(tmp_path.glob("*.tmp")) == []
+
+
+def test_concurrent_atomize_corpus_preserves_unique_ids(tmp_path):
+    """Regression for Sourcery 5121857502: concurrent atomize_corpus on shared Atomizer."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    doc_a = tmp_path / "a.txt"
+    doc_b = tmp_path / "b.txt"
+    text = "## Alpha\n\nFirst sentence here. Second sentence here.\n\n## Beta\n\nThird sentence here.\n"
+    doc_a.write_text(text, encoding="utf-8")
+    doc_b.write_text(text, encoding="utf-8")
+
+    atomizer = Atomizer()
+    configs = [
+        {"id": "A", "source": str(doc_a), "title": "A"},
+        {"id": "B", "source": str(doc_b), "title": "B"},
+    ]
+
+    def _run(_idx: int):
+        return atomizer.atomize_corpus(name=f"run-{_idx}", document_configs=configs)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        corpora = list(pool.map(_run, range(6)))
+
+    for corpus in corpora:
+        doc_ids = _assert_unique_ids_and_valid_links(corpus)
+        assert doc_ids["A"].isdisjoint(doc_ids["B"])
+
+
+def test_duplicate_document_ids_rejected_in_atomize_and_cli(tmp_path, monkeypatch):
+    """Regression for Sourcery 5121857505: duplicate document IDs must be rejected."""
+    projects_root = tmp_path / "projects"
+    project_dir = _write_project(
+        projects_root / "dup-doc-proj",
+        {
+            "project": {"name": "DupDoc", "version": "1.0.0"},
+            "corpus": {
+                "documents": [
+                    {"id": "SAME_ID", "source": "docs/a.txt", "title": "First"},
+                    {"id": "SAME_ID", "source": "docs/b.txt", "title": "Second"},
+                ]
+            },
+        },
+        {
+            "a.txt": "# First\n\nSentence one.\n",
+            "b.txt": "# Second\n\nSentence two.\n",
+        },
+    )
+    monkeypatch.setattr(cli_main, "get_projects_dir", lambda: projects_root)
+
+    rc = cli_main.cmd_atomize(argparse.Namespace(project="dup-doc-proj"))
+    assert rc == 1
+    assert not (project_dir / "data" / "raw" / "dup-doc-proj_atomized.json").exists()
+
+    with pytest.raises(ValueError, match="Duplicate document ID"):
+        Atomizer().atomize_corpus(
+            name="DupDoc",
+            document_configs=[
+                {"id": "DOC002", "source": str(project_dir / "docs" / "a.txt")},
+                {"source": str(project_dir / "docs" / "b.txt")},
+            ],
+        )
+
+
+def test_duplicate_module_entries_rejected_in_analyze_and_pipeline(
+    tmp_path, monkeypatch
+):
+    """Regression for Sourcery 5121857507: duplicate analysis.pipelines modules must be rejected."""
+    projects_root = tmp_path / "projects"
+    project_dir = _write_project(
+        projects_root / "dup-mod-proj",
+        {
+            "project": {"name": "DupMod", "version": "1.0.0"},
+            "corpus": {
+                "documents": [{"id": "D1", "source": "docs/a.txt", "title": "A"}]
+            },
+            "domain": {"profile": "base"},
+            "analysis": {
+                "pipelines": [
+                    {"module": "semantic", "config": {"similarity_threshold": 0.2}},
+                    {"module": "semantic", "config": {"similarity_threshold": 0.5}},
+                ]
+            },
+        },
+        {"a.txt": "# One\n\nClear rhetorical structure.\n"},
+    )
+    monkeypatch.setattr(cli_main, "get_projects_dir", lambda: projects_root)
+
+    assert cli_main.cmd_atomize(argparse.Namespace(project="dup-mod-proj")) == 0
+    assert (
+        cli_main.cmd_analyze_project(
+            argparse.Namespace(project="dup-mod-proj", module="semantic")
+        )
+        == 1
+    )
+    assert (
+        cli_main.cmd_analyze_project(
+            argparse.Namespace(project="dup-mod-proj", module=None)
+        )
+        == 1
+    )
+    assert list((project_dir / "data" / "processed").glob("*.json")) == []
+
+    cfg = PipelineConfig.from_yaml(project_dir / "project.yaml")
+    reg = cli_main.setup_framework()
+    with pytest.raises(ValueError, match="Duplicate analysis module"):
+        Pipeline(config=cfg, registry=reg).run(export=False, visualize=False)
+
+
+def test_single_document_language_override_preserved_across_json_roundtrip(
+    tmp_path, monkeypatch
+):
+    """Regression for Sourcery 5121857510: single-doc language & metadata survive export/load."""
+    projects_root = tmp_path / "projects"
+    project_dir = _write_project(
+        projects_root / "single-lang",
+        {
+            "project": {"name": "SingleLang", "version": "1.0.0"},
+            "corpus": {
+                "documents": [
+                    {
+                        "id": "FR_DOC",
+                        "source": "docs/fr.txt",
+                        "title": "French Essay",
+                        "language": "fr",
+                    }
+                ]
+            },
+        },
+        {"fr.txt": "# Titre\n\nBonjour le monde.\n"},
+    )
+    monkeypatch.setattr(cli_main, "get_projects_dir", lambda: projects_root)
+
+    assert cli_main.cmd_atomize(argparse.Namespace(project="single-lang")) == 0
+    atomized_path = project_dir / "data" / "raw" / "single-lang_atomized.json"
+    raw_json = json.loads(atomized_path.read_text(encoding="utf-8"))
+    assert "metadata" in raw_json and "themes" in raw_json
+    assert raw_json["metadata"]["language"] == "fr"
+    assert raw_json["metadata"]["document_id"] == "FR_DOC"
+
+    reloaded = Atomizer.load_json(atomized_path)
+    assert len(reloaded.documents) == 1
+    assert reloaded.documents[0].id == "FR_DOC"
+    assert reloaded.documents[0].language == "fr"
+    assert reloaded.documents[0].script is not None

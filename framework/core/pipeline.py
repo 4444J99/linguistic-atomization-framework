@@ -9,14 +9,13 @@ via YAML project files.
 from __future__ import annotations
 
 import copy
-import json
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set
 
-from .atomizer import Atomizer
-from .naming import OutputNaming, OutputNamingConfig
+from .atomizer import Atomizer, write_json_atomic
+from .naming import OutputNaming, OutputNamingConfig, resolve_contained_path
 from .ontology import (
     AnalysisOutput,
     AtomizationSchema,
@@ -355,6 +354,21 @@ class Pipeline:
         if not self.config or not self.config.analysis_pipelines:
             return {}
 
+        seen_modules: Set[str] = set()
+        duplicate_modules: List[str] = []
+        for pipeline_config in self.config.analysis_pipelines:
+            module_name = pipeline_config.get("module")
+            if not module_name:
+                continue
+            if module_name in seen_modules and module_name not in duplicate_modules:
+                duplicate_modules.append(module_name)
+            seen_modules.add(module_name)
+        if duplicate_modules:
+            raise ValueError(
+                "Duplicate analysis module entries in analysis.pipelines: "
+                f"{', '.join(duplicate_modules)}"
+            )
+
         for pipeline_config in self.config.analysis_pipelines:
             module_name = pipeline_config.get("module")
             if module_name:
@@ -417,12 +431,7 @@ class Pipeline:
             raise ValueError(f"Analysis '{analysis_name}' not found.")
 
         analysis = self._analyses[analysis_name]
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-
-        with open(output_path, "w", encoding="utf-8") as f:
-            json.dump(analysis.to_dict(), f, indent=indent, ensure_ascii=False)
-
-        return output_path
+        return write_json_atomic(output_path, analysis.to_dict(), indent=indent)
 
     def export_all_analyses(
         self,
@@ -457,10 +466,12 @@ class Pipeline:
             if ontological and self.config:
                 # Use ontological naming
                 filename = self.config.get_output_filename(name)
-                output_path = out_dir / filename
+                output_path = resolve_contained_path(out_dir, filename, allow_subdirs=True)
             else:
                 # Legacy naming
-                output_path = out_dir / f"{name}_data.json"
+                output_path = resolve_contained_path(
+                    out_dir, f"{name}_data.json", allow_subdirs=False
+                )
 
             paths[name] = self.export_analysis(name, output_path)
 
@@ -530,7 +541,9 @@ class Pipeline:
             # Also export atomized corpus
             if self.config:
                 raw_dir = self.config.resolved_raw_dir
-                corpus_path = raw_dir / f"{self.config.project_name}_atomized.json"
+                corpus_path = resolve_contained_path(
+                    raw_dir, f"{self.config.project_name}_atomized.json", allow_subdirs=False
+                )
             else:
                 corpus_path = Path("data/raw/corpus_atomized.json")
             corpus_path.parent.mkdir(parents=True, exist_ok=True)
