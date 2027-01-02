@@ -52,6 +52,10 @@ class PipelineConfig:
     # Version tracking for output files
     version: str = "v1"
 
+    def __post_init__(self) -> None:
+        if self.output_naming_config:
+            OutputNamingConfig.from_dict(self.output_naming_config)
+
     @classmethod
     def from_dict(cls, data: Dict[str, Any], base_dir: Optional[Path] = None) -> PipelineConfig:
         """Create config from dictionary (e.g., parsed YAML)."""

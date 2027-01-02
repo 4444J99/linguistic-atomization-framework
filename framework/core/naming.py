@@ -25,6 +25,7 @@ import uuid
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
+from fnmatch import fnmatchcase
 from typing import Any, Dict, Optional
 
 # Optional unidecode for better transliteration
@@ -400,6 +401,12 @@ MODULE_DESCRIPTORS: Dict[str, ContentDescriptor] = {
 }
 
 
+_VALIDATION_TIMESTAMPS = (
+    datetime(2026, 3, 5, 1, 2, 3, 45),
+    datetime(2024, 2, 29, 13, 14, 15, 678901),
+)
+
+
 @dataclass
 class OutputNamingConfig:
     """Configuration for output file naming."""
@@ -419,21 +426,28 @@ class OutputNamingConfig:
     # Custom descriptor overrides per module
     descriptor_overrides: Dict[str, str] = field(default_factory=dict)
 
+    def __post_init__(self) -> None:
+        self.validate()
+
+    def validate(self) -> None:
+        """Verify that generated export names can be globbed and read back."""
+        OutputNaming(self, _validate=False).validate_config()
+
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> OutputNamingConfig:
         """Create config from dictionary."""
-        config = cls()
+        kwargs: Dict[str, Any] = {}
         if "pattern" in data:
-            config.pattern = data["pattern"]
+            kwargs["pattern"] = data["pattern"]
         if "timestamp_format" in data:
-            config.timestamp_format = data["timestamp_format"]
+            kwargs["timestamp_format"] = data["timestamp_format"]
         if "default_version" in data:
-            config.default_version = data["default_version"]
+            kwargs["default_version"] = data["default_version"]
         if "include_timestamp" in data:
-            config.include_timestamp = data["include_timestamp"]
-        if "descriptors" in data:
-            config.descriptor_overrides = data["descriptors"]
-        return config
+            kwargs["include_timestamp"] = data["include_timestamp"]
+        if "descriptors" in data and data["descriptors"] is not None:
+            kwargs["descriptor_overrides"] = data["descriptors"]
+        return cls(**kwargs)
 
 
 class OutputNaming:
@@ -444,9 +458,58 @@ class OutputNaming:
     Example: met4morfoses_semantic_theme-network_v1_20260120.json
     """
 
-    def __init__(self, config: Optional[OutputNamingConfig] = None):
+    def __init__(self, config: Optional[OutputNamingConfig] = None, *, _validate: bool = True):
         """Initialize output naming system."""
         self.config = config or OutputNamingConfig()
+        if _validate:
+            self.validate_config()
+
+    def validate_config(self) -> None:
+        """Verify that a sample generated name globs and matches via matches_export()."""
+        project_name = "sample"
+        version = self.config.default_version
+        modules = list(dict.fromkeys(["semantic", *self.config.descriptor_overrides.keys()]))
+        timestamps = (
+            _VALIDATION_TIMESTAMPS
+            if self.config.include_timestamp
+            else (_VALIDATION_TIMESTAMPS[0],)
+        )
+        for module_name in modules:
+            try:
+                glob_pattern = self.generate_glob_pattern(
+                    project_name, module_name, version=version
+                )
+            except (KeyError, ValueError, IndexError) as exc:
+                raise ValueError(
+                    "Invalid output naming configuration for "
+                    f"pattern={self.config.pattern!r} and "
+                    f"timestamp_format={self.config.timestamp_format!r}: {exc}"
+                ) from exc
+            glob_parts = glob_pattern.split("/")
+            for ts in timestamps:
+                try:
+                    sample = self.generate_filename(
+                        project_name, module_name, version=version, timestamp=ts
+                    )
+                except (KeyError, ValueError, IndexError) as exc:
+                    raise ValueError(
+                        "Invalid output naming configuration for "
+                        f"pattern={self.config.pattern!r} and "
+                        f"timestamp_format={self.config.timestamp_format!r}: {exc}"
+                    ) from exc
+                sample_parts = sample.split("/")
+                glob_ok = len(sample_parts) == len(glob_parts) and all(
+                    fnmatchcase(s_part, g_part)
+                    for s_part, g_part in zip(sample_parts, glob_parts)
+                )
+                match_ok = self.matches_export(sample, project_name, module_name, version)
+                if not (glob_ok and match_ok):
+                    raise ValueError(
+                        "Output naming configuration cannot read back its own exports: "
+                        f"pattern={self.config.pattern!r}, "
+                        f"timestamp_format={self.config.timestamp_format!r} "
+                        f"(sample={sample!r}, glob={glob_pattern!r})"
+                    )
 
     def generate_filename(
         self,

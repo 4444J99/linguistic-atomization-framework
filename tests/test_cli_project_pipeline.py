@@ -669,3 +669,172 @@ def test_cmd_analyze_project_prefers_newer_corpus_export(tmp_path, monkeypatch):
     )
     theme_nodes = [n for n in payload["nodes"] if n["type"] == "theme"]
     assert len(theme_nodes) == 2
+
+
+def test_default_output_naming_pattern_unchanged_and_roundtrips(tmp_path, monkeypatch):
+    from datetime import datetime as real_datetime
+    import framework.core.naming as naming_mod
+    from framework.core.naming import OutputNamingConfig
+
+    cfg_obj = OutputNamingConfig()
+    assert cfg_obj.pattern == "{project}_{module}_{descriptor}_{version}_{timestamp}.{ext}"
+    assert cfg_obj.timestamp_format == "%Y%m%d"
+
+    def _freeze(year, month, day, hour=1, minute=2, second=3):
+        class FrozenDatetime(real_datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return real_datetime(year, month, day, hour, minute, second, 45, tzinfo=tz)
+
+        return FrozenDatetime
+
+    cfg = PipelineConfig.from_dict(
+        {"project": {"name": "demo"}, "naming": {"strategy": "hybrid"}},
+        base_dir=tmp_path,
+    )
+    monkeypatch.setattr(naming_mod, "datetime", _freeze(2026, 3, 5))
+    written = cfg.resolved_processed_dir / cfg.get_output_filename("semantic")
+    written.parent.mkdir(parents=True, exist_ok=True)
+    written.write_text("{}", encoding="utf-8")
+
+    monkeypatch.setattr(naming_mod, "datetime", _freeze(2026, 3, 17, 11, 12, 13))
+    found = cli_main._resolve_analysis_data_path(
+        cfg.resolved_processed_dir, "semantic", cfg, tmp_path
+    )
+    assert found == written
+
+
+_R433_CUSTOM = "{module}-{project}-{timestamp}.{ext}"
+_R433_FORMATS = [
+    ("default", None, "%Y%m%d"),
+    ("custom_date", _R433_CUSTOM, "%Y%m%d"),
+    ("empty_zone", _R433_CUSTOM, "%Y%m%dT%H%M%S%z"),
+    ("nested_by_module", "{module}/{project}-{timestamp}.{ext}", "%Y%m%d"),
+    ("nested_by_date", "{timestamp}/{module}-{project}.{ext}", "%Y%m%d"),
+    ("slash_in_date", "{module}/{timestamp}/{project}.{ext}", "%Y/%m/%d"),
+    ("no_pad_day", _R433_CUSTOM, "%Y-%-m-%-d"),
+    ("epoch_seconds", _R433_CUSTOM, "%s"),
+    ("day_of_year", _R433_CUSTOM, "%Y%j"),
+    ("iso_week", _R433_CUSTOM, "%G-W%V"),
+    ("iso_week_and_day", _R433_CUSTOM, "%G-W%V-%u"),
+    ("weekday_name", _R433_CUSTOM, "%a-%Y%m%d"),
+    ("microseconds", _R433_CUSTOM, "%Y%m%d%H%M%S%f"),
+    ("date_alias", _R433_CUSTOM, "%F"),
+    ("time_only", _R433_CUSTOM, "%H%M%S"),
+]
+
+_PROBE_PATTERN = "{project}_{module}_{descriptor}_{version}_%s.{ext}"
+_PROBE_FORMATS = [
+    (f"{fmt}_{spec or 'plain'}", _PROBE_PATTERN % (f"{{timestamp{spec}}}"), fmt)
+    for fmt in ("%Y%m%d", "%Y%m%d_%H%M%S", "%d%m%Y")
+    for spec in ("", ":>20", ":<20", ":^20", ":.4", ":.8", ":>10.4", ":*>20", ":.3")
+]
+
+
+@pytest.mark.parametrize(
+    ("label", "pattern", "fmt"),
+    _R433_FORMATS + _PROBE_FORMATS,
+    ids=[case[0] for case in (_R433_FORMATS + _PROBE_FORMATS)],
+)
+def test_output_naming_config_either_reads_back_or_refuses_on_load(
+    tmp_path, monkeypatch, label, pattern, fmt
+):
+    from datetime import datetime as real_datetime
+    import framework.core.naming as naming_mod
+
+    naming_dict = {"timestamp_format": fmt}
+    if pattern is not None:
+        naming_dict["pattern"] = pattern
+    raw_cfg = {
+        "project": {"name": "demo"},
+        "output_naming": naming_dict,
+        "naming": {"strategy": "hybrid"},
+    }
+
+    try:
+        PipelineConfig.from_dict(raw_cfg, base_dir=tmp_path)
+    except ValueError as exc:
+        msg = str(exc)
+        assert "pattern" in msg and "timestamp_format" in msg
+        return
+
+    def _freeze(year, month, day, hour=1, minute=2, second=3):
+        class FrozenDatetime(real_datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return real_datetime(year, month, day, hour, minute, second, 45, tzinfo=tz)
+
+        return FrozenDatetime
+
+    for write_date in ((2026, 3, 5, 1, 2, 3), (2024, 2, 29, 13, 14, 15)):
+        run_dir = tmp_path / f"{write_date[0]}-{write_date[1]}-{write_date[2]}"
+        run_cfg = PipelineConfig.from_dict(raw_cfg, base_dir=run_dir)
+        monkeypatch.setattr(naming_mod, "datetime", _freeze(*write_date))
+        rel_name = run_cfg.get_output_filename("semantic")
+        assert run_cfg.output_naming.matches_export(
+            rel_name, run_cfg.project_name, "semantic", run_cfg.version
+        )
+        written = run_cfg.resolved_processed_dir / rel_name
+        written.parent.mkdir(parents=True, exist_ok=True)
+        written.write_text("{}", encoding="utf-8")
+
+        monkeypatch.setattr(naming_mod, "datetime", _freeze(2026, 3, 17, 11, 12, 13))
+        found = cli_main._resolve_analysis_data_path(
+            run_cfg.resolved_processed_dir, "semantic", run_cfg, run_dir
+        )
+        assert found == written, f"{label}: failed to resolve {rel_name}"
+
+
+@pytest.mark.parametrize(
+    ("pattern", "fmt"),
+    [
+        ("{module}/{timestamp}/{project}.{ext}", "%Y/%m/%d"),
+        ("{module}-{project}-{timestamp}.{ext}", "%G-W%V"),
+        ("{project}_{module}_{descriptor}_{version}_{timestamp:*>20}.{ext}", "%Y%m%d"),
+        ("{project}_{module}_{descriptor}_{version}_{timestamp:.3}.{ext}", "%Y%m%d"),
+        ("{project}_{module}_{descriptor}_{version}_{timestamp:.4}.{ext}", "%d%m%Y"),
+        ("{project}_{module}_{descriptor}_{version}_{timestamp:>10.4}.{ext}", "%d%m%Y"),
+    ],
+)
+def test_unreadable_output_naming_config_refused_with_field_names(tmp_path, pattern, fmt):
+    from framework.core.naming import OutputNaming, OutputNamingConfig
+
+    with pytest.raises(ValueError) as exc_cfg:
+        OutputNamingConfig(pattern=pattern, timestamp_format=fmt)
+    assert "pattern" in str(exc_cfg.value) and "timestamp_format" in str(exc_cfg.value)
+
+    with pytest.raises(ValueError) as exc_dict:
+        OutputNamingConfig.from_dict({"pattern": pattern, "timestamp_format": fmt})
+    assert "pattern" in str(exc_dict.value) and "timestamp_format" in str(exc_dict.value)
+
+    with pytest.raises(ValueError) as exc_pipe:
+        PipelineConfig.from_dict(
+            {
+                "project": {"name": "demo"},
+                "output_naming": {"pattern": pattern, "timestamp_format": fmt},
+            },
+            base_dir=tmp_path,
+        )
+    assert "pattern" in str(exc_pipe.value) and "timestamp_format" in str(exc_pipe.value)
+
+    yaml_path = tmp_path / "project.yaml"
+    yaml_path.write_text(
+        yaml.safe_dump(
+            {
+                "project": {"name": "demo"},
+                "output_naming": {"pattern": pattern, "timestamp_format": fmt},
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError) as exc_yaml:
+        PipelineConfig.from_yaml(yaml_path)
+    assert "pattern" in str(exc_yaml.value) and "timestamp_format" in str(exc_yaml.value)
+
+    # Direct mutation followed by OutputNaming() is also refused
+    mutated = OutputNamingConfig()
+    mutated.pattern = pattern
+    mutated.timestamp_format = fmt
+    with pytest.raises(ValueError) as exc_mut:
+        OutputNaming(mutated)
+    assert "pattern" in str(exc_mut.value) and "timestamp_format" in str(exc_mut.value)
